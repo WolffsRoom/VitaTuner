@@ -40,12 +40,12 @@ static inline int vt_ace_blocked(const VtAceState *s,int gpu){
 // when a reduction fails, and temporarily block that axis rather than repeatedly probing it.
 static inline unsigned vt_ace_down(const VtAceState *s,const VtAceConfig *c,unsigned fps10,unsigned p90,unsigned cpuPeak,int gpu){
  unsigned v=gpu?s->gpu:s->cpu,min=gpu?c->gpu_min:c->cpu_min,max=gpu?c->gpu_max:c->cpu_max;
- unsigned next=vt_ace_step_extended(v,min,max,0,gpu,s->experimental);
+ unsigned next=vt_ace_step_extended(v,min,max,0,gpu,vt_ace_game_extended(gpu,s->experimental));
  unsigned frame=1000000u/c->target;
  // A second step is a probe, never an assumption of spare GPU capacity.
  // Keep the total reduction <= 25%, and avoid repeating an axis with failures.
- if(s->experimental&&fps10>=c->target*10*99/100&&p90<=frame*105/100&&cpuPeak<=65&&s->good>=6&&!(gpu?s->gpu_failures:s->cpu_failures)){
-  unsigned coarse=vt_ace_step_extended(next,min,max,0,gpu,1);
+ if(s->experimental&&!gpu&&fps10>=c->target*10*99/100&&p90<=frame*105/100&&cpuPeak<=65&&s->good>=6&&!(gpu?s->gpu_failures:s->cpu_failures)){
+  unsigned coarse=vt_ace_step_extended(next,min,max,0,gpu,vt_ace_game_extended(gpu,1));
   if(coarse*4+4>=v*3)next=coarse;
  }
  return next;
@@ -68,7 +68,7 @@ static inline int vt_ace_tick_policy(VtAceState *s,const VtAceConfig *c,unsigned
   unsigned oldc=s->cpu,oldg=s->gpu;
   int fine=s->experimental&&fps10>=goal*85/100&&p90<=frame*150/100;
   if(cpuPeak>=85||s->axis==0)s->cpu=vt_ace_step_extended(s->cpu,c->cpu_min,c->cpu_max,1,0,fine);
-  if(s->cpu==oldc)s->gpu=vt_ace_step_extended(s->gpu,c->gpu_min,c->gpu_max,1,1,fine);
+  if(s->cpu==oldc)s->gpu=vt_ace_step_extended(s->gpu,c->gpu_min,c->gpu_max,1,1,vt_ace_game_extended(1,fine));
   if(s->gpu==oldg&&s->cpu==oldc)s->cpu=vt_ace_step_extended(s->cpu,c->cpu_min,c->cpu_max,1,0,fine);
   s->axis^=1;s->bad=0;s->cooldown=2;return s->cpu!=oldc||s->gpu!=oldg;
  }

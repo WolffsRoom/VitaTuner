@@ -101,15 +101,15 @@ SceInt32 psvsGetClockFrequency(PSVSClockFrequency *clocks)
 
 	SYSCALL_ENTER
 
-	PSVSClockFrequency kclocks;
+	PSVSClockFrequency kclocks={0};
 	kclocks.cpu = scePowerGetArmClockFrequency();
 	if (psvsClockFrequencyIsLockedProc(psvsGetClockingPid(), PSVS_500_MHZ_KEY))
 		kclocks.cpu = 500;
-	scePowerGetGpuClockFrequencyInternal(&kclocks.gpu, &unused);
+	int gpuRc=scePowerGetGpuClockFrequencyInternal(&kclocks.gpu, &unused);
 	kclocks.xbar = scePowerGetGpuXbarClockFrequency();
 	kclocks.bus = scePowerGetBusClockFrequency();
 
-	ret = sceKernelCopyToUser(clocks, &kclocks, sizeof(PSVSClockFrequency));
+	ret = gpuRc<0?gpuRc:sceKernelCopyToUser(clocks, &kclocks, sizeof(PSVSClockFrequency));
 
 	SYSCALL_EXIT
 	return ret;

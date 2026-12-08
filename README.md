@@ -9,7 +9,7 @@
 
 
 <div align="center">
-  <img src="https://img.shields.io/badge/STATUS-v0.45%20ALPHA%201-4c9aff?style=for-the-badge" alt="v0.45 Alpha 1">
+  <img src="https://img.shields.io/badge/STATUS-v0.46.2%20ALPHA%202-4c9aff?style=for-the-badge" alt="v0.46.2 Alpha 2">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/INTERFACE-ScePaf-555555?style=for-the-badge" alt="ScePaf">
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge" alt="MIT license"></a>
@@ -58,19 +58,20 @@ The project extends the original clock control and monitoring framework into an 
 
 The interface uses **ScePaf**, Sony's native PlayStation Application Framework, directly inside the system Quick Menu and Settings application. No separate companion application is required for the core functionality.
 
-> [!NOTE]
 ## Alpha testing
 
-> **v0.45 Alpha 1** is the first public test build. It is not a stable release. The installer, Manual Extended, automatic recovery and lock-screen HUD behavior still need physical validation. Back up your taiHEN configuration before testing. Keep experimental clocks disabled initially.
+> [!WARNING]
+> **v0.46.2 Alpha 2** replaces the previous Alpha 1. This is a stability-focused test build, not a stable release. A GPU crash and LiveArea rendering/launch problems were reported in the earlier alpha. The new build temporarily disables intermediate GPU clocks in games, reduces clock-transition and HUD overhead, and adds a redesigned installer with optional post-reboot verification. The fixes and new installer workflow still require physical validation. Start with conventional clocks.
 
 | Download | Installation |
 |---|---|
-| [VitaTuner Installer VPK](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.45-alpha.1/VitaTuner-Installer-v0.45.vpk) | Recommended: run the installer, review conflicts, confirm with X and reboot |
-| [Manual ZIP](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.45-alpha.1/VitaTuner-v0.45-manual.zip) | Copy files and merge the taiHEN entries manually |
+| [VitaTuner Installer VPK](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-Installer-v0.46.2.vpk) | Recommended: review conflicts, optionally enable verification with Triangle, press X to install and reboot |
+| [Manual ZIP](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-v0.46.2-manual.zip) | Copy files and merge the active taiHEN configuration manually |
+| [SHA-256 checksums](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-v0.46.2-alpha.2-SHA256SUMS.txt) | Verify the two installation packages |
 
-[Release notes and checksums](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.45-alpha.1) · [Installation and recovery](Docs/INSTALLATION.md) · [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues)
+[Release notes](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.46.2-alpha.2) · [Installation and recovery](Docs/INSTALLATION.md) · [Testing guide](Docs/TESTING.md) · [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues)
 
-The latest v0.45 source code is available on the master branch, including the three plugin modules, installer, validation application, shared policies and localization. See [Building VitaTuner](Docs/BUILD.md) for dependencies and verified build steps. The two named release assets contain the installable binaries.
+The latest source is available on master, including the three plugin modules, installer, validation application, shared policies and localization. See [Building VitaTuner](Docs/BUILD.md). Use the named VPK or manual ZIP to install, not GitHub's source archives.
 
 ## Clock Management and Profiles
 
@@ -94,26 +95,26 @@ The nominal 500 MHz CPU state is inherited from the upstream low-level clock imp
 | Autonomy | 222–333 | 111–166 | Adaptation within a lower-frequency range |
 | Custom | User-defined limits | User-defined limits | Adaptive or fixed operation. Fixed uses the configured minimum |
 
-The conventional adaptive engine steps through CPU states 222, 333, 444 and 500 MHz and GPU states 111, 166 and 222 MHz. Extended adds CPU 245, 285, 310, 360, 385 and 420 MHz and GPU 133 and 190 MHz. These are rounded nominal labels derived from throughput, not independently measured absolute MHz. It does not modify XBAR dynamically. The battery-oriented profile trades some performance headroom for lower allowed frequencies. It does not guarantee the same FPS as Performance mode.
+The conventional adaptive engine steps through CPU states 222, 333, 444 and 500 MHz and GPU states 111, 166 and 222 MHz. Extended adds CPU 245, 285, 310, 360, 385 and 420 MHz. GPU 133 and 190 MHz are retained as research points only and are temporarily unavailable during gameplay. These are rounded nominal labels derived from throughput, not independently measured absolute MHz. It does not modify XBAR dynamically. The battery-oriented profile trades some performance headroom for lower allowed frequencies. It does not guarantee the same FPS as Performance mode.
 
 A saved per-game profile takes precedence over the default profile. The Quick Menu can override the current game's mode, and selecting the active preset again returns to Manual. Global clock configuration is managed separately in Settings. Disabling it preserves its stored frequencies. Individual application profiles remain intact.
 
 ### Extended manual and adaptive clocks
 
-Opt in under Settings > VitaTuner > ACE > Experimental clocks (ACE / Manual). These points are not enabled by default.
+Opt in under Settings > VitaTuner > ACE > Experimental CPU clocks (ACE / Manual). These points are not enabled by default.
 
 | Domain | Extended ladder (nominal MHz) |
 |---|---|
 | CPU | 222, 245, 285, 310, 333, 360, 385, 420, 444, 500 |
-| GPU | 111, 133, 166, 190, 222 |
+| GPU | 111, 166, 222 (conventional only) |
 
-For Manual, choose Manual in a running game and use CPU/GPU arrows in Complete Quick Menu. The temporary experimental pair locks both domains and is not saved as a startup profile. Unlocking, changing modes, leaving the game or suspend releases it and attempts restoration of the preceding configuration. Standard frequencies outside the extended ranges remain available. Manual Extended awaits physical validation.
+For Manual, choose Manual in a running game and use CPU arrows in Complete Quick Menu. The temporary experimental pair locks both domains and is not saved as a startup profile. Unlocking, changing modes, leaving the game or suspend releases it and attempts restoration of the preceding configuration. Standard frequencies outside the extended ranges remain available. Manual Extended awaits physical validation.
 
 ### LiveArea Policy
 
-LiveArea is handled independently of game adaptation. Automatic mode restores a configured baseline rather than interpreting system animations as a game workload. The fallback baseline is 333 MHz CPU / 166 MHz GPU / 111 MHz XBAR.
+LiveArea and system apps use system-managed clocks in this stability build. VitaTuner does not automatically apply game clocks or locks there.
 
-Performance selects 500/222 MHz, Autonomy applies reduced CPU/GPU limits and Custom uses its configured fixed minimum or adaptive maximum. Manual changes in LiveArea can remain in effect during the current session. Application transitions restore the applicable policy instead of leaving the shell at the last game's reduced clocks.
+Application handoff releases the previous game locks, hides HUD sampling and waits two seconds for a stable foreground identity before applying a game profile. Explicit conventional manual changes remain possible, but non-game clock locking is disabled in this pilot.
 
 ## ACE: Adaptive Clock Engine
 
@@ -270,7 +271,7 @@ Each metric uses a representation appropriate to its data, reusing one native gr
 | CPU history | Temporal trace of peak utilization |
 | Venezia | Eight utilization bars for codec-engine processors, not GPU usage |
 
-Hardware samples are collected approximately every 500 ms. Conventional clocks use system readback. Extended labels identify verified selector/divisor pairs with rounded nominal estimates. The existing 60 graphic planes are shared by all modes. Only eight small core text labels were added. The renderer caches unchanged geometry and colors. Venezia counter sampling is shared with DEV. The native graph system has been exercised on retail hardware. New v0.45 changes await physical validation.
+Hardware samples are collected approximately every 500 ms. Conventional clocks use system readback. Extended labels identify verified selector/divisor pairs with rounded nominal estimates. The existing 60 graphic planes are shared by all modes. Only eight small core text labels were added. The renderer caches unchanged geometry and colors. Venezia counter sampling is shared with DEV. The native graph system has been exercised on retail hardware. In v0.46.2 HUD updates are capped at 10 Hz and paused during foreground transitions. New stability changes await physical validation.
 
 ### HUD Visibility and Localization
 
@@ -351,7 +352,7 @@ The local implementation is written in C/C++ using taiHEN, ScePaf, Vita Developm
 
 ## Installation
 
-Two optional methods: a self-contained **VitaTuner-Installer-v0.45.vpk** or the **VitaTuner-v0.45-manual.zip** package. The VPK installer checks the active taiHEN configuration, previews known clock-plugin conflicts, backs up existing files, verifies 24 components and comments only recognized competing entries. Press X to confirm, Circle to cancel. Reboot after success. No third-party files are deleted.
+Two optional methods: a self-contained **VitaTuner-Installer-v0.46.2.vpk** or the **VitaTuner-v0.46.2-manual.zip** package. The VPK installer checks the active taiHEN configuration, previews known clock-plugin conflicts, backs up existing files, verifies 24 components and comments only recognized competing entries. The installer uses a larger 16 x 16 terminal font, color-coded steps and a real progress bar. Triangle toggles optional post-reboot verification, X installs and requests a reboot, Square checks files, Circle exits. No third-party files are deleted.
 
 Manual installation uses three modules in ur0:tai and the native resource plus language catalogs in ur0:data/VitaTuner. Merge the following entries into the active taiHEN configuration, preserving other entries:
 
@@ -364,7 +365,7 @@ ur0:tai/VitaTuner_Shell.suprx
 ur0:tai/VitaTuner_Settings.suprx
 ```
 
-See [the complete installation and recovery guide](Docs/INSTALLATION.md). Both packages are available from the [v0.45 Alpha 1 pre-release](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.45-alpha.1).
+See [the complete installation and recovery guide](Docs/INSTALLATION.md). Both packages are available from the [v0.46.2 Alpha 2 pre-release](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.46.2-alpha.2).
 
 ## Plugin file structure
 
@@ -391,12 +392,12 @@ See [Advanced clock research](Docs/ADVANCED-CLOCK-RESEARCH.md) and [Changelog](D
 ## Current Status and Limitations
 
 - **master** is the consolidated source and documentation branch.
-- v0.45 host tests and build verification passed. Manual Extended, recovery, installer and lock-screen behavior still need physical validation.
+- v0.46.2 host tests and build verification passed. The LiveArea/GPU stability changes, new installer layout, cold reset and one-shot post-reboot reopening still need physical validation.
 - FPS measures framebuffer submissions, not necessarily unique frames or internal GPU execution time.
 - Smart FPS Target is heuristic. Direct GPU busy utilization is not implemented.
 - Battery autonomy gains require comparable, unplugged gameplay and valid current data.
-- Experimental clocks can freeze the console. Restoration is best effort, not guaranteed during a driver hang.
-- The first public binary pre-release is v0.45 Alpha 1. The current plugin source is available on master. The automatically generated archives for the Alpha 1 tag contain the earlier documentation snapshot because the tag predates source publication. Use master for source, and the named release packages for installation.
+- Intermediate GPU clocks are disabled in games pending investigation. Experimental CPU clocks can still freeze the console. Restoration is best effort, not guaranteed during a driver hang.
+- The current public pre-release is v0.46.2 Alpha 2. Source is available on master and the matching release tag. Use the named release packages for installation.
 
 ## Credits
 

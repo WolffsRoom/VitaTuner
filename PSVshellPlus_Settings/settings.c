@@ -294,8 +294,8 @@ static const struct {const char *id,*text;} labels[]={
  {"vt_compare","Previous benchmark comparison"},
 
  {"vt_memory_enable","Smart Clock Memory"},
- {"vt_ace_ext","Experimental clocks (ACE / Manual)"},
- {"vt_ace_ext_help","Opt-in for games. ACE adapts, Manual uses CPU/GPU arrows in Complete mode. Manual is temporary and locks both domains. MHz labels are nominal estimates. Restart the game after enabling. Telemetry gaps can recover after stable performance. Driver or readback failure disables Extended for the session. May freeze. Unexpected reboot disables this option."},
+ {"vt_ace_ext","Experimental CPU clocks (ACE / Manual)"},
+ {"vt_ace_ext_help","Experimental CPU only for games. GPU uses conventional clocks. Manual uses CPU arrows in Complete mode and is temporary. MHz labels are nominal estimates. Restart the game after enabling. Telemetry gaps can recover after stable performance. Driver or readback failure disables Extended for the session. May freeze. Unexpected reboot disables this option."},
  {"vt_memory_help","Optional. Learns clocks after 30 stable seconds in a game. On the next launch, tests one step at a time toward the saved clocks after warming up. Falls back if FPS drops. Changes take effect on next game launch."},
  {"vt_ace_mode0","Manual / Off"},
  {"vt_ace_mode1","Performance"},
@@ -859,7 +859,7 @@ static int unload_module(SceUID modid,SceSize args,const void *argp,int flags,vo
  return TAI_NEXT(unload_module,refs[UNLOAD],modid,args,argp,flags,option,status);
 }
 int __module_start(SceSize argc,const void *args) {
- vt_locale_load(vt_system_language());vt_log("VitaTuner Settings v0.45 start");
+ vt_locale_load(vt_system_language());vt_log("VitaTuner Settings v0.46 start");
  hooks[LOAD]=taiHookFunctionImport(&refs[LOAD],"SceSettings",0xCAE9ACE6,0x2DCC4AFA,load_module);
  hooks[UNLOAD]=taiHookFunctionImport(&refs[UNLOAD],"SceSettings",0xCAE9ACE6,0x2415F8A4,unload_module);
  vt_log_ids("start hooks");

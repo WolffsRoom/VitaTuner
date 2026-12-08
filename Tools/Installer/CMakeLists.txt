@@ -5,9 +5,9 @@ set(COMMON "$ENV{VITASDK}/share/gcc-arm-vita-eabi/samples/common")
 add_executable(installer main.c "${COMMON}/debugScreen.c")
 target_include_directories(installer PRIVATE "${COMMON}")
 target_compile_options(installer PRIVATE -O2 -Wall -Wextra)
-target_link_libraries(installer SceDisplay_stub SceCtrl_stub)
+target_link_libraries(installer SceDisplay_stub SceCtrl_stub ScePower_stub)
 vita_create_self(eboot.bin installer UNSAFE)
-vita_create_vpk(VitaTuner-Installer-v0.45.vpk VTIN00001 eboot.bin VERSION "00.45" NAME "VitaTuner Installer"
+vita_create_vpk(VitaTuner-Installer-v0.46.2.vpk VTIN00001 eboot.bin VERSION "00.46" NAME "VitaTuner Installer"
   FILE "payload/00.bin" "payload/00.bin"
   FILE "payload/01.bin" "payload/01.bin"
   FILE "payload/02.bin" "payload/02.bin"

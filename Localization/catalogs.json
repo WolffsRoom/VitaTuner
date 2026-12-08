@@ -287,8 +287,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "en-gb": {
     "vt_ace": "Performance profiles / ACE",
@@ -578,8 +578,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "pt-br": {
     "vt_ace": "Perfis de desempenho / ACE",
@@ -869,8 +869,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Clocks experimentais (ACE / Manual)",
-    "vt_ace_ext_help": "Para jogos. ACE adapta. Manual: setas CPU/GPU no menu Completo, par temporario com ambos locks. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao."
+    "vt_ace_ext": "Clocks experimentais da CPU (ACE / Manual)",
+    "vt_ace_ext_help": "Somente CPU experimental em jogos. GPU usa clocks convencionais. Clocks manuais da CPU sao temporarios. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao."
   },
   "fr": {
     "vt_ace": "Profils de performance / ACE",
@@ -1160,8 +1160,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "es": {
     "vt_ace": "Perfiles de rendimiento / ACE",
@@ -1451,8 +1451,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "de": {
     "vt_ace": "Leistungsprofile / ACE",
@@ -1742,8 +1742,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "it": {
     "vt_ace": "Profili prestazioni / ACE",
@@ -2033,8 +2033,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "nl": {
     "vt_ace": "Prestatieprofielen / ACE",
@@ -2324,8 +2324,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "ru": {
     "vt_ace": "Профили производительности / ACE",
@@ -2615,8 +2615,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "ja": {
     "vt_ace": "パフォーマンスプロファイル / ACE",
@@ -2906,8 +2906,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "ko": {
     "vt_ace": "성능 프로필 / ACE",
@@ -3197,8 +3197,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "zh-s": {
     "vt_ace": "性能配置 / ACE",
@@ -3488,8 +3488,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "zh-t": {
     "vt_ace": "效能設定檔 / ACE",
@@ -3779,8 +3779,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "fi": {
     "vt_ace": "Suorituskykyprofiilit / ACE",
@@ -4070,8 +4070,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "sv": {
     "vt_ace": "Prestandaprofiler / ACE",
@@ -4361,8 +4361,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "da": {
     "vt_ace": "Ydelsesprofiler / ACE",
@@ -4652,8 +4652,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "no": {
     "vt_ace": "Ytelsesprofiler / ACE",
@@ -4943,8 +4943,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "pl": {
     "vt_ace": "Profile wydajności / ACE",
@@ -5234,8 +5234,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "tr": {
     "vt_ace": "Performans profilleri / ACE",
@@ -5525,8 +5525,8 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Experimental clocks (ACE / Manual)",
-    "vt_ace_ext_help": "For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
+    "vt_ace_ext": "Experimental CPU clocks (ACE / Manual)",
+    "vt_ace_ext_help": "Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option."
   },
   "pt": {
     "vt_ace": "Perfis de desempenho / ACE",
@@ -5816,7 +5816,7 @@
     "vt_lab_83": "CPU 83 MHz",
     "vt_lab_111": "CPU 111 MHz",
     "vt_lab_166": "CPU 166 MHz",
-    "vt_ace_ext": "Clocks experimentais (ACE / Manual)",
-    "vt_ace_ext_help": "Para jogos. ACE adapta. Manual: setas CPU/GPU no menu Completo, par temporario com ambos locks. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao."
+    "vt_ace_ext": "Clocks experimentais da CPU (ACE / Manual)",
+    "vt_ace_ext_help": "Somente CPU experimental em jogos. GPU usa clocks convencionais. Clocks manuais da CPU sao temporarios. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao."
   }
 }

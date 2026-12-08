@@ -54,8 +54,8 @@ vt_ace_cpu_min222	222 MHz
 vt_ace_cpu_min333	333 MHz
 vt_ace_cpu_min444	444 MHz
 vt_ace_cpu_min500	500 MHz
-vt_ace_ext	Experimental clocks (ACE / Manual)
-vt_ace_ext_help	For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option.
+vt_ace_ext	Experimental CPU clocks (ACE / Manual)
+vt_ace_ext_help	Experimental CPU only in games. GPU uses conventional clocks. Manual CPU clocks are temporary. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option.
 vt_ace_gpu_max	GPU макс.
 vt_ace_gpu_max111	111 MHz
 vt_ace_gpu_max166	166 MHz

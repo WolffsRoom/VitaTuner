@@ -7,3 +7,7 @@ v0.43 tested 12 direct ARM selector/divisor pairs in three bracketed repetitions
 v0.44 in-game RE4: extended 29.27 FPS / median P90 35.83 ms (147 samples), conventional 29.28 FPS / 35.32 ms (220 samples in a later segment). All extended physical mappings verified. 42 samples at nominal CPU420/GPU190 sustained 29.97 FPS. Fallback triggered by three missing telemetry ticks. Different scene segments and no valid discharge readings: not a controlled efficiency comparison.
 
 v0.45 adds controlled recovery, faster bounded stepping, detailed diagnostics, and Manual Extended. Driver or register mismatch continues to block experimental use for the session. No raw PLL or voltage writes. No sustained stability or measured battery gain established. GPU utilization research remains separate. See changelog and installation for the current status.
+
+## Stability follow-up (v0.46.2)
+
+A reported GPU crash during experimental ACE gameplay was confirmed by a game-process graphics dump. No page fault was indicated by the captured BIF/MMU fields. The dump alone cannot establish the clock transition as the cause. Intermediate GPU selectors are temporarily disabled in gameplay while conventional GPU states and optional ARM Extended remain available. The developer validation interface retains research points but should not be used during stability isolation. No measured battery-life improvement or proven long-term stability is claimed.

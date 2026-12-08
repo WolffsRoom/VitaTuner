@@ -1,5 +1,9 @@
 #pragma once
 #include <stdint.h>
+/* Stability pilot: keep direct GPU selectors in the isolated lab only. */
+#define VT_ACE_DIRECT_GPU_ENABLED 0
+static inline int vt_ace_game_extended(int gpu,int enabled){return enabled&&(!gpu||VT_ACE_DIRECT_GPU_ENABLED);}
+
 /* Extended nominal labels are rounded throughput estimates, NOT measured physical MHz.
  * Only combinations validated on retail in v0.43 are included. */
 typedef struct {unsigned mhz,base,selector,div;} VtAceClockPoint;

@@ -54,8 +54,8 @@ vt_ace_cpu_min222	222 MHz
 vt_ace_cpu_min333	333 MHz
 vt_ace_cpu_min444	444 MHz
 vt_ace_cpu_min500	500 MHz
-vt_ace_ext	Clocks experimentais (ACE / Manual)
-vt_ace_ext_help	Para jogos. ACE adapta. Manual: setas CPU/GPU no menu Completo, par temporario com ambos locks. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao.
+vt_ace_ext	Clocks experimentais da CPU (ACE / Manual)
+vt_ace_ext_help	Somente CPU experimental em jogos. GPU usa clocks convencionais. Clocks manuais da CPU sao temporarios. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao.
 vt_ace_gpu_max	GPU máxima
 vt_ace_gpu_max111	111 MHz
 vt_ace_gpu_max166	166 MHz

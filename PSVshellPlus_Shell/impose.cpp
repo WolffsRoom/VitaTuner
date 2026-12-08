@@ -96,10 +96,12 @@ namespace psvs
 	}
 	// Native power_manage_plugin lock page (retail resource ID).
 	static bool LockScreenVisible(){
+		static uint32_t last=0;static bool visible=false;
+		uint32_t now=sceKernelGetProcessTimeLow();if(last&&now-last<100000u)return visible;last=now;
 		Plugin *plugin=Plugin::Find("power_manage_plugin");
-		if(!plugin)return false;
+		if(!plugin)return visible=false;
 		ui::Scene *page=plugin->PageRoot(IDParam(0xA3C0A317u));
-		return page&&page->IsVisible();
+		return visible=page&&page->IsVisible();
 	}
 	static void ApplyHudSelection(){
 		if(s_hudMode<0||s_hudMode>4)s_hudMode=0;
@@ -134,18 +136,18 @@ namespace psvs
 			static int oldGate=-1;int gate=(s_prefSeen&&s_lastDisk.auto_hide?1:0)|(stable?2:0)|(game?4:0)|(menuVisible?8:0);
 			if(gate!=oldGate){oldGate=gate;vt_shell_log("HUD_AUTO_GATE",gate,tracker::GetCurrentPID());}
 			static bool wasLocked=false;
-			bool locked=LockScreenVisible();
+			bool locked=stable&&LockScreenVisible();
 			if(locked!=wasLocked){
 				vt_shell_log(locked?"HUD_LOCK_HIDE":"HUD_LOCK_RESTORE",s_hudMode,s_graphEnabled,s_gestureHidden);
 				if(!locked){ResetGesture(h,now);}
 				wasLocked=locked;
 			}
-			bool visible=!locked&&GestureUpdate(h,now,gesture,effective==5,automatic);
+			bool visible=stable&&!locked&&GestureUpdate(h,now,gesture,effective==5,automatic);
 			h->SetAutoVisible(visible);
 			if(s_prefSeen)h->ApplyColors(s_hudMode!=Impose::HudMode_Micro&&(s_lastDisk.hud_mask&128)!=0);
 			if(vt_graph_allowed(s_hudMode))h->SetFrameGraph(s_graphEnabled&&stable&&game&&visible?1:0);
-			if(stable&&visible&&(game||now-s_hudTick>=100000u)){h->Tick();s_hudTick=now;}
-			else if(!visible)psvsSetFpsCounterTarget(tracker::GetFpsCounterTarget());
+			if(stable&&visible&&now-s_hudTick>=100000u){h->Tick();s_hudTick=now;}
+			else if(!visible)psvsSetFpsCounterTarget(stable?tracker::GetFpsCounterTarget():PSVS_FPS_COUNTER_TARGET_NONE);
 		}
 	}
 	static wstring HudLabel(){
@@ -172,7 +174,7 @@ namespace psvs
 		}
 		ApplyHudSelection();
 		Hud *h=Hud::GetCurrentHud();
-		if(!h)psvsSetFpsCounterTarget((tracker::BenchmarkActive()||tracker::AceActive()||tracker::SessionTracking())?tracker::GetFpsCounterTarget():PSVS_FPS_COUNTER_TARGET_NONE);if(h&&s_prefSeen){h->ApplyAppearance(s_lastDisk.opacity);if(tracker::TransitionStable())h->ApplyPixelShift(s_lastDisk.oled!=0,now);}
+		if(!h)psvsSetFpsCounterTarget((tracker::TransitionStable()&&(tracker::BenchmarkActive()||tracker::AceActive()||tracker::SessionTracking()))?tracker::GetFpsCounterTarget():PSVS_FPS_COUNTER_TARGET_NONE);if(h&&s_prefSeen){h->ApplyAppearance(s_lastDisk.opacity);if(tracker::TransitionStable())h->ApplyPixelShift(s_lastDisk.oled!=0,now);}
 	}
 
 	void Impose::ControlButtonCBFun(int32_t type, ui::Handler *self, ui::Event *e, void *userdata)
@@ -187,10 +189,11 @@ namespace psvs
 		ui::Widget *wdg = (ui::Widget *)self;
 		Hud *currHud = NULL;
 		int32_t(*clockSet)(int clock) = NULL;
-		PSVSClockFrequency clock;
-		psvsGetClockFrequency(&clock);
+		PSVSClockFrequency clock={0};
+		if(psvsGetClockFrequency(&clock)<0)return;
 			 
 		uint32_t action=wdg->GetName().GetIDHash();
+		if(!tracker::TransitionStable())return;
 		if(s_quickMode<2){
 			bool profile=false;for(unsigned i=0;i<4;++i)if(action==IDParam(s_profileIds[i]).GetIDHash())profile=true;
 			bool hud=action==IDParam("vt_horizontal_toggle").GetIDHash()||action==psvs_button_impose_hud_down||action==psvs_button_impose_hud_up||action==psvs_button_impose_hud_pos_down||action==psvs_button_impose_hud_pos_up||action==IDParam("vt_graph_toggle").GetIDHash()||action==IDParam("vt_graph_metric_down").GetIDHash()||action==IDParam("vt_graph_metric_up").GetIDHash();
@@ -510,7 +513,7 @@ namespace psvs
 
 	void Impose::LockCBFun(int32_t type, ui::Handler *self, ui::Event *e, void *userdata)
 	{
-		if(s_quickMode<2)return;
+		if(s_quickMode<2||!tracker::TransitionStable()||!tracker::AceAvailable())return;
 		tracker::CancelAce();
 		ui::CheckBox *wdg = (ui::CheckBox *)self;
 		ScePID pid = psvs::tracker::GetCurrentPID();
@@ -540,7 +543,7 @@ namespace psvs
 
 	void Impose::Update(void *arg)
 	{
-		PSVSClockFrequency clock;
+		PSVSClockFrequency clock={0};
 		wstring wtext;
 		wchar_t wbuf[16];
 		uint32_t tickNow = sceKernelGetProcessTimeLow();
@@ -554,7 +557,7 @@ namespace psvs
 
 			// Read clocks only when the full menu instantiated clock fields.
 			clock=obj->oldClock;
-			if(obj->cpu||obj->gpu||obj->xbar)tracker::DisplayClocks(&clock);
+			if((obj->cpu||obj->gpu||obj->xbar)&&tracker::DisplayClocks(&clock)<0)return;
 
 			if (obj->cpu&&obj->oldClock.cpu != clock.cpu) {
 				sce_paf_swprintf(wbuf, 16, L"%ls%d MHz",L"", clock.cpu);
@@ -692,7 +695,7 @@ namespace psvs
 			if(labTest){labTest->SetString(vt_w("vt_lab_test_label","Test"));labTest->AddEventCallback(ui::Button::CB_BTN_DECIDE,ControlButtonCBFun,this);}
 			UpdateLabControl(true);UpdateBenchControl();
 		}
-		vt_shell_log("QUICK_MODE_045",s_quickMode);
+		vt_shell_log("QUICK_MODE_046",s_quickMode);
 		common::MainThreadCallList::Register(Update,this);
 	}
 

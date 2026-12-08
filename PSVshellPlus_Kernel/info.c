@@ -19,7 +19,8 @@ static volatile SceInt32 s_benchActive=0;
 static volatile SceInt32 s_frameLock = 0;
 static volatile SceInt32 s_resetFrame = 1;
 static SceInt32 s_perfFps = 0;
-static SceInt32 s_casShift = 0;
+static SceInt32 s_casShift = -1;
+extern int vtKernelRangeReadable(const void *,unsigned);
 
 int(*_sceVeneziaGetProcessorLoad)(PSVSVenezia *data) = NULL;
 
@@ -28,123 +29,53 @@ SceInt32 psvsGetFps()
 	return sceAtomicLoad32AcqRel(&s_perfFps);
 }
 
-SceInt32 psvsSetRecommendedCasShift(char *name, SceInt32 namelen)
-{
-	char appName[10];
-	SceKernelPhyMemPart *memPart = NULL;
-
-	if (namelen > sizeof(appName) || name == NULL)
-		return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
-
-	sceKernelStrncpyFromUser(appName, name, namelen);
-
-	SceUInt32 sysrootCas = sceKernelSysrootGetCurrentAddressSpaceCB();
-	SceUInt32 sysrootCasSearch = sysrootCas;
-	SceInt32 shift = 0;
-	SceUInt32 searchType = -1;
-	SceInt32 iAppName = *(SceInt32 *)appName;
-
-	if (iAppName == 0x6E69616D) { // "main"
-		searchType = SCE_KERNEL_PARTITION_MEMTYPE_MAIN | SCE_KERNEL_PARTITION_OWNER_SYSTEM;
-	}
-	else if (iAppName == 0x656D6167) { // "game"
-		searchType = SCE_KERNEL_PARTITION_MEMTYPE_MAIN | SCE_KERNEL_PARTITION_OWNER_GAME;
-	}
-
-	for (int i = 0; i < 7; i++)
-	{
-		sysrootCasSearch = sysrootCas;
-		shift = 0x1000 * i;
-		sysrootCasSearch += shift;
-
-		if (*(SceKernelPhyMemPart **)(sysrootCasSearch + 328) < 0x1000000 && *(SceKernelPhyMemPart **)(sysrootCasSearch + 328) > 0x1000) {
-			memPart = *(SceKernelPhyMemPart **)(sysrootCasSearch + 328);
-			if (searchType != -1) {
-				if (memPart->type == searchType)
-					break;
-			}
-			else {
-				if (strstr(memPart->name, appName))
-					break;
-			}
-		}
-	}
-
-	s_casShift = shift;
-
-	return SCE_OK;
+static SceKernelPhyMemPart *vtReadPart(uintptr_t slot){
+ if((slot&3u)||!vtKernelRangeReadable((const void *)slot,sizeof(SceKernelPhyMemPart *)))return NULL;
+ SceKernelPhyMemPart *p=*(SceKernelPhyMemPart *volatile *)slot;
+ uintptr_t addr=(uintptr_t)p;
+ // Retain the upstream low-address partition heuristic, but validate the
+ // mapped structure before touching any of its members.
+ if(addr<=0x1000u||addr>=0x1000000u||(addr&3u)||!vtKernelRangeReadable(p,sizeof(*p)))return NULL;
+ return p;
 }
-
-SceInt32 psvsGetMem(SceInt32 casShift, PSVSMem *mem)
-{
-	if (!mem)
-		return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
-
-	PSVSMem kmemUsage;
-	ScePhyMemPartInfoCore info;
-	SceUInt32 sysrootCas = sceKernelSysrootGetCurrentAddressSpaceCB();
-
-	if (casShift < 0) {
-		sysrootCas += s_casShift;
-	}
-	else {
-		sysrootCas += casShift;
-	}
-
-	if (*(SceKernelPhyMemPart **)(sysrootCas + 328) < 0x1000000) {
-
-		if (*(SceKernelPhyMemPart **)(sysrootCas + 328) > 0x1000) {
-			sceKernelGetPhyMemPartInfoCore(*(SceKernelPhyMemPart **)(sysrootCas + 328), &info);
-			PSVS_CHECK_ASSIGN(kmemUsage, mainFree, info.freeSize);
-			PSVS_CHECK_ASSIGN(kmemUsage, mainTotal, info.totalSize);
-		}
-		else {
-			PSVS_CHECK_ASSIGN(kmemUsage, mainFree, 0);
-			PSVS_CHECK_ASSIGN(kmemUsage, mainTotal, 0);
-		}
-
-		if (*(SceKernelPhyMemPart **)(sysrootCas + 332) > 0x1000) {
-			sceKernelGetPhyMemPartInfoCore(*(SceKernelPhyMemPart **)(sysrootCas + 332), &info);
-			PSVS_CHECK_ASSIGN(kmemUsage, cdramFree, info.freeSize);
-			PSVS_CHECK_ASSIGN(kmemUsage, cdramTotal, info.totalSize);
-		}
-		else {
-			PSVS_CHECK_ASSIGN(kmemUsage, cdramFree, 0);
-			PSVS_CHECK_ASSIGN(kmemUsage, cdramTotal, 0);
-		}
-
-		if (*(SceKernelPhyMemPart **)(sysrootCas + 316) > 0x1000) {
-			sceKernelGetPhyMemPartInfoCore(*(SceKernelPhyMemPart **)(sysrootCas + 316), &info);
-			PSVS_CHECK_ASSIGN(kmemUsage, phycontFree, info.freeSize);
-			PSVS_CHECK_ASSIGN(kmemUsage, phycontTotal, info.totalSize);
-		}
-		else {
-			PSVS_CHECK_ASSIGN(kmemUsage, phycontFree, 0);
-			PSVS_CHECK_ASSIGN(kmemUsage, phycontTotal, 0);
-		}
-
-		if (*(SceKernelPhyMemPart **)(sysrootCas + 324) > 0x1000) {
-			sceKernelGetPhyMemPartInfoCore(*(SceKernelPhyMemPart **)(sysrootCas + 324), &info);
-			PSVS_CHECK_ASSIGN(kmemUsage, cdialogFree, info.freeSize);
-			PSVS_CHECK_ASSIGN(kmemUsage, cdialogTotal, info.totalSize);
-		}
-		else {
-			PSVS_CHECK_ASSIGN(kmemUsage, cdialogFree, 0);
-			PSVS_CHECK_ASSIGN(kmemUsage, cdialogTotal, 0);
-		}
-	}
-	else {
-		PSVS_CHECK_ASSIGN(kmemUsage, mainFree, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, mainTotal, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, cdramFree, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, cdramTotal, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, phycontFree, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, phycontTotal, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, cdialogFree, 0);
-		PSVS_CHECK_ASSIGN(kmemUsage, cdialogTotal, 0);
-	}
-
-	return sceKernelCopyToUser(mem, &kmemUsage, sizeof(PSVSMem));
+SceInt32 psvsSetRecommendedCasShift(char *name,SceInt32 namelen){
+ char appName[10]={0};s_casShift=-1;
+ if(!name||namelen<2||namelen>(int)sizeof(appName))return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+ if(sceKernelStrncpyFromUser(appName,name,namelen)<0)return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+ appName[9]=0;
+ uintptr_t base=sceKernelSysrootGetCurrentAddressSpaceCB();
+ if(!base)return SCE_KERNEL_ERROR_UNSUP;
+ int type=-1;
+ if(!strcmp(appName,"main"))type=SCE_KERNEL_PARTITION_MEMTYPE_MAIN|SCE_KERNEL_PARTITION_OWNER_SYSTEM;
+ else if(!strcmp(appName,"game"))type=SCE_KERNEL_PARTITION_MEMTYPE_MAIN|SCE_KERNEL_PARTITION_OWNER_GAME;
+ for(int i=0;i<7;++i){
+  SceKernelPhyMemPart *part=vtReadPart(base+0x1000u*i+328);
+  if(!part)continue;
+  if(type!=-1){if(part->type!=type)continue;}
+  else{char n[33]={0};memcpy(n,part->name,32);if(!strstr(n,appName))continue;}
+  s_casShift=0x1000*i;return SCE_OK;
+ }
+ return SCE_KERNEL_ERROR_UNSUP;
+}
+static int vtReadMemPair(uintptr_t slot,SceUInt32 *freeSize,SceUInt32 *totalSize){
+ SceKernelPhyMemPart *part=vtReadPart(slot);
+ ScePhyMemPartInfoCore info={0};
+ if(!part||!sceKernelGetPhyMemPartInfoCore||sceKernelGetPhyMemPartInfoCore(part,&info)<0||info.freeSize>info.totalSize)return 0;
+ *freeSize=info.freeSize;*totalSize=info.totalSize;return 1;
+}
+SceInt32 psvsGetMem(SceInt32 casShift,PSVSMem *mem){
+ if(!mem)return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+ PSVSMem m={0};
+ int shift=casShift<0?s_casShift:casShift;
+ if(shift<0||shift>0x6000||(shift&0xfff)||!sceKernelGetPhyMemPartInfoCore)return SCE_KERNEL_ERROR_UNSUP;
+ uintptr_t base=sceKernelSysrootGetCurrentAddressSpaceCB();
+ if(!base)return SCE_KERNEL_ERROR_UNSUP;
+ base+=shift;
+ if(!vtReadMemPair(base+328,&m.mainFree,&m.mainTotal))return SCE_KERNEL_ERROR_UNSUP;
+ vtReadMemPair(base+332,&m.cdramFree,&m.cdramTotal);
+ vtReadMemPair(base+316,&m.phycontFree,&m.phycontTotal);
+ vtReadMemPair(base+324,&m.cdialogFree,&m.cdialogTotal);
+ return sceKernelCopyToUser(mem,&m,sizeof(m));
 }
 
 SceVoid psvsResetFps()
@@ -220,8 +151,8 @@ SceInt32 psvsGetVeneziaInfo(PSVSVenezia *data)
 		tai_module_info_t info;
 		memset(&info, 0, sizeof(tai_module_info_t));
 		info.size = sizeof(tai_module_info_t);
-		taiGetModuleInfoForKernel(KERNEL_PID, "SceCodecEngineWrapper", &info);
-		module_get_offset(KERNEL_PID, info.modid, 0, 0x36EC | 1, (uintptr_t *)&_sceVeneziaGetProcessorLoad);
+		if(taiGetModuleInfoForKernel(KERNEL_PID, "SceCodecEngineWrapper", &info)>=0)
+			module_get_offset(KERNEL_PID, info.modid, 0, 0x36EC | 1, (uintptr_t *)&_sceVeneziaGetProcessorLoad);
 	}
 
 	if (_sceVeneziaGetProcessorLoad)

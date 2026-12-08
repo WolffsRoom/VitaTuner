@@ -1,3 +1,4 @@
+#include "../Shared/install_verify.h"
 #include "../Shared/ace_recovery.h"
 #include "../Shared/validation_suite.h"
 #include <assert.h>
@@ -18,6 +19,16 @@
 #include "../Shared/session_history.h"
 int main(void) {
  {
+  VtInstallRequest q={VT_INSTALL_MAGIC,VT_INSTALL_BUILD,17,1};
+  VtInstallResult v={0};v.magic=q.magic;v.build=q.build;v.token=q.token;
+  assert(sizeof(q)==16&&sizeof(v)==48);
+  assert(vt_install_valid(&q)&&vt_install_result_matches(&q,&v));
+  ++v.token;assert(!vt_install_result_matches(&q,&v));
+  q.automatic=2;assert(!vt_install_valid(&q));
+  q.automatic=0;q.token=0;assert(!vt_install_valid(&q));
+ }
+
+ {
   VtExtRecovery r={0};assert(vt_ext_recovery_begin(&r));
   for(unsigned j=0;j<19;++j)assert(vt_ext_recovery_tick(&r,1)==0);
   assert(vt_ext_recovery_tick(&r,0)==0&&r.good==0);
@@ -33,6 +44,8 @@ int main(void) {
   assert(vt_ace_down(&es,&ec,590,18000,90,0)==420);
   es.cpu_failures=1;assert(vt_ace_down(&es,&ec,600,16667,40,0)==420);
   assert(vt_ace_down(&es,&ec,600,16667,40,1)==166);
+  assert(!vt_ace_game_extended(1,1)&&vt_ace_game_extended(0,1));
+  es.gpu=166;assert(vt_ace_down(&es,&ec,600,16667,40,1)==111);
   es.experimental=0;assert(vt_ace_down(&es,&ec,600,16667,40,0)==333);
   VtAceClockPoint m={0};assert(vt_ace_cpu_point(245,&m)&&m.selector==7&&m.div==4);
   assert(vt_ace_cpu_point(285,&m)&&m.selector==7&&m.div==2);

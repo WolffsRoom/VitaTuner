@@ -18,6 +18,7 @@
 | ur0:data/VitaTuner/power_sessions/ | CSV gameplay metrics and power diagnostics |
 | ur0:data/VitaTuner/clock_lab_series/ | Raw clock validation series |
 | ur0:data/VitaTuner/shell.log and settings.log | Diagnostic events |
+| ur0:data/VitaTuner/installer.verify.request, .claim, .receipt, .result | Optional versioned one-shot verification records, consumed without a persistent auto-launch entry |
 | ur0:data/VitaTuner/installer-backups/ | Verified installer backups and restore manifest |
 | ux0:data/VitaTuner/GpuBench/ | Optional Validation app journals and benchmark CSVs |
 

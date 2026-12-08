@@ -1,6 +1,6 @@
 # Building VitaTuner
 
-The current source snapshot corresponds to the v0.45 development implementation used for Alpha 1. It includes the kernel, shell and native Settings modules, shared policies, RCO XML/textures, localization catalogs, installer and GPU validation application. Build dependencies and generated artifacts are not committed.
+The current source snapshot corresponds to the v0.46.2 development implementation used for Alpha 2. It includes the kernel, shell and native Settings modules, shared policies, RCO XML/textures, localization catalogs, installer and GPU validation application. Build dependencies and generated artifacts are not committed.
 
 ## Plugin modules and native resources (Windows)
 
@@ -65,8 +65,8 @@ _build/host/test_config
 
 ## Verification and release notes
 
-For this source publication, the host tests, all three module builds, ARM ELF/FSELF round-trip checks, RCO build and both VPK builds succeeded from the public working tree using separately installed local dependencies. The RCO matched the Alpha 1 artifact byte-for-byte. Rebuilt module containers differ in hashes from the previously published binaries, including build-path metadata and module fingerprints. A bit-for-bit reproducible build is not established.
+The v0.46.2 local development build passed the host policy/protocol tests, installer config-editor test, three module builds, ARM ELF/FSELF round-trip verification and RCO generation. The installer VPK compiled and all 24 bundled components were checked against the build outputs. The matching source files are included on master. A bit-for-bit reproducible build is not established. The portable public build scripts remain available, but a fresh build from the public checkout of this revision has not been independently rerun.
 
-The published Alpha 1 installer and manual ZIP have not been replaced. The original release tag was created before the source publication, so its automatically generated GitHub source archives contain the earlier documentation snapshot. Use the master branch to obtain the current source. Physical testing of v0.45 remains pending. See TESTING.md and INSTALLATION.md.
+Physical validation of the stability changes, reboot and one-shot installer reopening is pending. See TESTING.md and INSTALLATION.md.
 
 Proprietary SDKs, external dependency trees, local diagnostics, console backups and build outputs are intentionally excluded. Original PSVshellPlus and HENkaku MIT notices are preserved in LICENSE and Docs/HENkaku-LICENSE.txt. See PROVENANCE.md for attribution.

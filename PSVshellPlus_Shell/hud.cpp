@@ -683,7 +683,7 @@ namespace psvs
 	void HudFull::Update(void *arg)
 	{
 		wstring wtext;
-		PSVSMem mem;
+		PSVSMem mem={0};
 		uint32_t tickNow = sceKernelGetProcessTimeLow();
 		HudFull *obj = (HudFull *)arg;
 		if(!obj->clockTick||tickNow-obj->clockTick>=500000u){
@@ -831,8 +831,8 @@ namespace psvs
 	{
 		wstring wtext;
 		wchar_t wbuf[16];
-		PSVSMem mem;
-		PSVSBattery bat;
+		PSVSMem mem={0};
+		PSVSBattery bat={0};
 		uint32_t tickNow = sceKernelGetProcessTimeLow();
 		HudDev *obj = (HudDev *)arg;
 		if(!obj->clockTick||tickNow-obj->clockTick>=500000u){

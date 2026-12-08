@@ -3,6 +3,7 @@
 #include <kernel/iofilemgr.h>
 #include <power.h>
 #include <rtc.h>
+#include <sce_atomic.h>
 #include <libdbg.h>
 #include <paf.h>
 
@@ -27,6 +28,7 @@
 #include "../Shared/validation_suite.h"
 #include "../Shared/ace_extended_io.h"
 #include "../Shared/ace_recovery.h"
+#include "../Shared/install_verify.h"
 
 using namespace paf;
 
@@ -69,6 +71,10 @@ namespace tracker
 	static uint32_t s_tickOld = 0;
 	static uint32_t s_transitionTick=0;
 	static bool s_pendingProfile=false;
+	static volatile SceInt32 s_resumePending=0;
+	static SceUID s_powerCallbackId=-1;
+	static int s_powerCallbackSlot=-1;
+	static bool s_transitionReleased=false;
 	static char s_pendingName[32]={0};
 	bool TransitionStable(){return !s_pendingProfile;}
 	bool IsSettingsForeground(){return s_currAppName&&*s_currAppName==L"NPXS10015";}
@@ -210,31 +216,56 @@ namespace tracker
 		if(vt_ext_guard_clear()<0){s_extBootBlocked=true;s_aceGuard=false;vt_shell_log("ACE_EXT_GUARD_CLEAR_FAILED");return false;}
 		s_aceGuard=false;return true;
 	}
-	static bool AceForceNormal(unsigned cpu,unsigned gpu){
-		// Avoid no-op ScePower calls when its cache still contains the anchor.
-		int c0=psvsSetArmClockFrequency(cpu==333?222:333);
-		int g0=psvsSetGpuClockFrequency(gpu==166?111:166);
-		int c=psvsSetArmClockFrequency(cpu==494?500:cpu),g=psvsSetGpuClockFrequency(gpu);
+	static bool AceNormalCpuMatch(const PSVSClockFrequency &a,const VtGpuLabReading &r,unsigned cpu){
+		VtAceClockPoint cp;unsigned sel=0;
+		cpu=cpu==494?500:cpu;
+		if(vt_ace_cpu_point(cpu,&cp))sel=cp.selector;
+		else if(cpu==111||cpu==166)sel=cpu==111?4:5;
+		else return false; // Uncalibrated low states: use API, do not claim physical match.
+		return (a.cpu==494?500:a.cpu)==(int)cpu&&(r.register_valid&1)&&r.arm_divider==0&&r.arm_select==sel;
+	}
+	static bool AceNormalGpuMatch(const PSVSClockFrequency &a,const VtGpuLabReading &r,unsigned gpu){
+		VtAceClockPoint gp;unsigned sel=0;
+		if(vt_ace_gpu_point(gpu,&gp))sel=gp.selector;
+		else if(gpu==41||gpu==55||gpu==83)sel=gpu==41?0:gpu==55?1:2;
+		else return false;
+		return a.gpu==(int)gpu&&(r.register_valid&2)&&r.gpu_select==((sel<<16)|sel);
+	}
+	static bool AceReadPhysical(PSVSClockFrequency &a,VtGpuLabReading &r){
+		sce_paf_memset(&r,0,sizeof(r));return psvsGetClockFrequency(&a)>=0&&psvsClockLabGpu(&r)>=0&&r.register_valid==3;
+	}
+	static bool AceSetNormalCpu(unsigned cpu){
+		cpu=cpu==494?500:cpu;
 		PSVSClockFrequency a={0};VtGpuLabReading r={0};
-		bool ok=c0>=0&&g0>=0&&c>=0&&g>=0&&psvsGetClockFrequency(&a)>=0&&psvsClockLabGpu(&r)>=0&&a.cpu==(int)(cpu==494?500:cpu)&&a.gpu==(int)gpu&&r.register_valid==3&&r.arm_divider==0;
-		// Saved baselines may be lower conventional frequencies.
-		VtAceClockPoint cp,gp;
-		if(vt_ace_cpu_point(cpu==494?500:cpu,&cp))ok=ok&&r.arm_select==cp.selector;
-		else if(cpu==41||cpu==83||cpu==111||cpu==166)ok=ok&&r.arm_select==(cpu==41?1u:cpu==83?3u:cpu==111?4u:5u);
-		else ok=false;
-		if(vt_ace_gpu_point(gpu,&gp))ok=ok&&r.gpu_select==((gp.selector<<16)|gp.selector);
-		else if(gpu==41||gpu==55||gpu==83){unsigned x=gpu==41?0u:gpu==55?1u:2u;ok=ok&&r.gpu_select==((x<<16)|x);}
-		else ok=false;
-		vt_shell_log("ACE_EXT_NORMAL",cpu,gpu,ok?0:-1);
-		return ok;
+		if(!AceReadPhysical(a,r))return false;
+		if(AceNormalCpuMatch(a,r,cpu))return true;
+		if(psvsSetArmClockFrequency(cpu)<0||!AceReadPhysical(a,r))return false;
+		if(AceNormalCpuMatch(a,r,cpu))return true;
+		// Only a verified stale-cache mismatch needs an alternate request.
+		if(cpu==41||cpu==83)return a.cpu==(int)cpu&&r.arm_divider==0;
+		if(psvsSetArmClockFrequency(cpu==444?333:444)<0||psvsSetArmClockFrequency(cpu)<0||!AceReadPhysical(a,r))return false;
+		return AceNormalCpuMatch(a,r,cpu);
+	}
+	static bool AceSetNormalGpu(unsigned gpu){
+		PSVSClockFrequency a={0};VtGpuLabReading r={0};
+		if(!AceReadPhysical(a,r))return false;
+		if(AceNormalGpuMatch(a,r,gpu))return true;
+		// No intermediate GPU transitions. A mismatched readback blocks Extended.
+		return psvsSetGpuClockFrequency(gpu)>=0&&AceReadPhysical(a,r)&&AceNormalGpuMatch(a,r,gpu);
+	}
+	static bool AceForceNormal(unsigned cpu,unsigned gpu){
+		vt_shell_log("ACE_EXT_NORMAL_BEGIN",cpu,gpu,s_currPid);
+		bool c=AceSetNormalCpu(cpu),g=AceSetNormalGpu(gpu);
+		vt_shell_log("ACE_EXT_NORMAL",cpu,gpu,c&&g?0:-1);
+		return c&&g;
 	}
 	static bool AceApplyNormal(){
 		PSVSClockFrequency current={0};if(psvsGetClockFrequency(&current)<0)return false;
-		if(psvsClockFrequencyUnlockProc(s_currPid,(PsvsLockDevice)3)<0)return false;
+		if(psvsClockFrequencyLockProc(s_currPid,(PsvsLockDevice)3)<0)return false;
 		int c=0,g=0;
 		if((current.cpu==494?500:current.cpu)!=(int)s_aceState.cpu)c=psvsSetArmClockFrequency(s_aceState.cpu);
 		if(current.gpu!=(int)s_aceState.gpu)g=psvsSetGpuClockFrequency(s_aceState.gpu);
-		int l=psvsClockFrequencyLockProc(s_currPid,(PsvsLockDevice)3);
+		int l=0;
 		PSVSClockFrequency actual={0};int rc=psvsGetClockFrequency(&actual);
 		vt_shell_log("ACE_APPLY",s_aceState.cpu,s_aceState.gpu,c>=0&&g>=0&&l>=0?0:-1);
 		vt_shell_log("ACE_READBACK",actual.cpu,actual.gpu,rc);
@@ -252,17 +283,15 @@ namespace tracker
 		// Keep game clock locks throughout the transition. The privileged setters
 		// bypass them. Only change an axis whose physical configuration differs.
 		if(psvsClockFrequencyLockProc(s_currPid,(PsvsLockDevice)3)<0)return false;
-		unsigned gw=(g.selector<<16)|g.selector,bw=(gb.selector<<16)|gb.selector;
+		if(!VT_ACE_DIRECT_GPU_ENABLED&&g.mhz!=g.base)return false;
+		vt_shell_log("ACE_EXT_PREPARE",c.mhz,g.mhz,s_currPid);
+		// GPU uses only the normal ScePower path in this stability pilot.
+		// Avoid toggling either axis through an unrelated lower frequency.
 		if(r.arm_select!=c.selector||r.arm_divider!=c.div){
-			if(r.arm_select!=cb.selector||r.arm_divider!=0||nominal.cpu!=(int)c.base){
-				if(psvsSetArmClockFrequency(c.base==333?222:333)<0||psvsSetArmClockFrequency(c.base)<0)return false;
-			}
+			if(!AceSetNormalCpu(c.base))return false;
 		}
-		if(r.gpu_select!=gw){
-			if(r.gpu_select!=bw||nominal.gpu!=(int)g.base){
-				if(psvsSetGpuClockFrequency(g.base==166?111:166)<0||psvsSetGpuClockFrequency(g.base)<0)return false;
-			}
-		}
+		if(!AceNormalGpuMatch(nominal,r,g.base)&&!AceSetNormalGpu(g.base))return false;
+		vt_shell_log("ACE_EXT_BEGIN",c.mhz,g.mhz,s_currPid);
 		int rc=psvsAceExtendedApply(c.mhz,g.mhz,s_currPid);
 		VtGpuLabReading a={0};bool ok=rc>=0&&psvsClockLabGpu(&a)>=0&&AcePhysicalMatch(a,c.mhz,g.mhz);
 		vt_shell_log("ACE_EXT_APPLY",c.mhz,g.mhz,rc);vt_shell_log("ACE_EXT_REG_ARM",a.register_valid,a.arm_select,a.arm_divider);vt_shell_log("ACE_EXT_REG_GPU",a.gpu_select,c.mhz,g.mhz);
@@ -299,6 +328,26 @@ namespace tracker
 		}
 		if(s_aceLocks)psvsClockFrequencyLockProc(s_currPid,(PsvsLockDevice)s_aceLocks);
 		s_aceState.experimental=0;s_extMissing=0;s_extRecovery.pending=0;
+	}
+	static void ReleaseForTransition(){
+		bool hadGuard=s_aceGuard;
+		if(s_aceActive&&s_aceState.experimental&&hadGuard){
+			VtAceClockPoint c;PSVSClockFrequency a={0};VtGpuLabReading r={0};
+			bool ok=vt_ace_cpu_point(s_aceState.cpu,&c)&&AceReadPhysical(a,r);
+			if(ok&&r.arm_divider)ok=AceSetNormalCpu(c.base);
+			// No GPU write during handoff. Direct GPU points are disabled in games.
+			if(ok&&AceReadPhysical(a,r)&&AceNormalGpuMatch(a,r,a.gpu)&&r.arm_divider==0)AceClearGuard();
+			else{s_extBootBlocked=true;s_aceGuard=false;vt_shell_log("ACE_HANDOFF_UNVERIFIED",a.cpu,a.gpu);}
+		}
+		s_aceActive=false;s_aceState.experimental=0;s_extMissing=0;s_aceP90=0;s_status=0;
+		s_extRecovery.pending=0;MemoryReset();
+		if(s_currPid>0){
+			PSVSClockFrequency a={0};
+			if(psvsGetClockFrequency(&a)>=0&&a.cpu==500){
+				if(!AceSetNormalCpu(444))vt_shell_log("ACE_HANDOFF_CPU500_FAILED",s_currPid);
+			}
+			psvsClockFrequencyUnlockProc(s_currPid,PSVS_LOCK_DEVICE_ALL);
+		}
 	}
 	static void AceRecoveryTick(int good){
 		if(!s_extRecovery.pending)return;
@@ -353,43 +402,16 @@ namespace tracker
 	bool AceActive(){return s_aceActive&&s_ace.adaptive;}
 	int AceMode(){return s_aceActive?s_ace.mode:0;}
 	bool AceAvailable(){return !s_pendingProfile&&s_fpsTarget==PSVS_FPS_COUNTER_TARGET_GAME&&s_gameId[0]&&s_currPid>0;}
-	static bool s_mainApplied=false,s_mainManualValid=false;
+	static bool s_mainApplied=false;
 	static uint32_t s_mainCheckTick=0;
-	static VtProfileRecord s_mainLastBase={},s_mainManual={};
-	static VtAceConfig s_mainLastCfg={};
 	static bool IsMain(){return s_currAppId==-1&&s_currPid>0&&!s_pendingProfile;}
-	static VtProfileRecord MainBaseline(){
-		VtProfileRecord base=vt_main_defaults(),record;
-		if(vt_read_profile(VT_PROFILE_DIR "main",&record))base=record;
-		else {VtGlobalRecord g=vt_global_read();if(g.enabled)base=g.profile;}
-		return base;
-	}
 	static void ApplyMainPolicy(bool force){
-		if(!IsMain())return;
-		VtAceConfig cfg=vt_ace_read();VtProfileRecord baseline=MainBaseline();
-		bool configChanged=!vt_io_bytes_equal(&cfg,&s_mainLastCfg,sizeof(cfg));
-		bool baselineChanged=!vt_io_bytes_equal(&baseline,&s_mainLastBase,sizeof(baseline));
-		if(configChanged||baselineChanged)s_mainManualValid=false;
-		if(!force&&s_mainApplied&&!configChanged&&!baselineChanged)return;
-		s_mainLastCfg=cfg;s_mainLastBase=baseline;
-		VtProfileRecord p=(cfg.mode==0&&s_mainManualValid)?s_mainManual:vt_main_policy(baseline,cfg);
+		if(!IsMain()||(!force&&s_mainApplied))return;
 		psvsClockFrequencyUnlockProc(s_currPid,PSVS_LOCK_DEVICE_ALL);
-		int c=psvsSetArmClockFrequency(p.clock[0]),g=psvsSetGpuClockFrequency(p.clock[1]),x=psvsSetGpuXbarClockFrequency(p.clock[3]);
-		if(c>=0&&g>=0&&x>=0)psvsClockFrequencyLockProc(s_currPid,(PsvsLockDevice)(p.lock&11u));
-		s_mainApplied=c>=0&&g>=0&&x>=0;
-		PSVSClockFrequency actual={0};psvsGetClockFrequency(&actual);
-		vt_shell_log("MAIN_POLICY",cfg.mode,p.clock[0],p.clock[1]);vt_shell_log("MAIN_READBACK",actual.cpu,actual.gpu,actual.xbar);
-		if(!s_mainApplied)vt_shell_log("MAIN_CLOCK_ERROR",c,g,x);
+		s_mainApplied=true;
+		vt_shell_log("MAIN_SYSTEM_CLOCKS",s_currPid,force);
 	}
-	void RememberMainManual(){
-		if(!IsMain())return;
-		VtAceConfig cfg=vt_ace_read();if(cfg.mode!=0)return;
-		Profile now;
-		sce_paf_memcpy(s_mainManual.ver,now.ver,8);s_mainManual.lock=now.lock;
-		for(unsigned i=0;i<4;++i)s_mainManual.clock[i]=now.clock[i];
-		s_mainManualValid=vt_profile_valid(&s_mainManual);
-		s_mainLastCfg=cfg;s_mainLastBase=MainBaseline();s_mainApplied=true;
-	}
+	void RememberMainManual(){if(IsMain())s_mainApplied=true;}
 	static uint32_t s_quickDefaultTick=0;static int s_quickDefaultMode=0;
 	int QuickProfileMode(){
 		if(AceAvailable())return AceMode();
@@ -428,7 +450,7 @@ namespace tracker
 		PSVSClockFrequency now={0};if(DisplayClocks(&now)<0)return true;
 		unsigned cpu=now.cpu==494?500:now.cpu,gr=now.gpu;
 		if(!vt_ace_cpu_point(cpu,NULL)||!vt_ace_gpu_point(gr,NULL))return false;
-		unsigned v=gpu?gr:cpu,next=vt_ace_step_extended(v,gpu?111:222,gpu?222:500,direction>0,gpu,1);
+		unsigned v=gpu?gr:cpu,next=vt_ace_step_extended(v,gpu?111:222,gpu?222:500,direction>0,gpu,vt_ace_game_extended(gpu,1));
 		// At the lower extended boundary, release the temporary pair before the
 		// usual manual controls take over (41..166 CPU / 41..83 GPU).
 		if(next==v){
@@ -488,7 +510,7 @@ namespace tracker
 		PSVSCpu cpu={0};int cpuRc=psvsGetCpu(&cpu);if(cpuRc<0){vt_smart_gap(&s_smart);MemoryNoSample();AceExtMissing(4,cpuRc);return;}
 		s_memoryMissing=0;
 		unsigned fps10=(unsigned)(10000000ull*n/sum),p90=samples[(n*9+9)/10-1];s_aceP90=p90;s_extMissing=0;
-		if(s_aceState.experimental){vt_shell_log("ACE_EXT_TICK",fps10,p90,cpu.peak);vt_shell_log("ACE_EXT_POINT",s_aceState.cpu,s_aceState.gpu,s_aceState.probe);}
+		if(s_aceState.experimental&&log){vt_shell_log("ACE_EXT_TICK",fps10,p90,cpu.peak);vt_shell_log("ACE_EXT_POINT",s_aceState.cpu,s_aceState.gpu,s_aceState.probe);}
 		if(s_ace.adaptive){
 			unsigned near30=0;for(unsigned i=0;i<n;++i)if(samples[i]>=29000&&samples[i]<=38000)++near30;
 			unsigned old=s_smart.target;
@@ -851,6 +873,63 @@ namespace tracker
 		if(psvsGetFrameHistory(&snap)>=0)vt_session_from_snapshot(&s_session,&snap,s_gameId);
 	}
 
+	// One-shot installer continuation. No arbitrary executable path, no boot
+	// hook, no clock writes. A request is claimed at Shell initialization only.
+	static VtInstallRequest s_installVerify={0};
+	static uint32_t s_installVerifyBoot=0,s_installVerifyPoll=0;
+	static bool s_installVerifyPending=false;
+	static void InstallerVerifyInit(){
+		VtInstallRequest q={0};
+		if(!vt_io_read_exact(VT_INSTALL_REQ,&q,sizeof(q))||!vt_install_valid(&q))return;
+		// An old claim must never cause a second launch. Leave it for diagnosis.
+		SceIoStat st;
+		if(sceIoGetstat(VT_INSTALL_CLAIM,&st)>=0)return;
+		if(sceIoRename(VT_INSTALL_REQ,VT_INSTALL_CLAIM)<0)return;
+		s_installVerify=q;s_installVerifyBoot=sceKernelGetProcessTimeLow();s_installVerifyPending=true;
+		vt_shell_log("INSTALL_VERIFY_CLAIM",q.token,q.automatic);
+	}
+	static void InstallerVerifyTick(uint32_t now){
+		if(!s_installVerifyPending)return;
+		uint32_t age=now-s_installVerifyBoot;
+		// Do not steal focus from a game, or launch during a lock-screen or
+		// foreground transition. A timed-out request reports without launching.
+		if(age<10000000u||now-s_installVerifyPoll<250000u)return;
+		s_installVerifyPoll=now;
+		bool ready=IsMain()&&TransitionStable()&&sceAppMgrGetAppIdByAppId(SCE_APPMGR_APP_ID_ACTIVE)<=0;
+		Plugin *pm=ready?Plugin::Find("power_manage_plugin"):NULL;
+		ui::Scene *page=pm?pm->PageRoot(IDParam(0xA3C0A317u)):NULL;
+		bool unlocked=pm&&(!page||!page->IsVisible());
+		bool expired=age>=120000000u;
+		if(!(ready&&unlocked)&&!expired)return;
+		s_installVerifyPending=false;
+		VtInstallResult v={VT_INSTALL_MAGIC,VT_INSTALL_BUILD,s_installVerify.token,VT_VERIFY_SHELL,0,0,0,0,-1,-1,-1,-100};
+		PSVSClockFrequency c={0};PSVSCpu cpu={0};VtGpuLabReading g={0};
+		v.clock_rc=psvsGetClockFrequency(&c);v.cpu_rc=psvsGetCpu(&cpu);v.reg_rc=psvsClockLabGpu(&g);
+		if(v.clock_rc>=0&&c.cpu>0&&c.gpu>0){v.checks|=VT_VERIFY_CLOCK;v.cpu=c.cpu;v.gpu=c.gpu;v.bus=c.bus;v.xbar=c.xbar;}
+		if(v.cpu_rc>=0)v.checks|=VT_VERIFY_CPU;
+		if(v.reg_rc>=0&&g.register_valid==3)v.checks|=VT_VERIFY_REG;
+		if(TransitionStable()&&s_currProfile)v.checks|=VT_VERIFY_PROFILE;
+		v.launch_rc=s_installVerify.automatic&&ready&&unlocked&&!expired?-101:-100;
+		if(vt_io_replace(VT_INSTALL_RESULT,VT_INSTALL_RESULT ".tmp",VT_INSTALL_RESULT ".previous",&v,sizeof(v))<0){vt_shell_log("INSTALL_VERIFY_WRITE_FAILED",v.token);return;}
+		// Claim is consumed BEFORE app launch, even if launch fails.
+		if(sceIoRemove(VT_INSTALL_CLAIM)<0){vt_shell_log("INSTALL_VERIFY_CLAIM_REMOVE_FAILED",v.token);return;}
+		vt_shell_log("INSTALL_VERIFY_RESULT",v.token,v.checks,v.launch_rc);
+		if(v.launch_rc==-101){
+			v.launch_rc=sceAppMgrLaunchAppByUri(0xfffff,"psgm:play?titleid=" VT_INSTALL_TITLE);
+			vt_shell_log("INSTALL_VERIFY_LAUNCH",v.launch_rc,v.token);
+			// Result already exists. Do not replace it during a possible read by
+			// the newly launched app; launch return is recorded in shell.log.
+		}
+	}
+	static void BeginForegroundHandoff(uint32_t now){
+		if(s_transitionReleased)return;
+		s_transitionReleased=true;s_pendingProfile=true;s_transitionTick=now;
+		if(s_suiteActive)SuiteRestore();
+		ReleaseForTransition();
+		if(s_gameId[0]){StopBenchmark();StatsFlush();s_stats.magic=0;}
+		psvsSetFpsCounterTarget(PSVS_FPS_COUNTER_TARGET_NONE);
+		vt_shell_log("APP_HANDOFF",s_currAppId,s_currPid);
+	}
 	void Update(void *arg)
 	{
 		char name[32]={0};
@@ -859,15 +938,21 @@ namespace tracker
 		bool appChanged = false;
 
 		if (tickNow - s_tickOld > PSVS_APP_UPDATE_WINDOW_USEC) {
+			if(sceAtomicExchange32Acquire(&s_resumePending,0)){
+				if(s_suiteActive)SuiteRestore();
+				ReleaseForTransition();StatsFlush();s_stats.magic=0;s_extSessionBlocked=true;s_transitionReleased=true;
+				s_pendingProfile=true;s_transitionTick=tickNow;s_mainApplied=false;
+				vt_shell_log("RESUME_DEFERRED",s_currAppId,s_currPid);
+			}
 			appId = sceAppMgrGetAppIdByAppId(SCE_APPMGR_APP_ID_ACTIVE);
 			if (appId > 0) {
 				if (s_currAppId != appId) {
+					BeginForegroundHandoff(tickNow);
 					ScePID nextPid=sceAppMgrGetProcessIdByAppIdForShell(appId);
-					if(nextPid<=0){s_tickOld=tickNow;return;}
-					if(sceAppMgrGetNameById(nextPid,name)<0||!name[0]){s_tickOld=tickNow;return;}
+					if(nextPid<=0){s_pendingProfile=true;s_transitionTick=tickNow;s_tickOld=tickNow;return;}
+					if(sceAppMgrGetNameById(nextPid,name)<0||!name[0]){s_pendingProfile=true;s_transitionTick=tickNow;s_tickOld=tickNow;return;}
 					vt_shell_log("APP_DETECTED",appId,nextPid,s_currPid);
-					if(s_suiteActive)SuiteRestore();
-					if(s_gameId[0]){if(s_aceActive||s_aceGuard){if(s_aceState.experimental||s_aceGuard)AceRestore();else{s_aceActive=false;if(s_currPid>0)psvsClockFrequencyUnlockProc(s_currPid,(PsvsLockDevice)3);}}StopBenchmark();StoreLastGame();}
+					if(s_gameId[0])StoreLastGame();
 					s_currPid=nextPid;
 					name[31]=0;
 					common::Utf8ToUtf16(name, s_currAppName);
@@ -875,15 +960,13 @@ namespace tracker
 					sce_paf_memcpy(s_pendingName,name,sizeof(s_pendingName));
 					if (sceAppMgrGetAppIdByAppId(SCE_APPMGR_APP_ID_GAME) != appId) {
 						s_fpsTarget = PSVS_FPS_COUNTER_TARGET_SHFB;
-						psvsSetRecommendedCasShift(name, sce_paf_strlen(name) + 1);
 					}
 					else {
 						s_fpsTarget = PSVS_FPS_COUNTER_TARGET_GAME;
-						if(vt_title_id_valid(name)){
+						if(vt_title_id_valid(name)&&sce_paf_memcmp(name,VT_INSTALL_TITLE,10)!=0){
 							sce_paf_memcpy(s_gameId,name,10);
 							if(s_aceOverrideGame[0]&&sce_paf_memcmp(s_aceOverrideGame,s_gameId,10)){s_aceOverrideGame[0]=0;s_aceOverrideMode=-1;}
 						}
-						psvsSetRecommendedCasShift("game", sizeof("game"));
 					}
 					s_currAppId = appId;
 					appChanged = true;
@@ -891,12 +974,11 @@ namespace tracker
 			}
 			else {
 				if (s_currAppId != -1) {
-					if(s_suiteActive)SuiteRestore();
-					if(s_gameId[0]){if(s_aceActive||s_aceGuard){if(s_aceState.experimental||s_aceGuard)AceRestore();else{s_aceActive=false;if(s_currPid>0)psvsClockFrequencyUnlockProc(s_currPid,(PsvsLockDevice)3);}}StopBenchmark();StoreLastGame();}
+					BeginForegroundHandoff(tickNow);
+					if(s_gameId[0])StoreLastGame();
 					s_currPid = sceKernelGetProcessId();
 					*s_currAppName = L"main";
 					*s_displayAppName=L"LiveArea";s_pendingName[0]=0;
-					psvsSetRecommendedCasShift("main", sizeof("main"));
 					s_fpsTarget = PSVS_FPS_COUNTER_TARGET_SHFB;
 					s_currAppId = -1;
 					appChanged = true;
@@ -911,17 +993,22 @@ namespace tracker
 				psvsSetClockingPid(s_currPid);
 				if(s_currProfile){delete s_currProfile;s_currProfile=NULL;}
 			}
-			if(s_pendingProfile&&tickNow-s_transitionTick>=1000000u){
-				if(s_currAppId>0&&sceAppMgrGetProcessIdByAppIdForShell(s_currAppId)!=s_currPid){s_tickOld=tickNow;return;}
-				s_pendingProfile=false;
+			if(s_pendingProfile&&tickNow-s_transitionTick>=2000000u){
+				if(s_currAppId>0&&(sceAppMgrGetAppIdByAppId(SCE_APPMGR_APP_ID_ACTIVE)!=s_currAppId||sceAppMgrGetProcessIdByAppIdForShell(s_currAppId)!=s_currPid)){s_tickOld=tickNow;return;}
+				s_pendingProfile=false;s_transitionReleased=false;
+				if(IsMain())psvsSetRecommendedCasShift("main",sizeof("main"));
+				else if(s_fpsTarget==PSVS_FPS_COUNTER_TARGET_GAME)psvsSetRecommendedCasShift("game",sizeof("game"));
+				else if(s_pendingName[0])psvsSetRecommendedCasShift(s_pendingName,sce_paf_strlen(s_pendingName)+1);
+				psvsSetFpsCounterTarget(s_fpsTarget);
 				vt_shell_log("PROFILE_BEGIN",s_currAppId,s_currPid,s_fpsTarget);
 				if(s_pendingName[0])UpdateDisplayName(s_pendingName);
 				vt_shell_log("TITLE_DONE",s_currAppId,s_currPid);
+				if(s_currProfile)delete s_currProfile;
 				s_currProfile=psvs::Profile::Load();
 				if(IsMain())ApplyMainPolicy(true);
 				else if(s_currPid>0){
 					psvsClockFrequencyUnlockProc(s_currPid,PSVS_LOCK_DEVICE_ALL);
-					if(s_currProfile){
+					if(s_currProfile&&s_fpsTarget==PSVS_FPS_COUNTER_TARGET_GAME&&sce_paf_memcmp(s_pendingName,VT_INSTALL_TITLE,10)!=0){
 						vt_shell_log("CLOCK_BEGIN",s_currProfile->clock[0],s_currProfile->clock[1],s_currProfile->clock[3]);
 						int c=psvsSetArmClockFrequency(s_currProfile->clock[0]);
 						int g=psvsSetGpuClockFrequency(s_currProfile->clock[1]);
@@ -943,7 +1030,8 @@ namespace tracker
 			}
 
 			if(IsMain()&&tickNow-s_mainCheckTick>=1000000u){s_mainCheckTick=tickNow;ApplyMainPolicy(false);}
-			SuitePoll(tickNow);if(!s_suiteActive){ManualExtendedUpdate(tickNow);AceUpdate(tickNow);StatsUpdate(tickNow);ClockLabPoll(tickNow);SampleGame(tickNow);SampleBenchmark(tickNow);}
+			InstallerVerifyTick(tickNow);
+			if(!s_pendingProfile){SuitePoll(tickNow);if(!s_suiteActive){ManualExtendedUpdate(tickNow);AceUpdate(tickNow);StatsUpdate(tickNow);ClockLabPoll(tickNow);SampleGame(tickNow);SampleBenchmark(tickNow);}}
 			s_tickOld = tickNow;
 		}
 	}
@@ -976,27 +1064,8 @@ namespace tracker
 		return s_fpsTarget;
 	}
 
-	SceInt32 PowerCallback(SceUID notifyId, SceInt32 notifyCount, SceInt32 notifyArg, void *pCommon)
-	{
-		if ((notifyArg & SCE_POWER_CALLBACKARG_RESERVED_23) == SCE_POWER_CALLBACKARG_RESERVED_23) {
-			if(s_suiteActive)SuiteRestore();
-			if(ManualExtended()){s_extSessionBlocked=true;AceRestore();}
-			else if(s_aceActive&&s_aceState.experimental){if(!AceFallback(5))AceRestore();}
-			s_extRecovery.pending=0;
-			// Set clocks after resume reset
-			PSVSClockFrequency clocks;
-			psvsGetClockFrequency(&clocks);
-			psvsSetArmClockFrequency(clocks.cpu);
-			psvsSetGpuClockFrequency(clocks.gpu);
-			//psvsSetBusClockFrequency(clocks.bus);
-			psvsSetGpuXbarClockFrequency(clocks.xbar);
-
-			// Prevent HUD from blocking peel screen
-			if (!SCE_PAF_IS_DOLCE && Impose::GetHudPosition() == Hud::Position_UpRight && Hud::GetCurrentHud() != SCE_NULL) {
-				Impose::SetHudPosition(Hud::Position_UpLeft);
-			}
-		}
-
+	SceInt32 PowerCallback(SceUID notifyId,SceInt32 notifyCount,SceInt32 notifyArg,void *pCommon){
+		if(notifyArg&SCE_POWER_CALLBACKARG_RESERVED_23)sceAtomicStore32AcqRel(&s_resumePending,1);
 		return SCE_OK;
 	}
 
@@ -1011,14 +1080,16 @@ namespace tracker
 		s_pendingProfile=true;s_transitionTick=sceKernelGetProcessTimeLow();
 		s_mainApplied=false;
 
-		SceUID cbid = sceKernelCreateCallback("PSVshellPlus_PCB", 0, PowerCallback, NULL);
-		scePowerRegisterCallback(cbid);
+		s_powerCallbackId=sceKernelCreateCallback("PSVshellPlus_PCB",0,PowerCallback,NULL);
+		if(s_powerCallbackId>=0)s_powerCallbackSlot=scePowerRegisterCallback(s_powerCallbackId);
 
+		InstallerVerifyInit();
 		common::MainThreadCallList::Register(Update, NULL);
 	}
 
 	void Term()
 	{
+		if(s_powerCallbackId>=0){if(s_powerCallbackSlot>=0)scePowerUnregisterCallback(s_powerCallbackSlot);sceKernelDeleteCallback(s_powerCallbackId);s_powerCallbackId=-1;}
 		if(s_suiteActive)SuiteRestore();
 		if(s_aceState.experimental||s_aceGuard)AceRestore();
 		common::MainThreadCallList::Unregister(Update, NULL);

@@ -94,6 +94,18 @@ static int vtGrabClockObserved(unsigned core,unsigned mp){
 }
 // Physical reference: LOLIcon ARM clock display, VitaSDK Grab selector docs.
  // Never scan VA space or accept addresses from the caller.
+// Mapping checks are a defensive filter, not a lifetime guarantee.
+int vtKernelRangeReadable(const void *ptr,unsigned len){
+ uintptr_t a=(uintptr_t)ptr,pa=0;
+ if(!a||!len||a+len-1<a||!vtKernelVAtoPA)return 0;
+ uintptr_t end=a+len-1;
+ if(vtKernelVAtoPA(ptr,&pa)<0)return 0;
+ while((a&~0xfffu)!=(end&~0xfffu)){
+  a=(a&~0xfffu)+0x1000u;
+  if(vtKernelVAtoPA((const void *)a,&pa)<0)return 0;
+ }
+ return vtKernelVAtoPA((const void *)end,&pa)>=0;
+}
 static void vtReadClockRegisters(VtGpuLabReading *r){
  uintptr_t physical=0;
  if(!ScePervasiveBaseClk||!vtKernelVAtoPA)return;
@@ -177,6 +189,7 @@ SceInt32 psvsAceExtendedApply(unsigned cpu,unsigned gpu,ScePID pid){
  VtAceClockPoint c,g,cb,gb;
  if(vtLabShellPid<0||sceKernelGetProcessId()!=vtLabShellPid||pid!=s_reqPid||pid<=0||pid==vtLabShellPid||
  !vt_ace_cpu_point(cpu,&c)||!vt_ace_gpu_point(gpu,&g)||!vt_ace_cpu_point(c.base,&cb)||!vt_ace_gpu_point(g.base,&gb))return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
+ if(!VT_ACE_DIRECT_GPU_ENABLED&&g.mhz!=g.base)return SCE_KERNEL_ERROR_INVALID_ARGUMENT;
  if(!psvsClockFrequencyIsLockedProc(pid,PSVS_LOCK_DEVICE_CPU)||!psvsClockFrequencyIsLockedProc(pid,PSVS_LOCK_DEVICE_GPU_ES4))return -1;
  VtGpuLabReading b={0},a={0};int rc=-1;
  SYSCALL_ENTER
@@ -298,9 +311,8 @@ int __module_start(SceSize args, const void * argp)
 
 	tai_module_info_t tai_info;
 	tai_info.size = sizeof(tai_module_info_t);
-	taiGetModuleInfoForKernel(KERNEL_PID, "ScePower", &tai_info);
-
-	module_get_offset(KERNEL_PID, tai_info.modid, 1, 0, (uintptr_t *)&scePowerKPLSKey);
+	if(taiGetModuleInfoForKernel(KERNEL_PID, "ScePower", &tai_info)>=0)
+		module_get_offset(KERNEL_PID, tai_info.modid, 1, 0, (uintptr_t *)&scePowerKPLSKey);
 
 	tai_info.size = sizeof(tai_module_info_t);
 	if(taiGetModuleInfoForKernel(KERNEL_PID, "SceLowio", &tai_info)>=0){
@@ -396,7 +408,7 @@ int __module_start(SceSize args, const void * argp)
 	*/
 
 	const SceUInt8 nop[] = { 0x00, 0xBF };
-	s_injectId[0] = taiInjectAbsForKernel(KERNEL_PID,
+	if(scePervasiveArmClockSelect)s_injectId[0] = taiInjectAbsForKernel(KERNEL_PID,
 		(void *)((uintptr_t)scePervasiveArmClockSelect + 0x1D), &nop, 2);
 
 	return SCE_KERNEL_START_SUCCESS;

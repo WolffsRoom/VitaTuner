@@ -98,7 +98,7 @@ void coreInitPlugin()
 
 	if(!g_corePlugin){vt_shell_log("RCO_LOAD_FAILED");return;}
 	psvs::Profile::Init();
-	int lang=vt_system_language();vt_locale_load(lang);vt_shell_log("SHELL_START_045",lang);
+	int lang=vt_system_language();vt_locale_load(lang);vt_shell_log("SHELL_START_0462",lang);
 
 	//task::Register(leakTestTask, NULL);
 	psvs::tracker::Init();
