@@ -1,0 +1,287 @@
+ace_status_boost	Ökar
+ace_status_detect	Identifierar
+ace_status_fixed	Fast
+ace_status_memory	Minne
+ace_status_probe	Optimerar
+ace_status_stable	Stabil
+bench_disabled	Test: av
+bench_ready	Test: redo
+bench_record	Test: spelar in
+dyn_avg	MEDEL
+dyn_discharge	Medelurladdning
+dyn_frames	bildrutor
+dyn_latest	Senaste test
+dyn_no_clocks	Frekvensdata saknas.
+dyn_no_previous	Kör ett nytt test av samma spel för jämförelse.
+dyn_no_result	Inget resultat
+dyn_no_session	Inga nya prover. Öppna ett spel med aktiv HUD.
+dyn_samples	prover
+dyn_sessions	sessioner
+dyn_start_bench	Starta test i ett spel via snabbmenyn. Resultat: ur0:data/VitaTuner/benchmarks.
+dyn_stutters	hack
+profile_installed	Installerade appar
+profile_other	Övriga profiler
+profile_page	Profiler
+psvs_msg_app	APP:
+psvs_msg_auto	Auto
+psvs_msg_bat	BAT:
+psvs_msg_cpu	CPU:
+psvs_msg_impose	VitaTuner
+quick_delete	Ta bort
+quick_disabled	Av
+quick_graph	Visa diagram
+quick_graph_type	Diagramtyp
+quick_manual	Manuell
+quick_perf_profile	Prestandaprofil
+quick_pos	HUD-position:
+quick_profile	Profil
+quick_save	Spara
+quick_start	Starta
+quick_stop	Stoppa
+short_vt_s10	Övre vänster
+short_vt_s11	Övre höger
+short_vt_s12	Nedre vänster
+short_vt_s13	Nedre höger
+vt_ace	Prestandaprofiler / ACE
+vt_ace_adaptive	Adaptiva klockfrekvenser
+vt_ace_cpu_max	CPU max.
+vt_ace_cpu_max222	222 MHz
+vt_ace_cpu_max333	333 MHz
+vt_ace_cpu_max444	444 MHz
+vt_ace_cpu_max500	500 MHz
+vt_ace_cpu_min	CPU min. / fast
+vt_ace_cpu_min222	222 MHz
+vt_ace_cpu_min333	333 MHz
+vt_ace_cpu_min444	444 MHz
+vt_ace_cpu_min500	500 MHz
+vt_ace_ext	Experimental clocks (ACE / Manual)
+vt_ace_ext_help	For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option.
+vt_ace_gpu_max	GPU max.
+vt_ace_gpu_max111	111 MHz
+vt_ace_gpu_max166	166 MHz
+vt_ace_gpu_max222	222 MHz
+vt_ace_gpu_min	GPU min. / fast
+vt_ace_gpu_min111	111 MHz
+vt_ace_gpu_min166	166 MHz
+vt_ace_gpu_min222	222 MHz
+vt_ace_help_desc	ACE (Adaptive Clock Engine) justerar CPU-/GPU-frekvenser för det uppskattade målet 30/60 FPS och sparar batteri. Prestanda: fast max. Auto: balans. Batteritid: lägre gränser. Anpassad: egna gränser. Manuell: ACE av.
+vt_ace_mode	Standardprofil
+vt_ace_mode0	Manuell / Av
+vt_ace_mode1	Prestanda
+vt_ace_mode2	Auto (ACE)
+vt_ace_mode3	Batteritid
+vt_ace_mode4	Anpassad
+vt_ace_safety_desc	Adaptiva profiler uppskattar automatiskt 30 eller 60 FPS från stabila bildtider. Sparade profiler har företräde.
+vt_app_note_desc	Välj profil i en grupp innan redigering. Gäller nästa aktivering. Spara i snabbmenyn.
+vt_auto_short	Automatisk
+vt_autohide	Dölj HUD (experimentellt)
+vt_autohide_help	L + Select eller R + Start växlar HUD. Aktivera döljning efter 10 sekunder i spel och inställningar. Snabbmenyn visar HUD.
+vt_b_avg	Genomsnittlig FPS
+vt_b_battery	Batteri
+vt_b_clock	CPU-/GPU-frekvenser
+vt_b_compare_avg	Jämförelse av genomsnittlig FPS
+vt_b_compare_clock	CPU - Frekvensjämförelse
+vt_b_compare_gpu	GPU - Frekvensjämförelse
+vt_b_compare_low	1% Low-jämförelse
+vt_b_compare_stutter	Hackjämförelse
+vt_b_confirm	Radera alla tester för spelet
+vt_b_delete	Radera tester
+vt_b_deleted	Inga sparade tester
+vt_b_keep	Behåll
+vt_b_low01	0.1% Low
+vt_b_low1	1% Low
+vt_b_mem	Minnestopp
+vt_b_stutter	Hackande bildrutor
+vt_b_target	FPS-mål
+vt_b_time	Tid / bildrutor
+vt_bench_title	Benchmark
+vt_bench_toggle_label	Start / Stopp
+vt_bhelp_desc	Senaste slutförda test per spel med text och staplar.
+vt_bhistory	Tester per spel
+vt_color_data	Färgade HUD-data
+vt_compare	Jämförelse med förra testet
+vt_cpu_history	CPU-historik
+vt_custom	Redigera profil
+vt_delete_global_label	Rensa global
+vt_global_note_desc	Individuella profiler har företräde. Gäller nästa appbyte; LiveArea och NPXS undantas.
+vt_graph_note_desc	Aktivera diagram i Mini, Fullständig, DEV eller Horisontell och välj mätvärde med snabbmenyns pilar.
+vt_hd_bench	Genomsnittlig FPS från bildintervall. 1% och 0,1% avser långsamma bildrutor. Noll betyder för få prover. Hack: mer än 1,5 gånger målintervallet.
+vt_hd_clock	CPU: processor, GPU: grafik, XBAR: GPU-anslutning. 500 MHz är nominellt. Högre frekvens minskar batteritiden.
+vt_hd_fps	Extra information visas bredvid FPS. Opacitet påverkar endast panelbakgrunden.
+vt_hd_graph	Ett diagram åt gången. CPU och Venezia: staplar per kärna. RAM/CDRAM: kapacitet. Övriga: historik. Mätning var 500 ms.
+vt_hd_lock	Hindrar appen från att ändra frekvensen. Individuella profiler har företräde.
+vt_hd_oled	Flyttar HUD upp till fyra pixlar per minut. Minskar OLED-inbränning men eliminerar den inte.
+vt_horiz_help	Horisontellt läge för Mini, Fullständig och DEV. Enkel visar FPS och extra information.
+vt_interface_advanced	Avancerat
+vt_interface_full	Fullständigt
+vt_interface_help	Enkelt: bara profil. Avancerat: profil och HUD. Fullständigt: allt. Öppna snabbmenyn igen.
+vt_interface_mode	Snabbmenyläge
+vt_interface_simple	Enkelt
+vt_lab	Experimentella frekvenser
+vt_lab_1041	GPU 41 MHz
+vt_lab_1055	GPU 55 MHz
+vt_lab_1062	GPU 62 MHz
+vt_lab_1072	GPU 72 MHz
+vt_lab_1083	GPU 83 MHz
+vt_lab_1095	GPU 95 MHz
+vt_lab_111	CPU 111 MHz
+vt_lab_1111	GPU 111 MHz
+vt_lab_1125	GPU 125 MHz
+vt_lab_1147	GPU 147 MHz
+vt_lab_1166	GPU 166 MHz
+vt_lab_1181	GPU 181 MHz
+vt_lab_1200	GPU 200 MHz
+vt_lab_1209	GPU 209 MHz
+vt_lab_1222	GPU 222 MHz
+vt_lab_126	CPU 126 MHz
+vt_lab_147	CPU 147 MHz
+vt_lab_166	CPU 166 MHz
+vt_lab_181	CPU 181 MHz
+vt_lab_209	CPU 209 MHz
+vt_lab_222	CPU 222 MHz
+vt_lab_251	CPU 251 MHz
+vt_lab_292	CPU 292 MHz
+vt_lab_333	CPU 333 MHz
+vt_lab_389	CPU 389 MHz
+vt_lab_41	CPU 41 MHz
+vt_lab_444	CPU 444 MHz
+vt_lab_468	CPU 468 MHz
+vt_lab_500	CPU 500 MHz
+vt_lab_83	CPU 83 MHz
+vt_lab_baseline	Use a standard CPU/GPU baseline
+vt_lab_candidate	CPU/GPU test frequency
+vt_lab_help	Select CPU or GPU. In a game, use Manual and Test in the Complete Quick Menu. CPU baseline: standard clock up to 444 MHz. GPU baseline: a standard clock with matching domains. The previous clock is restored. Tests are not saved as profiles.
+vt_lab_last	Senaste test
+vt_lab_manual	Spel i manuellt läge krävs
+vt_lab_no_result	Inget test
+vt_lab_quick	Klocktest
+vt_lab_restore_error	Restore failed. Return to LiveArea.
+vt_lab_test_label	Testa
+vt_lab_write_error	Result write failed
+vt_manual_title	Manuell konfiguration
+vt_memory_enable	Smart frekvensminne
+vt_memory_help	Valfritt. Lär sig frekvenser efter 30 stabila sekunder. Nästa start börjar på max och testar stegvisa sänkningar. Återställer vid FPS-fall. Gäller nästa start.
+vt_monitor_note_desc	Högst 240 bildrutor med aktiv HUD, inte ett sessionsgenomsnitt.
+vt_policy	Batteripolicy
+vt_policy_bal	Balanserad
+vt_policy_bat	Batterispar
+vt_policy_help	Styr hur snabbt lägre frekvenser provas. Vid laddning prioriteras prestanda. FPS-återhämtning kvarstår.
+vt_policy_perf	Prestanda
+vt_profile_overview	Välj sparad profil
+vt_profile_overview_desc	Installerade appar visas med namn, övriga med titel-ID. Välj en app i en grupp och ändra frekvenser nedan.
+vt_profile_selected	Vald app
+vt_quick_title	VitaTuner - Prestandainställningar
+vt_s1	HUD / FPS
+vt_s10	Övre vänster
+vt_s100	166 MHz
+vt_s101	Lås CPU
+vt_s102	Lås GPU
+vt_s103	Lås XBAR
+vt_s105	Prestandainformation
+vt_s106	Aktuella frekvenser
+vt_s107	Senaste spelmätning
+vt_s108	Senaste test
+vt_s11	Övre höger
+vt_s12	Nedre vänster
+vt_s13	Nedre höger
+vt_s14	Extra FPS-information
+vt_s15	Endast FPS
+vt_s16	Programnamn
+vt_s17	Titel-ID
+vt_s18	Batteriprocent
+vt_s19	Bildtid (ms)
+vt_s2	HUD-läge
+vt_s20	Bakgrundens opacitet
+vt_s21	0%
+vt_s22	15%
+vt_s23	25%
+vt_s24	45%
+vt_s25	60%
+vt_s26	75%
+vt_s27	90%
+vt_s28	100%
+vt_s29	Visa diagram (utom FPS / Av)
+vt_s3	Av
+vt_s30	Diagrammål
+vt_s31	30 FPS
+vt_s32	60 FPS
+vt_s33	OLED-skydd (pixelförskjutning)
+vt_s34	Visa batteri i horisontellt läge
+vt_s35	Diagramtyp
+vt_s36	Bildtid
+vt_s37	FPS-historik
+vt_s38	CPU-kärnor
+vt_s39	RAM
+vt_s4	Enkel
+vt_s40	CDRAM
+vt_s41	CPU-frekvens
+vt_s42	GPU-frekvens
+vt_s43	Batteriförbrukning
+vt_s44	Bildtid
+vt_s45	CPU-frekvens
+vt_s46	GPU-frekvens
+vt_s47	RAM
+vt_s48	CDRAM
+vt_s49	Batteri
+vt_s5	Mini
+vt_s50	Testmedelvärde
+vt_s52	Global överklockning
+vt_s53	Aktivera global profil
+vt_s54	CPU
+vt_s55	41 MHz
+vt_s56	83 MHz
+vt_s57	111 MHz
+vt_s58	166 MHz
+vt_s59	222 MHz
+vt_s6	Fullständig
+vt_s60	333 MHz
+vt_s61	444 MHz
+vt_s62	500 MHz
+vt_s63	GPU
+vt_s64	41 MHz
+vt_s65	55 MHz
+vt_s66	83 MHz
+vt_s67	111 MHz
+vt_s68	166 MHz
+vt_s69	222 MHz
+vt_s7	DEV
+vt_s70	XBAR
+vt_s71	83 MHz
+vt_s72	111 MHz
+vt_s73	166 MHz
+vt_s74	Lås CPU
+vt_s75	Lås GPU
+vt_s76	Lås XBAR
+vt_s78	Sparade programprofiler
+vt_s79	Välj sparat program
+vt_s8	Horisontell
+vt_s80	Ingen profil vald
+vt_s81	CPU
+vt_s82	41 MHz
+vt_s83	83 MHz
+vt_s84	111 MHz
+vt_s85	166 MHz
+vt_s86	222 MHz
+vt_s87	333 MHz
+vt_s88	444 MHz
+vt_s89	500 MHz
+vt_s9	HUD-position
+vt_s90	GPU
+vt_s91	41 MHz
+vt_s92	55 MHz
+vt_s93	83 MHz
+vt_s94	111 MHz
+vt_s95	166 MHz
+vt_s96	222 MHz
+vt_s97	XBAR
+vt_s98	83 MHz
+vt_s99	111 MHz
+vt_save_app	Spara app
+vt_save_global_label	Spara global
+vt_settings	VitaTuner
+vt_stats	Senaste 25 sessionerna
+vt_stats_enable	Registrera speltid
+vt_stats_help	Registrerar speltid i förgrunden, FPS och urladdning, ej laddning. Sparar periodiskt och vid avslut.
+vt_stats_limit	Senaste 25 sessionerna
+vt_stats_result	Spelstatistik
+vt_vnz_graph	Venezia

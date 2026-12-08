@@ -38,6 +38,8 @@
 - [Plugin file structure](#plugin-file-structure)
 - [Changelog](Docs/CHANGELOG.md)
 - [Alpha testing guide](Docs/TESTING.md)
+- [Build instructions](Docs/BUILD.md)
+- [Source provenance](Docs/PROVENANCE.md)
 - [Architecture](#architecture)
 - [Data and Persistence](#data-and-persistence)
 - [Advanced Clock Research](#advanced-clock-research)
@@ -68,7 +70,7 @@ The interface uses **ScePaf**, Sony's native PlayStation Application Framework, 
 
 [Release notes and checksums](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.45-alpha.1) · [Installation and recovery](Docs/INSTALLATION.md) · [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues)
 
-The repository currently contains documentation and project assets. The plugin source tree has not yet been published. The two named release assets contain the installable binaries.
+The latest v0.45 source code is available on the master branch, including the three plugin modules, installer, validation application, shared policies and localization. See [Building VitaTuner](Docs/BUILD.md) for dependencies and verified build steps. The two named release assets contain the installable binaries.
 
 ## Clock Management and Profiles
 
@@ -388,13 +390,13 @@ See [Advanced clock research](Docs/ADVANCED-CLOCK-RESEARCH.md) and [Changelog](D
 
 ## Current Status and Limitations
 
-- **master** is the consolidated documentation branch.
+- **master** is the consolidated source and documentation branch.
 - v0.45 host tests and build verification passed. Manual Extended, recovery, installer and lock-screen behavior still need physical validation.
 - FPS measures framebuffer submissions, not necessarily unique frames or internal GPU execution time.
 - Smart FPS Target is heuristic. Direct GPU busy utilization is not implemented.
 - Battery autonomy gains require comparable, unplugged gameplay and valid current data.
 - Experimental clocks can freeze the console. Restoration is best effort, not guaranteed during a driver hang.
-- The first public binary pre-release is v0.45 Alpha 1. The plugin source tree is not yet published. GitHub-generated source archives contain the documentation repository, not installable plugin files.
+- The first public binary pre-release is v0.45 Alpha 1. The current plugin source is available on master. The automatically generated archives for the Alpha 1 tag contain the earlier documentation snapshot because the tag predates source publication. Use master for source, and the named release packages for installation.
 
 ## Credits
 

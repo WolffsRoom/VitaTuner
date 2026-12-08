@@ -1,0 +1,287 @@
+ace_status_boost	Nopeutus
+ace_status_detect	Tunnistus
+ace_status_fixed	Kiinteä
+ace_status_memory	Muisti
+ace_status_probe	Optimointi
+ace_status_stable	Vakaa
+bench_disabled	Testi: pois
+bench_ready	Testi: valmis
+bench_record	Testi: tallennus
+dyn_avg	KA
+dyn_discharge	Keskipurkaus
+dyn_frames	kuvat
+dyn_latest	Viimeisin testi
+dyn_no_clocks	Taajuustietoja ei saatavilla.
+dyn_no_previous	Tee toinen testi samasta pelistä vertailua varten.
+dyn_no_result	Ei tulosta
+dyn_no_session	Ei tuoreita näytteitä. Avaa peli HUD aktiivisena.
+dyn_samples	näytteet
+dyn_sessions	istunnot
+dyn_start_bench	Aloita testi pelissä pikavalikosta. Tulokset: ur0:data/VitaTuner/benchmarks.
+dyn_stutters	nykäisyt
+profile_installed	Asennetut sovellukset
+profile_other	Muut profiilit
+profile_page	Profiilit
+psvs_msg_app	APP:
+psvs_msg_auto	Auto
+psvs_msg_bat	BAT:
+psvs_msg_cpu	CPU:
+psvs_msg_impose	VitaTuner
+quick_delete	Poista
+quick_disabled	Pois
+quick_graph	Näytä kaavio
+quick_graph_type	Kaavion tyyppi
+quick_manual	Manuaalinen
+quick_perf_profile	Suorituskykyprofiili
+quick_pos	HUD-sijainti:
+quick_profile	Profiili
+quick_save	Tallenna
+quick_start	Aloita
+quick_stop	Lopeta
+short_vt_s10	Ylävasen
+short_vt_s11	Yläoikea
+short_vt_s12	Alavasen
+short_vt_s13	Alaoikea
+vt_ace	Suorituskykyprofiilit / ACE
+vt_ace_adaptive	Mukautuvat kellotaajuudet
+vt_ace_cpu_max	CPU maks.
+vt_ace_cpu_max222	222 MHz
+vt_ace_cpu_max333	333 MHz
+vt_ace_cpu_max444	444 MHz
+vt_ace_cpu_max500	500 MHz
+vt_ace_cpu_min	CPU min. / kiinteä
+vt_ace_cpu_min222	222 MHz
+vt_ace_cpu_min333	333 MHz
+vt_ace_cpu_min444	444 MHz
+vt_ace_cpu_min500	500 MHz
+vt_ace_ext	Experimental clocks (ACE / Manual)
+vt_ace_ext_help	For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option.
+vt_ace_gpu_max	GPU maks.
+vt_ace_gpu_max111	111 MHz
+vt_ace_gpu_max166	166 MHz
+vt_ace_gpu_max222	222 MHz
+vt_ace_gpu_min	GPU min. / kiinteä
+vt_ace_gpu_min111	111 MHz
+vt_ace_gpu_min166	166 MHz
+vt_ace_gpu_min222	222 MHz
+vt_ace_help_desc	ACE (Adaptive Clock Engine) säätää CPU-/GPU-taajuuksia arvioidun 30/60 FPS:n tavoitteen ylläpitämiseksi ja akun säästämiseksi. Suorituskyky: kiinteä maksimi. Auto: tasapaino. Akunkesto: alemmat rajat. Mukautettu: omat rajat. Manuaalinen: ACE pois.
+vt_ace_mode	Oletussuorituskykyprofiili
+vt_ace_mode0	Manuaalinen / Pois
+vt_ace_mode1	Suorituskyky
+vt_ace_mode2	Auto (ACE)
+vt_ace_mode3	Akunkesto
+vt_ace_mode4	Mukautettu
+vt_ace_safety_desc	Mukautuvat profiilit arvioivat 30 tai 60 FPS automaattisesti vakaista ruutuajoista. Tallennetut profiilit ovat etusijalla.
+vt_app_note_desc	Valitse profiili ryhmästä ennen muokkausta. Käytetään seuraavalla aktivoinnilla. Tallenna pikavalikosta.
+vt_auto_short	Automaattinen
+vt_autohide	Piilota HUD (kokeellinen)
+vt_autohide_help	L + Select tai R + Start vaihtaa HUD:n näkyvyyttä. Ota käyttöön piilotus 10 sekunnin jälkeen peleissä ja asetuksissa. Pikavalikko näyttää HUD:n.
+vt_b_avg	Keskimääräinen FPS
+vt_b_battery	Akku
+vt_b_clock	CPU-/GPU-taajuudet
+vt_b_compare_avg	Keskimääräisen FPS:n vertailu
+vt_b_compare_clock	CPU - Taajuusvertailu
+vt_b_compare_gpu	GPU - Taajuusvertailu
+vt_b_compare_low	1% Low -vertailu
+vt_b_compare_stutter	Nykimisen vertailu
+vt_b_confirm	Poista tämän pelin kaikki testit
+vt_b_delete	Poista testit
+vt_b_deleted	Ei tallennettuja testejä
+vt_b_keep	Säilytä
+vt_b_low01	0.1% Low
+vt_b_low1	1% Low
+vt_b_mem	Muistihuippu
+vt_b_stutter	Nykivät ruudut
+vt_b_target	FPS-tavoite
+vt_b_time	Kesto / ruudut
+vt_bench_title	Testi
+vt_bench_toggle_label	Aloita / Lopeta
+vt_bhelp_desc	Kunkin pelin viimeisin valmis testi, teksti ja yhteenvetopalkit.
+vt_bhistory	Testit peleittäin
+vt_color_data	Värilliset HUD-tiedot
+vt_compare	Vertailu edelliseen testiin
+vt_cpu_history	CPU-historia
+vt_custom	Mukautetun profiilin muokkaus
+vt_delete_global_label	Tyhjennä yleinen
+vt_global_note_desc	Yksittäinen profiili on ensisijainen. Käytetään seuraavassa sovelluksen vaihdossa; LiveArea ja NPXS pois.
+vt_graph_note_desc	Ota kaavio käyttöön Mini-, Täysi-, DEV- tai vaakatilassa ja valitse mittari pikavalikon nuolilla.
+vt_hd_bench	Keskimääräinen FPS kuva-ajoista. 1% ja 0,1% kuvaavat hitaimpia kuvia. Nolla tarkoittaa liian vähän näytteitä. Nykäisy: yli 1,5 kertaa tavoiteväli.
+vt_hd_clock	CPU: suoritin, GPU: grafiikka, XBAR: GPU-yhteys. 500 MHz on nimellinen. Suuret taajuudet lyhentävät akunkestoa.
+vt_hd_fps	Lisätiedot näkyvät FPS:n vieressä. Peittävyys koskee vain paneelitaustaa.
+vt_hd_graph	Yksi kaavio kerrallaan. CPU ja Venezia: ydinpylväät. RAM/CDRAM: kapasiteetti. Muut: historia. Näytteet 500 ms välein.
+vt_hd_lock	Estää sovellusta muuttamasta taajuutta. Yksittäiset profiilit ohittavat yleisen.
+vt_hd_oled	Siirtää HUDia enintään neljä pikseliä minuutissa. Vähentää OLED-kiinnipalamista mutta ei estä kokonaan.
+vt_horiz_help	Vaaka-asettelu Mini-, Täysi- ja DEV-tiloille. Yksinkertainen näyttää FPS:n ja lisätiedot.
+vt_interface_advanced	Edistynyt
+vt_interface_full	Täysi
+vt_interface_help	Yksinkertainen: vain profiili. Edistynyt: profiili ja HUD. Täysi: kaikki. Avaa pikavalikko uudelleen.
+vt_interface_mode	Pikavalikon tila
+vt_interface_simple	Yksinkertainen
+vt_lab	Kokeelliset taajuudet
+vt_lab_1041	GPU 41 MHz
+vt_lab_1055	GPU 55 MHz
+vt_lab_1062	GPU 62 MHz
+vt_lab_1072	GPU 72 MHz
+vt_lab_1083	GPU 83 MHz
+vt_lab_1095	GPU 95 MHz
+vt_lab_111	CPU 111 MHz
+vt_lab_1111	GPU 111 MHz
+vt_lab_1125	GPU 125 MHz
+vt_lab_1147	GPU 147 MHz
+vt_lab_1166	GPU 166 MHz
+vt_lab_1181	GPU 181 MHz
+vt_lab_1200	GPU 200 MHz
+vt_lab_1209	GPU 209 MHz
+vt_lab_1222	GPU 222 MHz
+vt_lab_126	CPU 126 MHz
+vt_lab_147	CPU 147 MHz
+vt_lab_166	CPU 166 MHz
+vt_lab_181	CPU 181 MHz
+vt_lab_209	CPU 209 MHz
+vt_lab_222	CPU 222 MHz
+vt_lab_251	CPU 251 MHz
+vt_lab_292	CPU 292 MHz
+vt_lab_333	CPU 333 MHz
+vt_lab_389	CPU 389 MHz
+vt_lab_41	CPU 41 MHz
+vt_lab_444	CPU 444 MHz
+vt_lab_468	CPU 468 MHz
+vt_lab_500	CPU 500 MHz
+vt_lab_83	CPU 83 MHz
+vt_lab_baseline	Use a standard CPU/GPU baseline
+vt_lab_candidate	CPU/GPU test frequency
+vt_lab_help	Select CPU or GPU. In a game, use Manual and Test in the Complete Quick Menu. CPU baseline: standard clock up to 444 MHz. GPU baseline: a standard clock with matching domains. The previous clock is restored. Tests are not saved as profiles.
+vt_lab_last	Viimeisin testi
+vt_lab_manual	Peli manuaalitilassa
+vt_lab_no_result	Ei testiä
+vt_lab_quick	Taajuustesti
+vt_lab_restore_error	Restore failed. Return to LiveArea.
+vt_lab_test_label	Testaa
+vt_lab_write_error	Result write failed
+vt_manual_title	Manuaaliset asetukset
+vt_memory_enable	Älykäs taajuusmuisti
+vt_memory_help	Valinnainen. Oppii taajuudet 30 vakaan sekunnin jälkeen. Seuraavalla käynnistyksellä aloittaa maksimista ja kokeilee laskua vaiheittain. Palauttaa taajuudet FPS:n laskiessa. Voimassa seuraavasta käynnistyksestä.
+vt_monitor_note_desc	Enintään 240 kuvaa HUDin ollessa aktiivinen, ei koko istunnon keskiarvo.
+vt_policy	Akkukäytäntö
+vt_policy_bal	Tasapainoinen
+vt_policy_bat	Virransäästö
+vt_policy_help	Säätää taajuuden laskukokeiden nopeutta. Ladattaessa suorituskyky etusijalla. FPS-palautus säilyy.
+vt_policy_perf	Suorituskyky
+vt_profile_overview	Valitse tallennettu profiili
+vt_profile_overview_desc	Asennetut sovellukset näkyvät nimellä, muut tunnisteella. Valitse sovellus ryhmästä ja muokkaa taajuuksia alla.
+vt_profile_selected	Valittu sovellus
+vt_quick_title	VitaTuner - Suorituskykyasetukset
+vt_s1	HUD / FPS
+vt_s10	Ylävasen
+vt_s100	166 MHz
+vt_s101	Lukitse CPU
+vt_s102	Lukitse GPU
+vt_s103	Lukitse XBAR
+vt_s105	Suorituskykytiedot
+vt_s106	Nykyiset kellotaajuudet
+vt_s107	Viimeisin pelimittaus
+vt_s108	Viimeisin testi
+vt_s11	Yläoikea
+vt_s12	Alavasen
+vt_s13	Alaoikea
+vt_s14	FPS-lisätiedot
+vt_s15	Vain FPS
+vt_s16	Sovelluksen nimi
+vt_s17	Nimikkeen ID
+vt_s18	Akun prosentti
+vt_s19	Kuva-aika (ms)
+vt_s2	HUD-tila
+vt_s20	Taustan peittävyys
+vt_s21	0%
+vt_s22	15%
+vt_s23	25%
+vt_s24	45%
+vt_s25	60%
+vt_s26	75%
+vt_s27	90%
+vt_s28	100%
+vt_s29	Näytä kaavio (ei FPS / Pois)
+vt_s3	Pois
+vt_s30	Kaavion tavoite
+vt_s31	30 FPS
+vt_s32	60 FPS
+vt_s33	OLED-suojaus (pikselisiirto)
+vt_s34	Näytä akku vaakatilassa
+vt_s35	Kaavion tyyppi
+vt_s36	Kuva-aika
+vt_s37	FPS-historia
+vt_s38	CPU-ytimet
+vt_s39	RAM
+vt_s4	Yksinkertainen
+vt_s40	CDRAM
+vt_s41	CPU-taajuus
+vt_s42	GPU-taajuus
+vt_s43	Akun kulutus
+vt_s44	Kuva-aika
+vt_s45	CPU-taajuus
+vt_s46	GPU-taajuus
+vt_s47	RAM
+vt_s48	CDRAM
+vt_s49	Akku
+vt_s5	Mini
+vt_s50	Testin keskiarvo
+vt_s52	Yleinen ylikellotus
+vt_s53	Ota yleinen profiili käyttöön
+vt_s54	CPU
+vt_s55	41 MHz
+vt_s56	83 MHz
+vt_s57	111 MHz
+vt_s58	166 MHz
+vt_s59	222 MHz
+vt_s6	Täysi
+vt_s60	333 MHz
+vt_s61	444 MHz
+vt_s62	500 MHz
+vt_s63	GPU
+vt_s64	41 MHz
+vt_s65	55 MHz
+vt_s66	83 MHz
+vt_s67	111 MHz
+vt_s68	166 MHz
+vt_s69	222 MHz
+vt_s7	DEV
+vt_s70	XBAR
+vt_s71	83 MHz
+vt_s72	111 MHz
+vt_s73	166 MHz
+vt_s74	Lukitse CPU
+vt_s75	Lukitse GPU
+vt_s76	Lukitse XBAR
+vt_s78	Tallennetut sovellusprofiilit
+vt_s79	Valitse sovellus
+vt_s8	Vaakasuora
+vt_s80	Ei valittua profiilia
+vt_s81	CPU
+vt_s82	41 MHz
+vt_s83	83 MHz
+vt_s84	111 MHz
+vt_s85	166 MHz
+vt_s86	222 MHz
+vt_s87	333 MHz
+vt_s88	444 MHz
+vt_s89	500 MHz
+vt_s9	HUD-sijainti
+vt_s90	GPU
+vt_s91	41 MHz
+vt_s92	55 MHz
+vt_s93	83 MHz
+vt_s94	111 MHz
+vt_s95	166 MHz
+vt_s96	222 MHz
+vt_s97	XBAR
+vt_s98	83 MHz
+vt_s99	111 MHz
+vt_save_app	Tallenna sovellus
+vt_save_global_label	Tallenna yleinen
+vt_settings	VitaTuner
+vt_stats	Viimeiset 25 istuntoa
+vt_stats_enable	Seuraa peliaikaa
+vt_stats_help	Kirjaa etualan peliajan, FPS:n ja purkauksen ilman latausta. Tallentaa ajoittain ja poistuttaessa.
+vt_stats_limit	Viimeiset 25 istuntoa
+vt_stats_result	Pelitilastot
+vt_vnz_graph	Venezia

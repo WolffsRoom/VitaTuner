@@ -1,0 +1,287 @@
+ace_status_boost	加速
+ace_status_detect	检测中
+ace_status_fixed	固定
+ace_status_memory	记忆
+ace_status_probe	优化
+ace_status_stable	稳定
+bench_disabled	测试：已禁用
+bench_ready	测试：就绪
+bench_record	测试：记录中
+dyn_avg	平均
+dyn_discharge	平均放电
+dyn_frames	帧
+dyn_latest	上次测试
+dyn_no_clocks	频率信息不可用。
+dyn_no_previous	再次测试此游戏以进行比较。
+dyn_no_result	无可用结果
+dyn_no_session	无近期样本。启用 HUD 后打开游戏。
+dyn_samples	样本
+dyn_sessions	会话
+dyn_start_bench	在游戏中通过快捷菜单开始测试。结果：ur0:data/VitaTuner/benchmarks。
+dyn_stutters	卡顿
+profile_installed	已安装应用
+profile_other	其他配置
+profile_page	配置
+psvs_msg_app	APP:
+psvs_msg_auto	自动
+psvs_msg_bat	BAT:
+psvs_msg_cpu	CPU:
+psvs_msg_impose	VitaTuner
+quick_delete	删除
+quick_disabled	禁用
+quick_graph	显示图表
+quick_graph_type	图表类型
+quick_manual	手动
+quick_perf_profile	性能配置
+quick_pos	HUD 位置：
+quick_profile	配置
+quick_save	保存
+quick_start	开始
+quick_stop	停止
+short_vt_s10	左上
+short_vt_s11	右上
+short_vt_s12	左下
+short_vt_s13	右下
+vt_ace	性能配置 / ACE
+vt_ace_adaptive	自适应频率
+vt_ace_cpu_max	CPU 最高
+vt_ace_cpu_max222	222 MHz
+vt_ace_cpu_max333	333 MHz
+vt_ace_cpu_max444	444 MHz
+vt_ace_cpu_max500	500 MHz
+vt_ace_cpu_min	CPU 最低 / 固定
+vt_ace_cpu_min222	222 MHz
+vt_ace_cpu_min333	333 MHz
+vt_ace_cpu_min444	444 MHz
+vt_ace_cpu_min500	500 MHz
+vt_ace_ext	Experimental clocks (ACE / Manual)
+vt_ace_ext_help	For games. ACE adapts. Manual: CPU/GPU arrows in Complete menu, temporary pair with both locks. MHz labels are nominal estimates. Driver/readback failures disable Extended. Unexpected reboot disables this option.
+vt_ace_gpu_max	GPU 最高
+vt_ace_gpu_max111	111 MHz
+vt_ace_gpu_max166	166 MHz
+vt_ace_gpu_max222	222 MHz
+vt_ace_gpu_min	GPU 最低 / 固定
+vt_ace_gpu_min111	111 MHz
+vt_ace_gpu_min166	166 MHz
+vt_ace_gpu_min222	222 MHz
+vt_ace_help_desc	ACE (Adaptive Clock Engine) 调整 CPU/GPU 频率，以维持估计的 30/60 FPS 目标并节省电量。性能：固定最高频率。自动：平衡。续航：较低上限。自定义：自设范围。手动：关闭 ACE。
+vt_ace_mode	默认性能配置
+vt_ace_mode0	手动 / 关闭
+vt_ace_mode1	性能优先
+vt_ace_mode2	自动 (ACE)
+vt_ace_mode3	续航优先
+vt_ace_mode4	自定义
+vt_ace_safety_desc	自适应配置根据稳定帧间隔自动估计 30 或 60 FPS。已保存配置优先。
+vt_app_note_desc	编辑前先从分组选择配置。下次激活应用时生效。通过快捷菜单保存。
+vt_auto_short	自动
+vt_autohide	自动隐藏 HUD（实验性）
+vt_autohide_help	L + Select 或 R + Start 切换 HUD 显示。启用后在游戏和设置中 10 秒自动隐藏。快捷菜单可重新显示。
+vt_b_avg	平均 FPS
+vt_b_battery	电池
+vt_b_clock	CPU / GPU 频率
+vt_b_compare_avg	平均 FPS 比较
+vt_b_compare_clock	CPU - 频率比较
+vt_b_compare_gpu	GPU - 频率比较
+vt_b_compare_low	1% Low 比较
+vt_b_compare_stutter	卡顿比较
+vt_b_confirm	删除此游戏所有测试
+vt_b_delete	删除测试
+vt_b_deleted	无已保存测试
+vt_b_keep	保留
+vt_b_low01	0.1% Low
+vt_b_low1	1% Low
+vt_b_mem	内存峰值
+vt_b_stutter	卡顿帧
+vt_b_target	目标 FPS
+vt_b_time	时长 / 帧数
+vt_bench_title	性能测试
+vt_bench_toggle_label	开始 / 停止
+vt_bhelp_desc	显示每个游戏最近完成的测试，包含文本和摘要条。
+vt_bhistory	按游戏查看测试
+vt_color_data	彩色 HUD 数据
+vt_compare	与上次测试比较
+vt_cpu_history	CPU 历史
+vt_custom	自定义配置编辑器
+vt_delete_global_label	清除全局
+vt_global_note_desc	单独配置优先。下次切换应用时生效，LiveArea 和 NPXS 除外。
+vt_graph_note_desc	在 Mini、完整、DEV 或横向模式启用图表，再用快捷菜单箭头选择指标。
+vt_hd_bench	平均 FPS 根据帧间隔计算。1% 和 0.1% 表示最慢帧。零表示样本不足。卡顿为超过目标间隔的 1.5 倍。
+vt_hd_clock	CPU 控制处理速度，GPU 控制图形，XBAR 为 GPU 互连。500 MHz 为标称值。高频率会缩短续航。
+vt_hd_fps	附加信息显示在 FPS 旁。不透明度只影响面板背景。
+vt_hd_graph	每次显示一个图表。CPU/Venezia 为每核心柱状图，RAM/CDRAM 为容量条，其余为历史。硬件每 500 ms 采样。
+vt_hd_lock	防止应用改变所选频率。单独配置优先于全局配置。
+vt_hd_oled	每分钟移动 HUD 最多四个像素。减少 OLED 烧屏风险，但不能完全消除。
+vt_horiz_help	Mini、完整和 DEV 支持横向显示。简单模式显示 FPS 及附加信息。
+vt_interface_advanced	高级
+vt_interface_full	完整
+vt_interface_help	简单：仅配置。高级：配置与 HUD。完整：全部。重新打开快捷菜单。
+vt_interface_mode	快捷菜单模式
+vt_interface_simple	简单
+vt_lab	实验频率
+vt_lab_1041	GPU 41 MHz
+vt_lab_1055	GPU 55 MHz
+vt_lab_1062	GPU 62 MHz
+vt_lab_1072	GPU 72 MHz
+vt_lab_1083	GPU 83 MHz
+vt_lab_1095	GPU 95 MHz
+vt_lab_111	CPU 111 MHz
+vt_lab_1111	GPU 111 MHz
+vt_lab_1125	GPU 125 MHz
+vt_lab_1147	GPU 147 MHz
+vt_lab_1166	GPU 166 MHz
+vt_lab_1181	GPU 181 MHz
+vt_lab_1200	GPU 200 MHz
+vt_lab_1209	GPU 209 MHz
+vt_lab_1222	GPU 222 MHz
+vt_lab_126	CPU 126 MHz
+vt_lab_147	CPU 147 MHz
+vt_lab_166	CPU 166 MHz
+vt_lab_181	CPU 181 MHz
+vt_lab_209	CPU 209 MHz
+vt_lab_222	CPU 222 MHz
+vt_lab_251	CPU 251 MHz
+vt_lab_292	CPU 292 MHz
+vt_lab_333	CPU 333 MHz
+vt_lab_389	CPU 389 MHz
+vt_lab_41	CPU 41 MHz
+vt_lab_444	CPU 444 MHz
+vt_lab_468	CPU 468 MHz
+vt_lab_500	CPU 500 MHz
+vt_lab_83	CPU 83 MHz
+vt_lab_baseline	Use a standard CPU/GPU baseline
+vt_lab_candidate	CPU/GPU test frequency
+vt_lab_help	Select CPU or GPU. In a game, use Manual and Test in the Complete Quick Menu. CPU baseline: standard clock up to 444 MHz. GPU baseline: a standard clock with matching domains. The previous clock is restored. Tests are not saved as profiles.
+vt_lab_last	最近测试
+vt_lab_manual	需要游戏手动模式
+vt_lab_no_result	无测试记录
+vt_lab_quick	频率测试
+vt_lab_restore_error	Restore failed. Return to LiveArea.
+vt_lab_test_label	测试
+vt_lab_write_error	Result write failed
+vt_manual_title	手动设置
+vt_memory_enable	智能频率记忆
+vt_memory_help	可选。记录稳定运行 30 秒的频率。下次启动从最高频率开始，逐步测试降频。FPS 下降时恢复。下次启动生效。
+vt_monitor_note_desc	HUD 启用时最多 240 帧，并非整个会话平均值。
+vt_policy	电池策略
+vt_policy_bal	均衡
+vt_policy_bat	省电
+vt_policy_help	控制降频测试速度。充电时优先性能。FPS 恢复仍有效。
+vt_policy_perf	性能
+vt_profile_overview	选择已保存配置
+vt_profile_overview_desc	已安装应用显示名称，其他配置显示标题 ID。选择任意分组中的应用，然后在下方编辑频率。
+vt_profile_selected	已选应用
+vt_quick_title	VitaTuner - 性能设置
+vt_s1	HUD / FPS
+vt_s10	左上
+vt_s100	166 MHz
+vt_s101	锁定 CPU
+vt_s102	锁定 GPU
+vt_s103	锁定 XBAR
+vt_s105	性能信息
+vt_s106	当前频率
+vt_s107	上次游戏采样
+vt_s108	上次测试
+vt_s11	右上
+vt_s12	左下
+vt_s13	右下
+vt_s14	FPS 附加信息
+vt_s15	仅 FPS
+vt_s16	应用名称
+vt_s17	标题 ID
+vt_s18	电池百分比
+vt_s19	帧时间 (ms)
+vt_s2	HUD 模式
+vt_s20	背景不透明度
+vt_s21	0%
+vt_s22	15%
+vt_s23	25%
+vt_s24	45%
+vt_s25	60%
+vt_s26	75%
+vt_s27	90%
+vt_s28	100%
+vt_s29	显示图表（FPS / 关闭除外）
+vt_s3	关闭
+vt_s30	图表目标
+vt_s31	30 FPS
+vt_s32	60 FPS
+vt_s33	OLED 保护（像素位移）
+vt_s34	横向模式显示电池
+vt_s35	图表类型
+vt_s36	帧时间
+vt_s37	FPS 历史
+vt_s38	CPU 核心
+vt_s39	RAM
+vt_s4	简单
+vt_s40	CDRAM
+vt_s41	CPU 频率
+vt_s42	GPU 频率
+vt_s43	电池消耗
+vt_s44	帧时间
+vt_s45	CPU 频率
+vt_s46	GPU 频率
+vt_s47	RAM
+vt_s48	CDRAM
+vt_s49	电池
+vt_s5	Mini
+vt_s50	测试平均值
+vt_s52	全局超频
+vt_s53	启用全局配置
+vt_s54	CPU
+vt_s55	41 MHz
+vt_s56	83 MHz
+vt_s57	111 MHz
+vt_s58	166 MHz
+vt_s59	222 MHz
+vt_s6	完整
+vt_s60	333 MHz
+vt_s61	444 MHz
+vt_s62	500 MHz
+vt_s63	GPU
+vt_s64	41 MHz
+vt_s65	55 MHz
+vt_s66	83 MHz
+vt_s67	111 MHz
+vt_s68	166 MHz
+vt_s69	222 MHz
+vt_s7	DEV
+vt_s70	XBAR
+vt_s71	83 MHz
+vt_s72	111 MHz
+vt_s73	166 MHz
+vt_s74	锁定 CPU
+vt_s75	锁定 GPU
+vt_s76	锁定 XBAR
+vt_s78	已保存的应用配置
+vt_s79	选择已保存应用
+vt_s8	横向
+vt_s80	未选择配置
+vt_s81	CPU
+vt_s82	41 MHz
+vt_s83	83 MHz
+vt_s84	111 MHz
+vt_s85	166 MHz
+vt_s86	222 MHz
+vt_s87	333 MHz
+vt_s88	444 MHz
+vt_s89	500 MHz
+vt_s9	HUD 位置
+vt_s90	GPU
+vt_s91	41 MHz
+vt_s92	55 MHz
+vt_s93	83 MHz
+vt_s94	111 MHz
+vt_s95	166 MHz
+vt_s96	222 MHz
+vt_s97	XBAR
+vt_s98	83 MHz
+vt_s99	111 MHz
+vt_save_app	保存应用
+vt_save_global_label	保存全局
+vt_settings	VitaTuner
+vt_stats	最近 25 次会话
+vt_stats_enable	记录游戏时间
+vt_stats_help	记录前台游戏时间、FPS 和放电，不含充电。定期及退出时保存。
+vt_stats_limit	最近 25 次会话
+vt_stats_result	游戏统计
+vt_vnz_graph	Venezia

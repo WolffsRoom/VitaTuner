@@ -1,0 +1,287 @@
+ace_status_boost	A aumentar
+ace_status_detect	A detetar
+ace_status_fixed	Fixo
+ace_status_memory	Memória
+ace_status_probe	A otimizar
+ace_status_stable	Estável
+bench_disabled	Benchmark: Desativado
+bench_ready	Benchmark: Pronto
+bench_record	Benchmark: A gravar
+dyn_avg	MÉD
+dyn_discharge	Descarga média
+dyn_frames	quadros
+dyn_latest	Último benchmark
+dyn_no_clocks	Frequências indisponíveis nos Ajustes.
+dyn_no_previous	Execute outro teste deste jogo para comparar.
+dyn_no_result	Resultado indisponível
+dyn_no_session	Nenhuma amostra recente. Abra um jogo com o HUD ativo e retorne aos Ajustes.
+dyn_samples	amostras
+dyn_sessions	sessões
+dyn_start_bench	Inicie um benchmark em um jogo pelo Menu Rápido. Resultados em ur0:data/VitaTuner/benchmarks.
+dyn_stutters	soluços
+profile_installed	Aplicações instaladas
+profile_other	Outros perfis
+profile_page	Perfis
+psvs_msg_app	APP:
+psvs_msg_auto	Auto
+psvs_msg_bat	BAT:
+psvs_msg_cpu	CPU:
+psvs_msg_impose	VitaTuner
+quick_delete	Eliminar
+quick_disabled	Desativado
+quick_graph	Mostrar gráfico
+quick_graph_type	Tipo de gráfico
+quick_manual	Manual
+quick_perf_profile	Perfil de desempenho
+quick_pos	Posição do HUD:
+quick_profile	Perfil
+quick_save	Guardar
+quick_start	Iniciar
+quick_stop	Parar
+short_vt_s10	Superior esquerdo
+short_vt_s11	Superior direito
+short_vt_s12	Inferior esquerdo
+short_vt_s13	Inferior direito
+vt_ace	Perfis de desempenho / ACE
+vt_ace_adaptive	Frequências adaptativos
+vt_ace_cpu_max	CPU máxima
+vt_ace_cpu_max222	222 MHz
+vt_ace_cpu_max333	333 MHz
+vt_ace_cpu_max444	444 MHz
+vt_ace_cpu_max500	500 MHz
+vt_ace_cpu_min	CPU mínima / fixa
+vt_ace_cpu_min222	222 MHz
+vt_ace_cpu_min333	333 MHz
+vt_ace_cpu_min444	444 MHz
+vt_ace_cpu_min500	500 MHz
+vt_ace_ext	Clocks experimentais (ACE / Manual)
+vt_ace_ext_help	Para jogos. ACE adapta. Manual: setas CPU/GPU no menu Completo, par temporario com ambos locks. MHz nominais estimados. Falha de driver/leitura desativa Extended. Reinicio inesperado desativa a opcao.
+vt_ace_gpu_max	GPU máxima
+vt_ace_gpu_max111	111 MHz
+vt_ace_gpu_max166	166 MHz
+vt_ace_gpu_max222	222 MHz
+vt_ace_gpu_min	GPU mínima / fixa
+vt_ace_gpu_min111	111 MHz
+vt_ace_gpu_min166	166 MHz
+vt_ace_gpu_min222	222 MHz
+vt_ace_help_desc	ACE (Adaptive Clock Engine) ajusta as frequências CPU/GPU para manter a meta estimada de 30/60 FPS e poupar bateria. Desempenho: máximo fixo. Auto: equilíbrio. Autonomia: limites reduzidos. Personalizado: os seus limites. Manual: ACE desligado.
+vt_ace_mode	Perfil de desempenho predefinido
+vt_ace_mode0	Manual / Desligado
+vt_ace_mode1	Desempenho
+vt_ace_mode2	Auto (ACE)
+vt_ace_mode3	Autonomia
+vt_ace_mode4	Personalizado
+vt_ace_safety_desc	Perfis adaptativos estimam automaticamente 30 ou 60 FPS pela cadência estável. Perfis guardados têm prioridade.
+vt_app_note_desc	Selecione um perfil em um dos grupos antes de editar. Alterações valem na próxima ativação do aplicação. Guarde novos perfis no Menu Rápido.
+vt_auto_short	Automático
+vt_autohide	Ocultar HUD automaticamente (experimental)
+vt_autohide_help	L + Select ou R + Start alterna a visibilidade do HUD. Ative para ocultar após 10 segundos nos jogos e Definições. O Menu Rápido mostra o HUD.
+vt_b_avg	FPS médio
+vt_b_battery	Bateria
+vt_b_clock	Frequências CPU / GPU
+vt_b_compare_avg	Comparação de FPS médio
+vt_b_compare_clock	CPU - Comparação de frequências
+vt_b_compare_gpu	GPU - Comparação de frequências
+vt_b_compare_low	Comparação de 1% Low
+vt_b_compare_stutter	Comparação de irregularidades
+vt_b_confirm	Eliminar todos os testes deste jogo
+vt_b_delete	Eliminar testes
+vt_b_deleted	Nenhum teste guardado
+vt_b_keep	Manter
+vt_b_low01	0.1% Low
+vt_b_low1	1% Low
+vt_b_mem	Pico de memória
+vt_b_stutter	Fotogramas irregulares
+vt_b_target	Meta de FPS
+vt_b_time	Duração / fotogramas
+vt_bench_title	Benchmark
+vt_bench_toggle_label	Iniciar / Parar
+vt_bhelp_desc	Último benchmark concluído de cada jogo. Os Ajustes exibem texto e barras resumidas.
+vt_bhistory	Benchmarks por jogo
+vt_color_data	Dados coloridos no HUD
+vt_compare	Comparação com teste anterior
+vt_cpu_history	Histórico CPU
+vt_custom	Editor de perfil personalizado
+vt_delete_global_label	Limpar global
+vt_global_note_desc	Perfis individuais têm prioridade sobre o global. Alterações valem na próxima troca de aplicação. LiveArea e aplicaçãos NPXS são excluídos. 500 MHz é nominal.
+vt_graph_note_desc	Selecione Mini, Completo, DEV ou Horizontal, ative Gráfico e escolha o tipo pelas setas do Menu Rápido. A informação extra de FPS é independente.
+vt_hd_bench	FPS médio calculado a partir dos intervalos de quadro. 1% e 0,1% low aproximam os quadros mais lentos. Zero indica poucas amostras. Soluços excedem 1,5 vez o intervalo-alvo.
+vt_hd_clock	CPU controla a velocidade do processador, GPU a velocidade gráfica e XBAR o barramento interno da GPU. 500 MHz é nominal. Frequências maiores reduzem a autonomia.
+vt_hd_fps	A informação extra aparece ao lado do contador de FPS. A opacidade altera o fundo dos painéis; o modo FPS não tem painel.
+vt_hd_graph	Um gráfico de cada vez. CPU e Venezia: barras por núcleo. RAM/CDRAM: capacidade. Restantes métricas: histórico. Amostras a cada 500 ms.
+vt_hd_lock	Impede o aplicação de alterar a frequência selecionada. Use apenas quando necessário. Perfis individuais têm prioridade sobre o global.
+vt_hd_oled	Move o HUD até quatro pixels por minuto para distribuir o desgaste do OLED. Reduz, mas não elimina, o risco de marcas permanentes.
+vt_horiz_help	Orientação horizontal para Mini, Completo e DEV. Simples mostra FPS e informação extra.
+vt_interface_advanced	Avançado
+vt_interface_full	Completo
+vt_interface_help	Simples: só perfil. Avançado: perfil e HUD. Completo: todos os controlos. Reabra o Menu Rápido.
+vt_interface_mode	Modo do Menu Rápido
+vt_interface_simple	Simples
+vt_lab	Frequências experimentais
+vt_lab_1041	GPU 41 MHz
+vt_lab_1055	GPU 55 MHz
+vt_lab_1062	GPU 62 MHz
+vt_lab_1072	GPU 72 MHz
+vt_lab_1083	GPU 83 MHz
+vt_lab_1095	GPU 95 MHz
+vt_lab_111	CPU 111 MHz
+vt_lab_1111	GPU 111 MHz
+vt_lab_1125	GPU 125 MHz
+vt_lab_1147	GPU 147 MHz
+vt_lab_1166	GPU 166 MHz
+vt_lab_1181	GPU 181 MHz
+vt_lab_1200	GPU 200 MHz
+vt_lab_1209	GPU 209 MHz
+vt_lab_1222	GPU 222 MHz
+vt_lab_126	CPU 126 MHz
+vt_lab_147	CPU 147 MHz
+vt_lab_166	CPU 166 MHz
+vt_lab_181	CPU 181 MHz
+vt_lab_209	CPU 209 MHz
+vt_lab_222	CPU 222 MHz
+vt_lab_251	CPU 251 MHz
+vt_lab_292	CPU 292 MHz
+vt_lab_333	CPU 333 MHz
+vt_lab_389	CPU 389 MHz
+vt_lab_41	CPU 41 MHz
+vt_lab_444	CPU 444 MHz
+vt_lab_468	CPU 468 MHz
+vt_lab_500	CPU 500 MHz
+vt_lab_83	CPU 83 MHz
+vt_lab_baseline	Use CPU/GPU em clock padrão
+vt_lab_candidate	Frequência de teste CPU/GPU
+vt_lab_help	Selecione CPU ou GPU. Em um jogo, use Manual e Testar no Menu Rápido completo. CPU de referência: clock padrão até 444 MHz. GPU: clock padrão com domínios iguais. O clock anterior será restaurado. Testes não são salvos em perfis.
+vt_lab_last	Último teste de clock
+vt_lab_manual	Abra um jogo em modo Manual
+vt_lab_no_result	Nenhum teste registrado
+vt_lab_quick	Lab. de clocks
+vt_lab_restore_error	Falha ao restaurar. Volte à LiveArea.
+vt_lab_test_label	Testar
+vt_lab_write_error	Falha ao salvar resultado
+vt_manual_title	Configuração manual
+vt_memory_enable	Memória inteligente de frequências
+vt_memory_help	Opcional. Aprende as frequências após 30 segundos estáveis no jogo. Na próxima abertura, começa no máximo e testa reduções até às frequências guardadas. Reverte se o FPS cair. Aplica-se na próxima abertura.
+vt_monitor_note_desc	Últimos 240 envios de quadros (ou menos) com HUD ativo. Não é média da sessão inteira. Frequências atuais correspondem ao sistema em execução.
+vt_policy	Política de bateria
+vt_policy_bal	Equilibrado
+vt_policy_bat	Poupança de bateria
+vt_policy_help	Controla a rapidez das tentativas de redução. Ao carregar, privilegia desempenho. A recuperação de FPS mantém-se ativa.
+vt_policy_perf	Desempenho
+vt_profile_overview	Escolha um perfil guardado
+vt_profile_overview_desc	As aplicações instaladas aparecem pelo nome. As restantes usam o ID do título. Selecione uma aplicação em qualquer grupo e edite as frequências abaixo.
+vt_profile_selected	Aplicação selecionada
+vt_quick_title	VitaTuner - Definições de desempenho
+vt_s1	HUD / FPS
+vt_s10	Superior esquerdo
+vt_s100	166 MHz
+vt_s101	Bloquear CPU
+vt_s102	Bloquear GPU
+vt_s103	Bloquear XBAR
+vt_s105	Informações de desempenho
+vt_s106	Frequências atuais
+vt_s107	Última amostra do jogo
+vt_s108	Último benchmark
+vt_s11	Superior direito
+vt_s12	Inferior esquerdo
+vt_s13	Inferior direito
+vt_s14	Informação extra de FPS
+vt_s15	Somente FPS
+vt_s16	Nome do aplicação
+vt_s17	ID do título
+vt_s18	Percentagem da bateria
+vt_s19	Tempo de quadro (ms)
+vt_s2	Modo do HUD
+vt_s20	Opacidade do fundo
+vt_s21	0%
+vt_s22	15%
+vt_s23	25%
+vt_s24	45%
+vt_s25	60%
+vt_s26	75%
+vt_s27	90%
+vt_s28	100%
+vt_s29	Exibir gráfico (exceto FPS / Desligado)
+vt_s3	Desligado
+vt_s30	Meta do gráfico
+vt_s31	30 FPS
+vt_s32	60 FPS
+vt_s33	Proteção OLED (Pixel Shift)
+vt_s34	Exibir bateria no modo horizontal
+vt_s35	Tipo de gráfico
+vt_s36	Tempo de quadro
+vt_s37	Histórico de FPS
+vt_s38	Núcleos CPU
+vt_s39	RAM
+vt_s4	Simples
+vt_s40	CDRAM
+vt_s41	Clock da CPU
+vt_s42	Clock da GPU
+vt_s43	Consumo da bateria
+vt_s44	Tempo de quadro
+vt_s45	Clock da CPU
+vt_s46	Clock da GPU
+vt_s47	RAM
+vt_s48	CDRAM
+vt_s49	Bateria
+vt_s5	Mini
+vt_s50	Média do benchmark
+vt_s52	Overclock global
+vt_s53	Ativar perfil global
+vt_s54	CPU
+vt_s55	41 MHz
+vt_s56	83 MHz
+vt_s57	111 MHz
+vt_s58	166 MHz
+vt_s59	222 MHz
+vt_s6	Completo
+vt_s60	333 MHz
+vt_s61	444 MHz
+vt_s62	500 MHz
+vt_s63	GPU
+vt_s64	41 MHz
+vt_s65	55 MHz
+vt_s66	83 MHz
+vt_s67	111 MHz
+vt_s68	166 MHz
+vt_s69	222 MHz
+vt_s7	DEV
+vt_s70	XBAR
+vt_s71	83 MHz
+vt_s72	111 MHz
+vt_s73	166 MHz
+vt_s74	Bloquear CPU
+vt_s75	Bloquear GPU
+vt_s76	Bloquear XBAR
+vt_s78	Perfis de aplicaçãos guardados
+vt_s79	Selecionar aplicação guardada
+vt_s8	Horizontal
+vt_s80	Nenhum perfil selecionado
+vt_s81	CPU
+vt_s82	41 MHz
+vt_s83	83 MHz
+vt_s84	111 MHz
+vt_s85	166 MHz
+vt_s86	222 MHz
+vt_s87	333 MHz
+vt_s88	444 MHz
+vt_s89	500 MHz
+vt_s9	Posição do HUD
+vt_s90	GPU
+vt_s91	41 MHz
+vt_s92	55 MHz
+vt_s93	83 MHz
+vt_s94	111 MHz
+vt_s95	166 MHz
+vt_s96	222 MHz
+vt_s97	XBAR
+vt_s98	83 MHz
+vt_s99	111 MHz
+vt_save_app	Guardar app
+vt_save_global_label	Guardar global
+vt_settings	VitaTuner
+vt_stats	Últimas 25 sessões
+vt_stats_enable	Registar tempo de jogo
+vt_stats_help	Regista tempo em primeiro plano, FPS amostrado e descarga. Exclui carregamento. Guarda periodicamente e ao sair.
+vt_stats_limit	Últimas 25 sessões
+vt_stats_result	Estatísticas de jogo
+vt_vnz_graph	Venezia

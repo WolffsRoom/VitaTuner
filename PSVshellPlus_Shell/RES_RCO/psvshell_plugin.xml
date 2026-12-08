@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resource version="0.1" type="normal" id="psvshell_plugin">
+  <pagetable>
+    <page id="psvs_page_hud">
+	</page>
+    <page id="vt_page_mini"/>
+    <page id="vt_page_full"/>
+    <page id="vt_page_dev"/>
+    <page id="vt_page_fps"/>
+    <page id="vt_page_horizontal"/>
+  </pagetable>
+  
+  <styletable>
+    <style_plane color="0.2, 0.2, 0.2, 1.0" id="psvs_style_plane_hud_bg" />
+	<style_plane color="1, 1, 1, 1" id="psvs_style_plane_icon" planeobj="planeobj1">
+      <planeobj scale_mode_y="1" scale_mode_x="1" id="planeobj1" />
+    </style_plane>
+	<style_text textobj="vt_hclock_text" id="vt_style_hclock"><textobj font_size="18" max_line_count="1" font_color="1, 1, 1, 1" id="vt_hclock_text"/></style_text>
+<style_text textobj="vt_graph_core_text" id="vt_style_graph_core"><textobj font_size="13" align_x="1" align_y="1" text_align="1" max_line_count="1" color="1, 1, 1, 1" id="vt_graph_core_text"/></style_text>
+    <style_text textobj="textobj1" id="psvs_style_text_normal">
+      <textobj font_size="19" max_line_count="1" font_color="1, 1, 1, 1" id="textobj1" />
+    </style_text>
+	<style_text textobj="textobj1" id="vt_style_fps_shadow">
+      <textobj font_size="19" max_line_count="1" font_color="1, 1, 1, 1" text_shadow="1" shadow="1" shadow_color="0, 0, 0, 0.95" id="textobj1" />
+    </style_text>
+	<style_text textobj="textobj1" id="psvs_style_text_normal_green">
+      <textobj font_size="19" max_line_count="1" font_color="0, 1, 0, 1" id="textobj1" />
+    </style_text>
+	<style_text textobj="vt_text_left_middle_obj" id="vt_style_impose_left_middle"><textobj font_size="24" bold="1" align_y="1" align_x="0" text_align="0" max_line_count="1" color="1, 1, 1, 1" id="vt_text_left_middle_obj"/></style_text>
+<style_text textobj="vt_text_center_obj" id="vt_style_impose_center"><textobj font_size="24" bold="1" align_y="1" align_x="1" text_align="1" max_line_count="1" color="1, 1, 1, 1" id="vt_text_center_obj"/></style_text>
+<style_text textobj="textobj1" id="psvs_style_text_impose">
+      <textobj font_size="24" bold="1" align_y="0" align_x="0" text_align="0" color="1, 1, 1, 1" id="textobj1" />
+    </style_text>
+    <style_plane color="1, 1, 1, 1" id="vt_style_trace" />
+    <style_plane color="1, 1, 1, 0.18" id="vt_style_guide" />
+  </styletable>
+  
+  <templatetable>
+    <template id="vt_template_trace">
+      <plane style="_common_style_plane_transparent" id="vt_trace_root">
+        <layout_hint size="330, 104" pos="10, -272" anchor="1, 2" align="1, 2"/>
+        <text style="psvs_style_text_normal" id="vt_trace_label" label="vt_frame_time">
+          <layout_hint pos="0, 0" adjust="2, 2" anchor="1, 2" align="1, 2"/>
+        </text>
+        <text style="psvs_style_text_normal" id="vt_trace_value">
+          <layout_hint pos="0, -22" adjust="2, 2" anchor="2, 2" align="2, 2"/>
+        </text>
+        <plane style="vt_style_guide" id="vt_trace_guide">
+          <layout_hint size="330, 1" pos="0, -51" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_00">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_00">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_01">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_01">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_02">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_02">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_03">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_03">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_04">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_04">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_05">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_05">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_06">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_06">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_07">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_07">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_08">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_08">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_09">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_09">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_10">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_10">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_11">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_11">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_12">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_12">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_13">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_13">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_14">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_14">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_15">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_15">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_16">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_16">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_17">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_17">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_18">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_18">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_19">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_19">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_20">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_20">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_21">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_21">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_22">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_22">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_23">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_23">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_24">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_24">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_25">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_25">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_26">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_26">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_27">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_27">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_28">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_28">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_h_29">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+        <plane style="vt_style_trace" id="vt_trace_v_29">
+          <layout_hint size="1, 1" pos="0, -64" anchor="1, 2" align="1, 2"/>
+        </plane>
+      <text style="vt_style_graph_core" id="vt_graph_core0"><layout_hint size="40, 16" pos="0, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core1"><layout_hint size="40, 16" pos="40, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core2"><layout_hint size="40, 16" pos="80, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core3"><layout_hint size="40, 16" pos="120, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core4"><layout_hint size="40, 16" pos="160, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core5"><layout_hint size="40, 16" pos="200, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core6"><layout_hint size="40, 16" pos="240, -86" anchor="1, 2" align="1, 2"/></text><text style="vt_style_graph_core" id="vt_graph_core7"><layout_hint size="40, 16" pos="280, -86" anchor="1, 2" align="1, 2"/></text></plane>
+    </template>
+    <template id="vt_template_fps">
+      <plane style="_common_style_plane_transparent" id="vt_fps_root">
+        <layout_hint size="940, 32" pos="10, -10" anchor="1, 2" align="1, 2"/>
+        <text style="vt_style_fps_shadow" id="vt_fps_left">
+          <layout_hint pos="0, 0" adjust="2, 2" anchor="1, 2" align="1, 2"/>
+        </text>
+        <text style="vt_style_fps_shadow" id="vt_fps_right">
+          <layout_hint pos="0, 0" adjust="2, 2" anchor="2, 2" align="2, 2"/>
+        </text>
+      </plane>
+    </template>
+    <template id="vt_template_horizontal">
+      <plane style="_common_style_plane_transparent" id="vt_horizontal_root">
+        <layout_hint size="940, 42" pos="10, -10" anchor="1, 2" align="1, 2" />
+        <plane id="vt_background_frame" texture="_common_texture_dialog_frame">
+          <layout_hint adjust="1, 1" />
+        </plane>
+        <plane style="_common_style_plane_dialog" id="vt_background" texture="_common_texture_dialog_fill_white">
+          <layout_hint adjust="1, 1" />
+        </plane>
+        <text style="psvs_style_text_normal" id="vt_metrics0"><layout_hint size="452, 26" pos="12, -8" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics1"><layout_hint size="452, 26" pos="12, -34" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics2"><layout_hint size="452, 26" pos="12, -60" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics3"><layout_hint size="452, 26" pos="12, -86" anchor="1, 2" align="1, 2"/></text>
+      <text style="psvs_style_text_normal" id="vt_metrics4"><layout_hint size="452, 26" pos="12, -112" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics5"><layout_hint size="452, 26" pos="12, -138" anchor="1, 2" align="1, 2"/></text><text style="vt_style_hclock" id="vt_metrics_right0"><layout_hint size="452, 26" pos="476, -8" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics_right1"><layout_hint size="452, 26" pos="476, -34" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics_right2"><layout_hint size="452, 26" pos="476, -60" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics_right3"><layout_hint size="452, 26" pos="476, -86" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics_right4"><layout_hint size="452, 26" pos="476, -112" anchor="1, 2" align="1, 2"/></text><text style="psvs_style_text_normal" id="vt_metrics_right5"><layout_hint size="452, 26" pos="476, -138" anchor="1, 2" align="1, 2"/></text></plane>
+    </template>
+    <template id="psvs_template_hud_bg_mini">
+	  <plane style="_common_style_plane_transparent" id="psvs_plane_hud_bg_mini_base">
+        <layout_hint size="350, 64" pos="10, -10" anchor="1, 2" align="1, 2" />
+		<plane id="psvs_plane_hud_bg_mini_frame" texture="_common_texture_dialog_frame">
+          <layout_hint adjust="1, 1" />
+        </plane>
+        <plane style="_common_style_plane_dialog" id="psvs_plane_hud_bg_mini_fill" texture="_common_texture_dialog_fill_white">
+          <layout_hint adjust="1, 1" />
+        </plane>
+      </plane>
+    </template>
+	<template id="psvs_template_hud_bg_full">
+	  <plane style="_common_style_plane_transparent" id="psvs_plane_hud_bg_full_base">
+        <layout_hint size="350, 270" pos="10, -10" anchor="1, 2" align="1, 2" />
+		<plane id="psvs_plane_hud_bg_full_frame" texture="_common_texture_dialog_frame">
+          <layout_hint adjust="1, 1" />
+        </plane>
+        <plane style="_common_style_plane_dialog" id="psvs_plane_hud_bg_full_fill" texture="_common_texture_dialog_fill_white">
+          <layout_hint adjust="1, 1" />
+        </plane>
+      </plane>
+    </template>
+	<template id="psvs_template_hud_bg_dev">
+	  <plane style="_common_style_plane_transparent" id="psvs_plane_hud_bg_full_base">
+        <layout_hint size="350, 354" pos="10, -10" anchor="1, 2" align="1, 2" />
+		<plane id="psvs_plane_hud_bg_full_frame" texture="_common_texture_dialog_frame">
+          <layout_hint adjust="1, 1" />
+        </plane>
+        <plane style="_common_style_plane_dialog" id="psvs_plane_hud_bg_full_fill" texture="_common_texture_dialog_fill_white">
+          <layout_hint adjust="1, 1" />
+        </plane>
+      </plane>
+    </template>
+    <template id="psvs_template_hud_micro">
+	  <text style="psvs_style_text_normal_green" id="psvs_text_fps_micro">
+        <layout_hint pos="-920, -10" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+    </template>
+    <template id="psvs_template_hud_mini">
+	  <text style="psvs_style_text_normal" id="psvs_text_cpu_title" label="psvs_msg_cpu">
+        <layout_hint pos="-290, -8" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cpu_0">
+        <layout_hint pos="-220, -8" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cpu_1">
+        <layout_hint pos="-150, -8" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cpu_2">
+        <layout_hint pos="-80, -8" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cpu_3">
+        <layout_hint pos="-10, -8" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_fps">
+        <layout_hint pos="-268, -34" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cpu_peak">
+        <layout_hint pos="-148, -34" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+    </template>
+	<template id="psvs_template_hud_full">
+	  <text style="psvs_style_text_normal" id="psvs_text_ram_title" label="psvs_msg_ram">
+        <layout_hint pos="10, -60" adjust="2, 2" anchor="1, 2" align="1, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_ram_used">
+        <layout_hint pos="-100, -60" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_ram_total">
+        <layout_hint pos="-10, -60" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cdram_title" label="psvs_msg_cdram">
+        <layout_hint pos="10, -86" adjust="2, 2" anchor="1, 2" align="1, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cdram_used">
+        <layout_hint pos="-100, -86" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cdram_total">
+        <layout_hint pos="-10, -86" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_phy_title" label="psvs_msg_phy">
+        <layout_hint pos="10, -112" adjust="2, 2" anchor="1, 2" align="1, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_phy_used">
+        <layout_hint pos="-100, -112" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_phy_total">
+        <layout_hint pos="-10, -112" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cdlg_title" label="psvs_msg_cdlg">
+        <layout_hint pos="10, -138" adjust="2, 2" anchor="1, 2" align="1, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cdlg_used">
+        <layout_hint pos="-100, -138" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_cdlg_total">
+        <layout_hint pos="-10, -138" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_app_title" label="psvs_msg_app">
+        <layout_hint pos="10, -164" adjust="2, 2" anchor="1, 2" align="1, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_app">
+        <layout_hint pos="-10, -164" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+          <text style="psvs_style_text_normal" id="vt_full_cpu_clock">
+        <layout_hint pos="10, -190" adjust="2, 2" anchor="1, 2" align="1, 2"/>
+      </text>
+      <text style="psvs_style_text_normal" id="vt_full_gpu_clock">
+        <layout_hint pos="-10, -190" adjust="2, 2" anchor="2, 2" align="2, 2"/>
+      </text>
+      <text style="psvs_style_text_normal" id="vt_full_xbar_clock">
+        <layout_hint pos="10, -214" adjust="2, 2" anchor="1, 2" align="1, 2"/>
+      </text>
+    <text style="psvs_style_text_normal" id="vt_full_ace_status"><layout_hint pos="10, -240" size="330, 26" anchor="1, 2" align="1, 2"/></text>
+    </template> 
+	<template id="psvs_template_hud_dev">
+	  <template_ref id="psvs_template_ref_hud_full" template="psvs_template_hud_full" />
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_title" label="psvs_msg_vnz">
+        <layout_hint pos="-290, -266" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_0">
+        <layout_hint pos="-220, -266" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_1">
+        <layout_hint pos="-150, -266" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_2">
+        <layout_hint pos="-80, -266" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_3">
+        <layout_hint pos="-10, -266" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_4">
+        <layout_hint pos="-220, -292" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_5">
+        <layout_hint pos="-150, -292" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_6">
+        <layout_hint pos="-80, -292" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_7">
+        <layout_hint pos="-10, -292" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_vnz_peak">
+        <layout_hint pos="-290, -292" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_bat_title" label="psvs_msg_bat">
+        <layout_hint pos="-290, -318" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+	  <text style="psvs_style_text_normal" id="psvs_text_bat_cur">
+        <layout_hint pos="-10, -318" adjust="2, 2" anchor="2, 2" align="2, 2" />
+      </text>
+    </template> 
+	<template id="psvs_template_impose">
+<group id="psvs_group_impose_title">
+        <layout_hint size="728, 70, 0" />
+		<plane style="psvs_style_plane_icon" texture="tex_icon_impose">
+          <layout_hint anchor="1, 4" pos="0, 0" />
+        </plane>
+        <text style="psvs_style_text_impose" id="psvs_text_impose_title" label="psvs_msg_impose">
+          <layout_hint align="1, 0" size="680, 48" anchor="1, 4" pos="44, 0"/>
+        </text>
+      </group>
+</template>
+	<template id="psvs_template_impose_2"><group id="vt_ace_row"><layout_hint size="728, 64, 0"/><button style="_common_default_style_button" id="vt_ace_perf"><layout_hint align="1, 0" size="310, 52" anchor="1, 4" pos="44, 0"/></button><button style="_common_default_style_button" id="vt_ace_auto"><layout_hint align="1, 0" size="310, 52" anchor="1, 4" pos="374, 0"/></button></group><group id="vt_ace_row2"><layout_hint size="728, 64, 0"/><button style="_common_default_style_button" id="vt_ace_bat"><layout_hint align="1, 0" size="310, 52" anchor="1, 4" pos="44, 0"/></button><button style="_common_default_style_button" id="vt_ace_custom"><layout_hint align="1, 0" size="310, 52" anchor="1, 4" pos="374, 0"/></button></group></template>
+<template id="vt_template_impose_advanced">
+<group id="psvs_group_impose_hud">
+        <layout_hint size="728, 70, 0" /><plane style="psvs_style_plane_icon" id="vt_icon_hud" texture="tex_vt_hud"><layout_hint anchor="1, 4" pos="0, 0"/></plane>
+        <text style="vt_style_impose_left_middle" id="psvs_text_impose_hud" label="psvs_msg_hud">
+          <layout_hint align="1, 0" size="82, 48" anchor="1, 4" pos="44, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_hud_down" label="psvs_msg_clockdown" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="136, 0"/>
+        </button>
+		<text style="vt_style_impose_center" id="psvs_text_impose_hud_value" >
+          <layout_hint align="0, 0" size="174, 48" anchor="1, 4" pos="281, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_hud_up" label="psvs_msg_clockup" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="378, 0"/>
+        </button>
+      <text style="vt_style_impose_left_middle" id="vt_horizontal_label"><layout_hint align="1, 0" size="194, 48" anchor="1, 4" pos="434, 0"/></text><check_box id="vt_horizontal_toggle"><layout_hint align="2, 0" size="46, 46" anchor="2, 4" pos="-44, 0"/></check_box></group>
+<group id="psvs_group_impose_hud_pos">
+        <layout_hint size="728, 70, 0" />
+        <text style="psvs_style_text_impose" id="psvs_text_impose_hud_pos" label="psvs_msg_hud_pos">
+          <layout_hint align="1, 0" size="232, 48" anchor="1, 4" pos="44, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_hud_pos_down" label="psvs_msg_clockdown" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="276, 0"/>
+        </button>
+		<text style="vt_style_impose_center" id="psvs_text_impose_hud_pos_value" >
+          <layout_hint align="0, 0" size="292, 48" anchor="1, 4" pos="480, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_hud_pos_up" label="psvs_msg_clockup" >
+          <layout_hint align="2, 0" size="48, 48" anchor="2, 4" pos="-44, 0"/>
+        </button>
+      </group>
+<group id="vt_graph_toggle_row"><layout_hint size="728, 58, 0"/><text style="vt_style_impose_left_middle" id="vt_graph_title"><layout_hint align="1, 0" size="560, 48" anchor="1, 4" pos="44, 0"/></text><check_box id="vt_graph_toggle"><layout_hint align="2, 0" size="46, 46" anchor="2, 4" pos="-44, 0"/></check_box></group>
+<group id="vt_graph_metric_row">
+        <layout_hint size="728, 70, 0"/>
+        <text style="vt_style_impose_left_middle" id="vt_graph_metric_title" label="vt_graph_metric_label"><layout_hint align="1, 0" size="220, 48" anchor="1, 4" pos="44, 0"/></text>
+        <button style="_common_default_style_button" id="vt_graph_metric_down" label="psvs_msg_clockdown"><layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="276, 0"/></button>
+        <text style="vt_style_impose_center" id="vt_graph_metric_value"><layout_hint align="0, 0" size="292, 48" anchor="1, 4" pos="480, 0"/></text>
+        <button style="_common_default_style_button" id="vt_graph_metric_up" label="psvs_msg_clockup"><layout_hint align="2, 0" size="48, 48" anchor="2, 4" pos="-44, 0"/></button>
+      </group>
+</template>
+<template id="vt_template_impose_full"><group id="vt_manual_heading"><layout_hint size="728, 52, 0"/><plane style="psvs_style_plane_icon" id="vt_icon_manual" texture="tex_vt_manual"><layout_hint anchor="1, 4" pos="0, 0"/></plane><text style="vt_style_impose_left_middle" id="vt_manual_title"><layout_hint align="1, 0" size="640, 48" anchor="1, 4" pos="44, 0"/></text></group>
+<group id="psvs_group_impose_cpu">
+        <layout_hint size="728, 70, 0" />
+        <text style="psvs_style_text_impose" id="psvs_text_impose_cpu_title" label="psvs_msg_cpu">
+          <layout_hint align="1, 0" adjust="2, 2" anchor="1, 4" pos="44, 0" />
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_cpu_down" label="psvs_msg_clockdown" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="130, 0" />
+        </button>
+		<text style="vt_style_impose_center" id="psvs_text_impose_cpu_value" >
+          <layout_hint align="0, 0" size="132, 48" anchor="1, 4" pos="254, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_cpu_up" label="psvs_msg_clockup" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="330, 0" />
+        </button>
+		<check_box id="psvs_check_box_impose_cpu_lock">
+          <layout_hint align="2, 0" size="46, 46" anchor="2, 4" pos="7, 0" />
+        </check_box>
+      </group>
+<group id="psvs_group_impose_gpu">
+        <layout_hint size="728, 70, 0" />
+        <text style="psvs_style_text_impose" id="psvs_text_impose_gpu_title" label="psvs_msg_gpu">
+          <layout_hint align="1, 0" adjust="2, 2" anchor="1, 4" pos="44, 0" />
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_gpu_down" label="psvs_msg_clockdown" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="130, 0" />
+        </button>
+		<text style="vt_style_impose_center" id="psvs_text_impose_gpu_value" >
+          <layout_hint align="0, 0" size="132, 48" anchor="1, 4" pos="254, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_gpu_up" label="psvs_msg_clockup" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="330, 0" />
+        </button>
+		<check_box id="psvs_check_box_impose_gpu_lock">
+          <layout_hint align="2, 0" size="46, 46" anchor="2, 4" pos="7, 0" />
+        </check_box>
+      </group>
+<group id="psvs_group_impose_xbar">
+        <layout_hint size="728, 70, 0" />
+        <text style="psvs_style_text_impose" id="psvs_text_impose_xbar_title" label="psvs_msg_xbar">
+          <layout_hint align="1, 0" adjust="2, 2" anchor="1, 4" pos="44, 0" />
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_xbar_down" label="psvs_msg_clockdown" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="130, 0" />
+        </button>
+		<text style="vt_style_impose_center" id="psvs_text_impose_xbar_value" >
+          <layout_hint align="0, 0" size="132, 48" anchor="1, 4" pos="254, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_xbar_up" label="psvs_msg_clockup" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="330, 0" />
+        </button>
+		<check_box id="psvs_check_box_impose_xbar_lock">
+          <layout_hint align="2, 0" size="46, 46" anchor="2, 4" pos="7, 0" />
+        </check_box>
+      </group>
+<group id="psvs_group_impose_cas">
+        <layout_hint size="728, 70, 0" />
+        <text style="psvs_style_text_impose" id="psvs_text_impose_cas" label="psvs_msg_cas">
+          <layout_hint align="1, 0" adjust="2, 2" anchor="1, 4" pos="44, 0" />
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_cas_down" label="psvs_msg_clockdown" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="130, 0" />
+        </button>
+		<text style="vt_style_impose_center" id="psvs_text_impose_cas_value" >
+          <layout_hint align="0, 0" size="132, 48" anchor="1, 4" pos="254, 0"/>
+        </text>
+		<button style="_common_default_style_button" id="psvs_button_impose_cas_up" label="psvs_msg_clockup" >
+          <layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="330, 0" />
+        </button>
+      </group>
+<group id="psvs_group_impose_profile">
+        <layout_hint size="728, 70, 0" />
+		<button style="_common_default_style_button" id="psvs_button_impose_save" label="vt_save_app" >
+          <layout_hint align="1, 0" size="200, 48" anchor="1, 4" pos="44, 0" />
+        </button>
+		<button style="_common_default_style_button" id="psvs_button_impose_delete" enable="0" label="msg_delete" >
+          <layout_hint align="2, 0" size="200, 48" anchor="2, 4" pos="-44, 0" />
+        </button>
+      </group>
+
+</template><template id="vt_template_impose_benchmark"><group id="vt_bench_heading"><layout_hint size="728, 48, 0"/><plane style="psvs_style_plane_icon" id="vt_icon_bench" texture="tex_vt_bench"><layout_hint anchor="1, 4" pos="0, 0"/></plane><text style="vt_style_impose_left_middle" id="vt_bench_title"><layout_hint align="1, 0" size="640, 48" anchor="1, 4" pos="44, 0"/></text></group><group id="vt_bench_row">
+        <layout_hint size="728, 70, 0"/>
+        <text style="psvs_style_text_impose" id="vt_bench_status">
+          <layout_hint align="1, 0" size="410, 48" anchor="1, 4" pos="44, 0"/>
+        </text>
+        <button style="_common_default_style_button" id="vt_bench_toggle" label="vt_bench_toggle_label">
+          <layout_hint align="2, 0" size="200, 48" anchor="2, 4" pos="-44, 0"/>
+        </button>
+      </group></template>
+    <template id="vt_template_impose_lab">
+      <group id="vt_lab_row">
+        <layout_hint size="728, 70, 0"/>
+        <text style="psvs_style_text_impose" id="vt_lab_quick_title"><layout_hint align="1, 0" size="170, 48" anchor="1, 4" pos="44, 0"/></text>
+        <button style="_common_default_style_button" id="vt_lab_down" label="psvs_msg_clockdown"><layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="218, 0"/></button>
+        <text style="vt_style_impose_center" id="vt_lab_value"><layout_hint align="0, 0" size="116, 48" anchor="1, 4" pos="326, 0"/></text>
+        <button style="_common_default_style_button" id="vt_lab_up" label="psvs_msg_clockup"><layout_hint align="1, 0" size="48, 48" anchor="1, 4" pos="390, 0"/></button>
+        <button style="_common_default_style_button" id="vt_lab_test"><layout_hint align="2, 0" size="178, 48" anchor="2, 4" pos="-44, 0"/></button>
+      </group>
+      <group id="vt_lab_result_row">
+        <layout_hint size="728, 42, 0"/>
+        <text style="vt_style_impose_left_middle" id="vt_lab_quick_result"><layout_hint align="1, 0" size="640, 42" anchor="1, 4" pos="44, 0"/></text>
+      </group>
+    </template>
+	  
+  </templatetable>
+  
+  <stringtable>
+	<locale src="RES_RCO_TMP\psvshell_locale_ja.xml.rcs" id="ja" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="en" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="en-gb" />
+    <locale src="RES_RCO_TMP\psvshell_locale_fr.xml.rcs" id="fr" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="es" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="de" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="it" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="nl" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="pt" />
+    <locale src="RES_RCO_TMP\psvshell_locale_pt-br.xml.rcs" id="pt-br" />
+    <locale src="RES_RCO_TMP\psvshell_locale_ru.xml.rcs" id="ru" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="ko" />
+    <locale src="RES_RCO_TMP\psvshell_locale_zh-t.xml.rcs" id="zh-t" />
+    <locale src="RES_RCO_TMP\psvshell_locale_zh-s.xml.rcs" id="zh-s" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="fi" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="sv" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="da" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="no" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="pl" />
+    <locale src="RES_RCO_TMP\psvshell_locale_en.xml.rcs" id="tr" />
+  </stringtable>
+  
+  <texturetable>
+    <texture src="texture\tex_icon_impose.png" type="texture/png" id="tex_icon_impose" />
+  <texture src="texture\tex_vt_hud.png" type="texture/png" id="tex_vt_hud"/>
+<texture src="texture\tex_vt_manual.png" type="texture/png" id="tex_vt_manual"/>
+<texture src="texture\tex_vt_bench.png" type="texture/png" id="tex_vt_bench"/>
+</texturetable>
+  
+  <filetable>
+  </filetable>
+  
+</resource>
