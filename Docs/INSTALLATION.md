@@ -1,6 +1,6 @@
 # Installation
 
-**Two optional methods.** Use matching v0.45 files, on a taiHEN-enabled PlayStation Vita. The experimental build is compiled but not yet validated on physical hardware. Back up your existing data and configuration. Do not mix versions. No public release is available yet.
+**Two optional methods.** Use matching v0.45 files, on a taiHEN-enabled PlayStation Vita. The experimental build is compiled but not yet validated on physical hardware. Back up your existing data and configuration. Do not mix versions. Download the matching VPK or manual ZIP from [v0.45 Alpha 1](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.45-alpha.1). Do not use the automatically generated GitHub source archives as installation packages.
 
 ## Option A: VPK installer (recommended)
 
@@ -8,7 +8,8 @@
 2. Open VitaTuner Installer from LiveArea. It identifies the active configuration (ux0:tai/config.txt if present, otherwise ur0:tai/config.txt), validates all 24 bundled files, and lists recognized conflicting clock plugins.
 3. Press X to confirm or Circle to cancel. The installer backs up the current configuration and any files it will replace, stages and verifies the new files, and commits the configuration last.
 4. After SUCCESS, exit and reboot the console. VitaTuner is a system plugin, so installing the VPK alone is not sufficient: run the installer.
-5. Hold PS to open Quick Menu and open Settings > VitaTuner to customize the HUD and ACE.
+5. Hold PS to open Quick Menu. Use Settings > VitaTuner to customize the HUD and ACE.
+6. Start testing with conventional clocks first. Enable the experimental option only if you accept the possibility of a freeze. Test Manual Extended and ACE separately.
 
 The installer comments active entries for known PSVshell, PSVshellPlus, PSVshellPlusNew, LOLIcon and lolita500/lolita444 filenames. It does not delete other plugins. Unknown renamed competitors cannot be identified automatically; disable them manually if necessary. Other Quick Menu and status-bar tweaks are preserved, but may still have compatibility issues. The installer preserves existing settings, profiles, logs and unrelated taiHEN entries. It does not install the validation/benchmark VPK.
 

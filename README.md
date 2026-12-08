@@ -9,7 +9,7 @@
 
 
 <div align="center">
-  <img src="https://img.shields.io/badge/STATUS-v0.45%20EXPERIMENTAL-4c9aff?style=for-the-badge" alt="v0.45 experimental">
+  <img src="https://img.shields.io/badge/STATUS-v0.45%20ALPHA%201-4c9aff?style=for-the-badge" alt="v0.45 Alpha 1">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/INTERFACE-ScePaf-555555?style=for-the-badge" alt="ScePaf">
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge" alt="MIT license"></a>
@@ -37,6 +37,7 @@
 - [Installation](#installation)
 - [Plugin file structure](#plugin-file-structure)
 - [Changelog](Docs/CHANGELOG.md)
+- [Alpha testing guide](Docs/TESTING.md)
 - [Architecture](#architecture)
 - [Data and Persistence](#data-and-persistence)
 - [Advanced Clock Research](#advanced-clock-research)
@@ -56,7 +57,18 @@ The project extends the original clock control and monitoring framework into an 
 The interface uses **ScePaf**, Sony's native PlayStation Application Framework, directly inside the system Quick Menu and Settings application. No separate companion application is required for the core functionality.
 
 > [!NOTE]
-> VitaTuner is under active development. This repository currently documents the local development project. Current local build: **v0.45-experimental**. Source publication and public packages are pending. The installation guide describes both matching package options. There are no public releases yet.
+## Alpha testing
+
+> **v0.45 Alpha 1** is the first public test build. It is not a stable release. The installer, Manual Extended, automatic recovery and lock-screen HUD behavior still need physical validation. Back up your taiHEN configuration before testing. Keep experimental clocks disabled initially.
+
+| Download | Installation |
+|---|---|
+| [VitaTuner Installer VPK](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.45-alpha.1/VitaTuner-Installer-v0.45.vpk) | Recommended: run the installer, review conflicts, confirm with X and reboot |
+| [Manual ZIP](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.45-alpha.1/VitaTuner-v0.45-manual.zip) | Copy files and merge the taiHEN entries manually |
+
+[Release notes and checksums](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.45-alpha.1) · [Installation and recovery](Docs/INSTALLATION.md) · [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues)
+
+The repository currently contains documentation and project assets. The plugin source tree has not yet been published. The two named release assets contain the installable binaries.
 
 ## Clock Management and Profiles
 
@@ -350,7 +362,7 @@ ur0:tai/VitaTuner_Shell.suprx
 ur0:tai/VitaTuner_Settings.suprx
 ```
 
-See [the complete installation and recovery guide](Docs/INSTALLATION.md). These are local experimental packages, not published releases.
+See [the complete installation and recovery guide](Docs/INSTALLATION.md). Both packages are available from the [v0.45 Alpha 1 pre-release](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.45-alpha.1).
 
 ## Plugin file structure
 
@@ -382,7 +394,7 @@ See [Advanced clock research](Docs/ADVANCED-CLOCK-RESEARCH.md) and [Changelog](D
 - Smart FPS Target is heuristic. Direct GPU busy utilization is not implemented.
 - Battery autonomy gains require comparable, unplugged gameplay and valid current data.
 - Experimental clocks can freeze the console. Restoration is best effort, not guaranteed during a driver hang.
-- No public releases or source builds yet.
+- The first public binary pre-release is v0.45 Alpha 1. The plugin source tree is not yet published. GitHub-generated source archives contain the documentation repository, not installable plugin files.
 
 ## Credits
 
