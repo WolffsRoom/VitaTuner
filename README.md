@@ -1,17 +1,16 @@
 <p align="center">
-  <img width="373" height="219" alt="VitaTuner Logo" src="https://github.com/user-attachments/assets/f78289a3-a049-4f6b-8480-c0bbf84b3a9a" />
+  <img width="373" height="219" alt="VitaTuner Logo" src="assets/VitaTunerLogo.svg" />
 </p>
 
 <p align="center">
   <strong>Native Performance Monitoring, Benchmarking and Adaptive Clock Management</strong><br>
   Designed exclusively for PlayStation Vita.
 </p>
-<p align="center">
-</p>
+
 
 <div align="center">
-  <img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-4c9aff?style=for-the-badge" alt="In development">
-  <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge&amp;logo=playstation&amp;logoColor=white" alt="PlayStation Vita">
+  <img src="https://img.shields.io/badge/STATUS-v0.45%20EXPERIMENTAL-4c9aff?style=for-the-badge" alt="v0.45 experimental">
+  <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/INTERFACE-ScePaf-555555?style=for-the-badge" alt="ScePaf">
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge" alt="MIT license"></a>
 </div>
@@ -23,7 +22,7 @@
 
 - [What This Project Is](#what-this-project-is)
 - [Clock Management and Profiles](#clock-management-and-profiles)
-- [ACE — Adaptive Clock Engine](#ace--adaptive-clock-engine)
+- [ACE: Adaptive Clock Engine](#ace-adaptive-clock-engine)
 - [Smart Clock Memory](#smart-clock-memory)
 - [Native Interface and HUD](#native-interface-and-hud)
 - [Benchmarking](#benchmarking)
@@ -35,6 +34,9 @@
 <details open>
 <summary><b>Development</b></summary>
 
+- [Installation](#installation)
+- [Plugin file structure](#plugin-file-structure)
+- [Changelog](Docs/CHANGELOG.md)
 - [Architecture](#architecture)
 - [Data and Persistence](#data-and-persistence)
 - [Advanced Clock Research](#advanced-clock-research)
@@ -54,19 +56,19 @@ The project extends the original clock control and monitoring framework into an 
 The interface uses **ScePaf**, Sony's native PlayStation Application Framework, directly inside the system Quick Menu and Settings application. No separate companion application is required for the core functionality.
 
 > [!NOTE]
-> VitaTuner is under active development. This repository currently documents the local development project. Source publication and public packages are pending. There are no public releases yet.
+> VitaTuner is under active development. This repository currently documents the local development project. Current local build: **v0.45-experimental**. Source publication and public packages are pending. The installation guide describes both matching package options. There are no public releases yet.
 
 ## Clock Management and Profiles
 
 The existing PSVshellPlus kernel framework provides discrete frequency selection and per-process locks. A lock is intended to prevent ordinary system clock requests from overriding the selected frequency while the corresponding application is active.
 
-| Domain | Supported manual states (MHz) | Purpose |
+| Domain | Conventional manual states (MHz) | Purpose |
 |---|---|---|
 | CPU (ARM Cortex-A9) | 41, 83, 111, 166, 222, 333, 444, 500 | Game logic, simulation, CPU-side rendering and system workload |
 | GPU (PowerVR ES4) | 41, 55, 83, 111, 166, 222 | Graphics processing |
 | XBAR | 83, 111, 166 | Internal interconnect bandwidth |
 
-The nominal 500 MHz CPU state is inherited from the upstream low-level clock implementation; actual or reported frequency can differ from its label. BUS control exists in the inherited kernel interface, but is not exposed as an independent Quick Menu selector in the current design.
+The nominal 500 MHz CPU state is inherited from the upstream low-level clock implementation. Actual or reported frequency can differ from its label. BUS control exists in the inherited kernel interface, but is not exposed as an independent Quick Menu selector in the current design.
 
 ### Performance Profiles
 
@@ -76,11 +78,22 @@ The nominal 500 MHz CPU state is inherited from the upstream low-level clock imp
 | Performance | 500 | 222 | Fixed maximum supported profile clocks |
 | Automatic (ACE) | 222–500 | 111–222 | Dynamically seeks efficient clocks within the full adaptive range |
 | Autonomy | 222–333 | 111–166 | Adaptation within a lower-frequency range |
-| Custom | User-defined limits | User-defined limits | Adaptive or fixed operation; fixed uses the configured minimum |
+| Custom | User-defined limits | User-defined limits | Adaptive or fixed operation. Fixed uses the configured minimum |
 
-The adaptive engine currently steps through CPU states 222, 333, 444 and 500 MHz and GPU states 111, 166 and 222 MHz. It does not modify XBAR dynamically. The battery-oriented profile trades some performance headroom for lower allowed frequencies; it does not guarantee the same FPS as Performance mode.
+The conventional adaptive engine steps through CPU states 222, 333, 444 and 500 MHz and GPU states 111, 166 and 222 MHz. Extended adds CPU 245, 285, 310, 360, 385 and 420 MHz and GPU 133 and 190 MHz. These are rounded nominal labels derived from throughput, not independently measured absolute MHz. It does not modify XBAR dynamically. The battery-oriented profile trades some performance headroom for lower allowed frequencies. It does not guarantee the same FPS as Performance mode.
 
-A saved per-game profile takes precedence over the default profile. The Quick Menu can override the current game's mode, and selecting the active preset again returns to Manual. Global clock configuration is managed separately in Settings.
+A saved per-game profile takes precedence over the default profile. The Quick Menu can override the current game's mode, and selecting the active preset again returns to Manual. Global clock configuration is managed separately in Settings. Disabling it preserves its stored frequencies. Individual application profiles remain intact.
+
+### Extended manual and adaptive clocks
+
+Opt in under Settings > VitaTuner > ACE > Experimental clocks (ACE / Manual). These points are not enabled by default.
+
+| Domain | Extended ladder (nominal MHz) |
+|---|---|
+| CPU | 222, 245, 285, 310, 333, 360, 385, 420, 444, 500 |
+| GPU | 111, 133, 166, 190, 222 |
+
+For Manual, choose Manual in a running game and use CPU/GPU arrows in Complete Quick Menu. The temporary experimental pair locks both domains and is not saved as a startup profile. Unlocking, changing modes, leaving the game or suspend releases it and attempts restoration of the preceding configuration. Standard frequencies outside the extended ranges remain available. Manual Extended awaits physical validation.
 
 ### LiveArea Policy
 
@@ -88,7 +101,7 @@ LiveArea is handled independently of game adaptation. Automatic mode restores a 
 
 Performance selects 500/222 MHz, Autonomy applies reduced CPU/GPU limits and Custom uses its configured fixed minimum or adaptive maximum. Manual changes in LiveArea can remain in effect during the current session. Application transitions restore the applicable policy instead of leaving the shell at the last game's reduced clocks.
 
-## ACE — Adaptive Clock Engine
+## ACE: Adaptive Clock Engine
 
 ACE is VitaTuner's adaptive frequency controller. Its purpose is to maintain an estimated frame-rate target while avoiding unnecessary CPU and GPU frequency overhead.
 
@@ -119,9 +132,9 @@ Average FPS alone can hide uneven frame delivery. ACE also checks the upper end 
 
 Adaptive profiles start at their configured maximum frequencies and infer the target automatically. There is no separate manual ACE target switch in the current design.
 
-To infer 30 FPS, the detector looks for a sustained cadence close to 33.3 ms, rather than simply observing a low frame rate. The current implementation requires 20 consecutive qualifying observations, with the average near 30 FPS, P90 between 31 and 36 ms, at least 85% of intervals near the expected cadence, and CPU peak below 85%.
+To infer 30 FPS, the detector examines a sustained frame-delivery cadence at the active profile ceiling, outside a clock-reduction trial. The current criteria are 28.5–31.5 FPS, P90 between 30 and 39 ms, at least 70% of intervals between 29 and 38 ms, at least 30 intervals, and CPU peak below 90%. Twelve consecutive qualifying observations establish an initial 30 FPS target. Twenty can correct a previous 60 FPS classification.
 
-A clear high-frame-rate observation can select 60 FPS after the initial observation period; otherwise the detector falls back to 60 FPS after 60 valid observations. If a workload previously classified as 30 FPS reaches at least 42 FPS, ACE switches the target to 60 FPS.
+Five consecutive windows at 45 FPS or higher with P90 at or below 26 ms establish 60 FPS. After 60 valid observations, 60 FPS may be used as a provisional fallback if no qualifying 30 FPS sequence is in progress. Missing or discontinuous samples reset the consecutive evidence. The target remains revisable. During initial inference the overlay indicates Detecting rather than claiming a confirmed 60 FPS target.
 
 This is a conservative heuristic, not a way to read the game's internal frame limiter. A slow 60 FPS game, a capped menu or a cutscene can complicate classification.
 
@@ -151,7 +164,7 @@ The current controller uses two frame-delivery thresholds to avoid reacting to e
 | Poor sample | FPS below 94% of target or P90 above 125% of frame budget |
 | Reduction | Change one clock domain after a sustained stable period |
 | Probe confirmation | Four good samples confirm a reduction |
-| Failed probe | Restore the previous clock pair immediately; block the failed axis for 30 valid policy ticks |
+| Failed probe | Restore the previous clock pair immediately, then block the failed transition for 30, 60 or 120 valid policy ticks |
 | Recovery | Two poor samples and cooldown permitting trigger an upward step |
 | Cooldown | Short delays between changes prevent rapid oscillation |
 
@@ -182,7 +195,13 @@ External power takes precedence and uses the more conservative 10-observation in
 | Boosting | Recovering performance after an observed shortfall |
 | Memory | Validating a previously learned frequency pair |
 
-The indicator represents the controller's current state; it is not a direct measurement of GPU utilization.
+The indicator represents the controller's current state. It is not a direct measurement of GPU utilization.
+
+### Extended Recovery and Adaptive Steps (v0.45)
+
+After three missing telemetry ticks at an experimental point, ACE restores a verified conventional ceiling. It can requalify after 20 consecutive stable observations (FPS at least 94% of target, P90 at most 125% of budget). At most two attempts per foreground session, each limited to 90 processed ticks. Driver and physical register failures remain hard blocks. An unexpected reboot with an active experimental guard disables the opt-in.
+
+When cadence is stable (FPS at least 99%, P90 at most 105%, CPU peak at most 65%, six good observations), the controller can probe up to two lower levels on one axis, with an approximately 25% reduction cap and no previous failure on that axis. Poor performance restores the prior pair. A severe shortfall selects the next conventional upward point. These are bounded heuristic probes, not GPU utilization measurements.
 
 ## Smart Clock Memory
 
@@ -190,9 +209,9 @@ Smart Clock Memory is an optional optimization layer for ACE. It stores previous
 
 A record becomes eligible only after at least 30 consecutive stable observations at a reduced frequency pair. The stored record is validated using its configuration, title identifier and checksum.
 
-On the next compatible session, ACE still starts at maximum allowed clocks. After an initial warm-up, it approaches the remembered frequencies one step at a time, validating the result. An unstable trial is rolled back; incompatible or failing records are rejected.
+On the next compatible session, ACE still starts at maximum allowed clocks. After an initial warm-up, it approaches the remembered frequencies one step at a time, validating the result. An unstable trial is rolled back. Incompatible or failing records are rejected.
 
-Memory learning and memory-driven trials are suspended while benchmarking. Ordinary ACE control can continue during a benchmark if an adaptive profile is active.
+Memory learning and memory-driven trials are suspended while benchmarking and in Extended sessions. Ordinary ACE control can continue during a benchmark if an adaptive profile is active.
 
 This avoids treating a previously successful setting as a universal safe clock for every scene in a game.
 
@@ -212,8 +231,8 @@ The menu is integrated with the native system overlay and uses conditional ScePa
 
 | HUD mode | Information level | Orientation |
 |---|---|---|
-| Off | No overlay | — |
-| Simple | FPS and selected extra information; always white | Compact |
+| Off | No overlay | Not applicable |
+| Simple | FPS and selected extra information. Always white | Compact |
 | Mini | Essential performance, clocks and memory information | Vertical / horizontal |
 | Full | Extended CPU, memory, frequency, application and ACE information | Vertical / horizontal |
 | DEV | Additional Venezia and battery diagnostics | Vertical / horizontal |
@@ -222,21 +241,28 @@ Horizontal layouts organize metrics into columns to use the screen width. Availa
 
 The overlay supports four corner positions, opacity, optional metric colors, OLED pixel shifting and a single selectable graph. Color is applied to text glyphs by category rather than changing the entire widget's appearance.
 
-### Graph and Monitoring Data
+### Adaptive Graph Rendering
 
-| Metric | Source / meaning |
+Each metric uses a representation appropriate to its data, reusing one native graph scene.
+
+| Metric | Representation |
 |---|---|
-| Frame time / FPS history | Recent framebuffer submission intervals |
-| CPU load | Sampled CPU utilization, including peak load |
-| RAM / CDRAM | Memory partition usage; not a game's private allocation total |
-| CPU / GPU clock | System-reported frequency |
-| Battery discharge | Current measurement when supported by the device |
+| Frame time | Temporal trace of grouped peak intervals and target guide |
+| FPS history | Consecutive samples and target guide |
+| CPU cores | Four vertical utilization bars, individual values and average/max |
+| RAM / CDRAM | Capacity bars based on actual partition totals |
+| CPU / GPU clock | Step plots of sampled frequency, with current ACE state when optimizing or boosting |
+| Battery discharge | Temporal trace, with missing or charging values shown as gaps |
+| CPU history | Temporal trace of peak utilization |
+| Venezia | Eight utilization bars for codec-engine processors, not GPU usage |
 
-Hardware graph samples are collected approximately every 500 ms. The graph renderer is shared between HUD modes to avoid duplicating a large number of native widgets. An unavailable measurement is not equivalent to zero utilization.
+Hardware samples are collected approximately every 500 ms. Conventional clocks use system readback. Extended labels identify verified selector/divisor pairs with rounded nominal estimates. The existing 60 graphic planes are shared by all modes. Only eight small core text labels were added. The renderer caches unchanged geometry and colors. Venezia counter sampling is shared with DEV. The native graph system has been exercised on retail hardware. New v0.45 changes await physical validation.
 
 ### HUD Visibility and Localization
 
-L + D-pad Right or R + Square toggles the HUD without touch input. Optional auto-hide closes the HUD after ten seconds in games and Settings; a manual reveal restarts that interval. Vertical layouts slide toward their side of the screen, and horizontal layouts toward the upper or lower edge. Opening the Quick Menu also reveals the HUD.
+L + Select or R + Start toggles the HUD without touch input. Optional auto-hide closes the HUD after ten seconds in games and Settings. A manual reveal restarts that interval. Vertical layouts slide toward their side of the screen, and horizontal layouts toward the upper or lower edge. Opening the Quick Menu also reveals the HUD. In v0.45 the HUD and graphs hide on the native lock screen and return after unlocking, unless HUD is Off. The selected layout, position, and preferences are preserved.
+
+The full slide animation lasts 700 ms. Reversing the direction starts from the current position.
 
 The controller shortcut uses non-consuming input polling, so the foreground application may also receive the original button combination.
 
@@ -276,8 +302,8 @@ Records are checkpointed periodically and on game exit. The tracking interval an
 | Hold PS button | Open Quick Menu |
 | Select a performance preset | Activate that preset |
 | Select the active preset again | Return to Manual |
-| L + D-pad Right | Toggle HUD visibility |
-| R + Square | Toggle HUD visibility |
+| L + Select | Toggle HUD visibility |
+| R + Start | Toggle HUD visibility |
 | Settings > VitaTuner | Configure defaults, HUD, policies and history |
 
 ---
@@ -309,72 +335,75 @@ flowchart TD
 
 The local implementation is written in C/C++ using taiHEN, ScePaf, Vita Development Suite Ext and the Vita development toolchain. The kernel and user modules communicate through explicit exported interfaces. The proprietary Sony SDK and extracted firmware resources are not included in this repository.
 
-## Data and Persistence
+## Installation
 
-The project keeps its runtime configuration separate from the original PSVshell/PSVshellPlus data.
+Two optional methods: a self-contained **VitaTuner-Installer-v0.45.vpk** or the **VitaTuner-v0.45-manual.zip** package. The VPK installer checks the active taiHEN configuration, previews known clock-plugin conflicts, backs up existing files, verifies 24 components and comments only recognized competing entries. Press X to confirm, Circle to cancel. Reboot after success. No third-party files are deleted.
+
+Manual installation uses three modules in ur0:tai and the native resource plus language catalogs in ur0:data/VitaTuner. Merge the following entries into the active taiHEN configuration, preserving other entries:
 
 ```text
-ur0:data/VitaTuner/
-  settings.bin          HUD and display preferences
-  ace.bin               Adaptive profile configuration
-  experience.bin        Interface mode and battery/session policy
-  global.bin            Global clock profile
-  profiles/             Per-title clock profiles
-  clock_memory/         Optional learned clock records
-  benchmarks/           CSV/JSON exports and latest per-title results
-  session_history/      Bounded 25-slot session history
-  locales/              External UTF-8 language catalogs
-  shell.log             Shell diagnostics
-  settings.log          Settings diagnostics
+*KERNEL
+ur0:tai/VitaTuner_Kernel.skprx
+*main
+ur0:tai/VitaTuner_Shell.suprx
+*NPXS10015
+ur0:tai/VitaTuner_Settings.suprx
 ```
 
-Versioned records, validation and temporary-file replacement with backup handling are used for configuration and history persistence. Compatible legacy PSVshellPlus profile records can be imported after validation; existing third-party profile directories should be preserved.
+See [the complete installation and recovery guide](Docs/INSTALLATION.md). These are local experimental packages, not published releases.
+
+## Plugin file structure
+
+| Component | Role |
+|---|---|
+| VitaTuner_Kernel.skprx | Privileged clock control and telemetry |
+| VitaTuner_Shell.suprx | HUD, Quick Menu, adaptive policy, sessions and profiles |
+| VitaTuner_Settings.suprx | Native Settings integration |
+| psvshell_plugin.rco | Native ScePaf UI resource |
+| locales/*.tsv | 20 language catalogs |
+
+See [Plugin structure](Docs/PLUGIN-STRUCTURE.md) for the installed paths, runtime files and development tree.
+
+## Data and Persistence
+
+Configuration lives in ur0:data/VitaTuner. The installer preserves existing HUD preferences, ACE and global settings, profile records, session history, learned clock memory and diagnostic logs. Experimental Manual pairs are temporary. The power-session CSV retains nominal and physical clock observations, FPS, P90, recovery state, battery current and invalid-sample reasons.
 
 ## Advanced Clock Research
 
-The currently supported clock table is inherited from PSVshellPlus and PSVshell. Community research, particularly [RaanGi's PSVshell fork](https://github.com/RaanGi/PSVshell) and [PSVshell PR #28](https://github.com/Electry/PSVshell/pull/28), provides a basis for investigating intermediate CPU states.
+Physical Clock Lab results disproved API aliases as additional hardware clock states. The direct ARM divider and GPU selector experiments then confirmed distinct configurations. The v0.43 suite completed 81 stages, 972 ARM timings and 405 GPU samples. All tested restores were verified, with no GL errors. The v0.44 RE4 pilot confirmed 147 physical clock snapshots, including 42 samples at nominal CPU420/GPU190 averaging 29.97 FPS. No controlled battery comparison was possible.
 
-| Current range (MHz) | Research candidates (MHz) |
-|---|---|
-| 111–166 | 126, 147 |
-| 166–222 | 181, 209 |
-| 222–333 | 251, 292 |
-| 333–444 | 389 |
-| 444–500 | 468 |
-
-These candidates are **not enabled** in VitaTuner's normal frequency table. The low-level selector arguments used by the two upstream implementations differ, and a cached frequency value is not independent proof of the hardware clock.
-
-The experimental branch will focus on confirming selector semantics, calibrating clock measurements, testing one candidate at a time and checking stability before integrating validated states into ACE. Additional GPU or interconnect states have not been established.
-
-See the [Advanced Clock Research document](https://github.com/WolffsRoom/VitaTuner/blob/teste/Docs/ADVANCED-CLOCK-RESEARCH.md) for the validation plan.
+See [Advanced clock research](Docs/ADVANCED-CLOCK-RESEARCH.md) and [Changelog](Docs/CHANGELOG.md). Nominal Extended labels are relative estimates. No evidence establishes CPU above nominal 500 MHz or GPU above 222 MHz.
 
 ## Current Status and Limitations
 
-| Branch | Purpose |
-|---|---|
-| [master](https://github.com/WolffsRoom/VitaTuner/tree/master) | Main project documentation and intended development baseline |
-| [teste](https://github.com/WolffsRoom/VitaTuner/tree/teste) | Experimental development and clock research |
-
-- The native HUD, colored metrics and automatic hiding have been exercised on physical Vita hardware. The latest local changes still require integration testing.
-- Host tests cover core data formats, frame timing, adaptive policy and other isolated logic. Build verification does not establish runtime correctness on a console.
-- FPS measures framebuffer submissions, not necessarily unique rendered frames, engine simulation rate or internal GPU execution time.
-- The smart target detector cannot guarantee correct classification of every workload. ACE cannot create performance headroom beyond the selected frequency limits.
-- Battery readings and sampled utilization are approximate; lowering clock frequency does not imply a proportional battery-life increase.
-- Experimental clocks, direct GPU utilization research and broader firmware compatibility remain work in progress.
-- No public release, installation package or source build instructions are available yet.
+- **master** is the consolidated documentation branch.
+- v0.45 host tests and build verification passed. Manual Extended, recovery, installer and lock-screen behavior still need physical validation.
+- FPS measures framebuffer submissions, not necessarily unique frames or internal GPU execution time.
+- Smart FPS Target is heuristic. Direct GPU busy utilization is not implemented.
+- Battery autonomy gains require comparable, unplugged gameplay and valid current data.
+- Experimental clocks can freeze the console. Restoration is best effort, not guaranteed during a driver hang.
+- No public releases or source builds yet.
 
 ## Credits
 
 ### Foundations and System Research
 
-- **[GrapheneCt](https://github.com/GrapheneCt)** — [PSVshellPlus](https://github.com/GrapheneCt/PSVshellPlus), the original clock/profile infrastructure and native integration, and [Vita Development Suite Ext](https://github.com/GrapheneCt/Vita-Development-Suite-Ext).
-- **[Electry](https://github.com/Electry)** — [PSVshell](https://github.com/Electry/PSVshell), original HUD layout and clock-control reference.
-- **[Yifan Lu](https://github.com/yifanlu)** and [HENkaku contributors](https://github.com/henkaku/henkaku) — Vita system research, taiHEN and native Settings integration references.
-- **[RaanGi](https://github.com/RaanGi/PSVshell)** — intermediate CPU frequency research reference; candidate clocks are not incorporated into the current controller.
-- **[VitaSDK contributors](https://github.com/vitasdk)** — platform documentation, tooling and the Vita homebrew development ecosystem.
+- **[GrapheneCt](https://github.com/GrapheneCt)**: [PSVshellPlus](https://github.com/GrapheneCt/PSVshellPlus), the original clock/profile infrastructure and native integration, and [Vita Development Suite Ext](https://github.com/GrapheneCt/Vita-Development-Suite-Ext).
+- **[Electry](https://github.com/Electry)**: [PSVshell](https://github.com/Electry/PSVshell), original HUD layout and clock-control reference.
+- **[Yifan Lu](https://github.com/yifanlu)** and [HENkaku contributors](https://github.com/henkaku/henkaku): Vita system research, taiHEN and native Settings integration references.
+- **[RaanGi](https://github.com/RaanGi/PSVshell)**: intermediate CPU frequency research reference. Reference for intermediate clock research, current points use independently validated driver configurations.
+- **[VitaSDK contributors](https://github.com/vitasdk)**: platform documentation, tooling and the Vita homebrew development ecosystem.
 
 ### VitaTuner Development
 
-- **[WolffsRoom](https://github.com/WolffsRoom)** — project development, native interface extensions, Adaptive Clock Engine, Smart Clock Memory, benchmarking, session tracking and hardware integration.
+- **[WolffsRoom](https://github.com/WolffsRoom)**: project development, native interface extensions, Adaptive Clock Engine, Smart Clock Memory, benchmarking, session tracking and hardware integration.
+
+### Special Thanks
+
+A special thank you to **[Catchuru Preto](https://www.youtube.com/@catchurupreto8603)**, my Brazilian friend, for helping refine the idea behind VitaTuner and explore the capabilities and limitations of the PS Vita hardware. His insights and discussions helped shape the project.
+
+The VitaTuner logo takes visual inspiration from RivaTuner.
+
+Lock-screen page identification research reference: [Engram](https://github.com/chazzarchibald-ops/engram-vita). No Engram plugin is required.
 
 VitaTuner is based on the [MIT-licensed PSVshellPlus](https://github.com/GrapheneCt/PSVshellPlus). The original copyright notice is preserved in [LICENSE](LICENSE). External references are credited separately from incorporated code and retain their respective licenses.
