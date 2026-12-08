@@ -8,7 +8,6 @@
 </p>
 
 <p align="center">
-  <em>Fine-tuned performance. Measurable results. A truly native Vita experience.</em>
 </p>
 
 <div align="center">
