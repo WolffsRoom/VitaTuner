@@ -1,8 +1,12 @@
-<h1 align="center">VitaTuner</h1>
+<p align="center">
+  <img width="373" height="219" alt="VitaTuner Logo" src="https://github.com/user-attachments/assets/f78289a3-a049-4f6b-8480-c0bbf84b3a9a" />
+</p>
 
 <p align="center">
-  <em>Native performance monitoring, benchmarking and adaptive clock management for PlayStation Vita.<br>
-  Fine-tuned performance. Measurable results. A native Vita experience.</em>
+  <strong>Native Performance Monitoring, Benchmarking and Adaptive Clock Management</strong><br>
+  Designed exclusively for PlayStation Vita.
+</p>
+<p align="center">
 </p>
 
 <div align="center">
