@@ -1,38 +1,9 @@
-# Advanced Clock Research
+# Advanced clock research
 
-Experimental work for the `teste` branch. No additional frequencies are enabled in the current baseline.
+Retail observations: requests 126/147, 181/209, 251/292, 389 reused the conventional ARM register pairs for 166, 222, 333, 444. Request 468 rejected. Nominal 500 selected ARM 15 with zero divisor register and about 12.55% throughput improvement versus 444. PMU disabled, so absolute MHz are not established.
 
-## CPU candidates
+v0.43 tested 12 direct ARM selector/divisor pairs in three bracketed repetitions (972 timings, same core). Six selected for Extended: 7/4 (nominal 245), 7/2 (285), 7/1 (310), 14/3 (360), 14/2 (385), 14/1 (420). Rounded from throughput estimates. GPU selectors 3,4,5,6,7 had 405 samples in total with CPU444/BUS222/XBAR111. Selector 4 improved fill/texture throughput by about 18% versus 111, selector 6 by about 13% versus 166. Nominal labels 133 and 190 based on inverse-time interpolation, not absolute measurement. No GL errors and direct restorations verified. No evidence of >500 CPU or >222 GPU.
 
-The [RaanGi/PSVshell implementation](https://github.com/RaanGi/PSVshell/blob/10f67095aa06c61cd264ef0148957e9ed50d2f8f/src/oc.c) and [PSVshell PR #28](https://github.com/Electry/PSVshell/pull/28) provide precedent for intermediate nominal CPU clocks:
+v0.44 in-game RE4: extended 29.27 FPS / median P90 35.83 ms (147 samples), conventional 29.28 FPS / 35.32 ms (220 samples in a later segment). All extended physical mappings verified. 42 samples at nominal CPU420/GPU190 sustained 29.97 FPS. Fallback triggered by three missing telemetry ticks. Different scene segments and no valid discharge readings: not a controlled efficiency comparison.
 
-| Existing range (MHz) | Candidate clocks (MHz) |
-|---|---|
-| 111–166 | 126, 147 |
-| 166–222 | 181, 209 |
-| 222–333 | 251, 292 |
-| 333–444 | 389 |
-| 444–500 | 468 |
-
-These are community-defined values, not independently measured frequencies on the VitaTuner test device.
-
-Both upstream implementations use the ScePervasive clock selector, but the arguments used for the nominal 500 MHz mode differ. The selector semantics, firmware compatibility and actual clock must be verified before integration. Cached ScePower readback alone is insufficient evidence.
-
-## Validation plan
-
-- [ ] Confirm the firmware and clock selector semantics through read-only inspection.
-- [ ] Calibrate CPU cycle measurements against an independent timer at existing frequencies.
-- [ ] Prepare an isolated opt-in test with explicit restoration of a known clock on exit.
-- [ ] Validate each candidate individually, including throughput, temperature and stability.
-- [ ] Check suspend/resume and application transitions.
-- [ ] Integrate only validated points into the CPU selector, profile validation and ACE.
-- [ ] Verify upstream licensing and retain appropriate attribution.
-
-No experimental clocks at boot or in LiveArea, no voltage changes, and no additional GPU, BUS or XBAR frequencies until supported by evidence.
-
-## References
-
-- [GrapheneCt/PSVshellPlus](https://github.com/GrapheneCt/PSVshellPlus) — VitaTuner's base.
-- [Electry/PSVshell](https://github.com/Electry/PSVshell) — clock management reference.
-- [RaanGi/PSVshell](https://github.com/RaanGi/PSVshell) — intermediate CPU clock precedent.
-- [VitaSDK SceGrab kernel API](https://docs.vitasdk.org/group__SceGrabKernel.html) — GPU selector reference, not proof of new GPU frequencies.
+v0.45 adds controlled recovery, faster bounded stepping, detailed diagnostics, and Manual Extended. Driver or register mismatch continues to block experimental use for the session. No raw PLL or voltage writes. No sustained stability or measured battery gain established. GPU utilization research remains separate. See changelog and installation for the current status.
