@@ -10,6 +10,7 @@
 
 <div align="center">
   <img src="https://img.shields.io/badge/STATUS-v0.46.2%20ALPHA%202-4c9aff?style=for-the-badge" alt="v0.46.2 Alpha 2">
+  <img src="https://img.shields.io/badge/DEVELOPMENT-v0.51-8a63d2?style=for-the-badge" alt="v0.51 development build">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/INTERFACE-ScePaf-555555?style=for-the-badge" alt="ScePaf">
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge" alt="MIT license"></a>
@@ -21,6 +22,7 @@
 <summary><b>Overview</b></summary>
 
 - [What This Project Is](#what-this-project-is)
+- [Development Preview: v0.51](#development-preview-v051)
 - [Clock Management and Profiles](#clock-management-and-profiles)
 - [ACE: Adaptive Clock Engine](#ace-adaptive-clock-engine)
 - [Smart Clock Memory](#smart-clock-memory)
@@ -71,9 +73,57 @@ The interface uses **ScePaf**, Sony's native PlayStation Application Framework, 
 
 [Release notes](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.46.2-alpha.2) · [Installation and recovery](Docs/INSTALLATION.md) · [Testing guide](Docs/TESTING.md) · [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues)
 
-The latest source is available on master, including the three plugin modules, installer, validation application, shared policies and localization. See [Building VitaTuner](Docs/BUILD.md). Use the named VPK or manual ZIP to install, not GitHub's source archives.
+The public Alpha 2 source is available on master, including the three plugin modules, installer, validation application, shared policies and localization. See [Building VitaTuner](Docs/BUILD.md). Use the named VPK or manual ZIP to install, not GitHub's source archives.
+
+## Development Preview: v0.51
+
+> [!NOTE]
+> The latest **local development build is v0.51**. The downloadable public alpha and matching source on master remain **v0.46.2 Alpha 2**. The following changes describe work in progress, not features already included in the public download. The new build has passed package and compilation checks; retail testing is still required.
+
+### VitaTuner companion application
+
+The redesigned Vita2D application brings installation, diagnostics and controlled benchmarking together in a native-resolution interface inspired by RivaTuner Statistics Server.
+
+| Section | Purpose |
+|---|---|
+| Installation | Graphical configuration review, conflict detection, transactional backups, real installation progress and reboot confirmation |
+| Diagnostics | Installed-file integrity, running Shell/Kernel response, clock readback, CPU and frame history, battery telemetry |
+| ACE Benchmark | Controlled comparison of the actual ACE policy against two fixed clock pairs |
+| Previews | Nine bundled HUD, Quick Menu and Settings screenshots |
+| Settings | Opens the native Settings application after installation verification; select System > VitaTuner manually |
+| Details | Opens the [VitaTuner project page](https://wolffsroom.github.io/WolffsStore/WolffsRoom/VitaTuner/) using the Vita's integrated web browser modal |
+
+The v0.51 interface features a larger, size-calibrated font, a **VitaTuner** title with an italic *by Wolff's Room* signature, graphic PlayStation button prompts and a subtle rotating gear watermark. Square switches the companion UI between English and Brazilian Portuguese without changing the system language.
+
+### HUD and clock management improvements
+
+- One-line horizontal Simple HUD: FPS, frame time, four CPU core loads and peak, CPU/GPU/XBAR clocks, RAM, CDRAM and optional battery percentage.
+- Optional category-based colors and a selectable graph beneath the text row.
+- RAM and CDRAM consolidated into one memory graph with independent capacity bars.
+- L + Select is the only HUD visibility shortcut. Opening the PS Quick Menu no longer intentionally reveals a hidden HUD.
+- LiveArea follows the enabled Global clock profile; system apps retain system-managed behavior.
+- Revised conventional manual GPU clock handling and removal of the experimental frequency laboratory from normal Settings and Quick Menu navigation.
+- Existing intermediate CPU states are retained. GPU utilization is **not** available; Venezia counters refer to media processors, not PowerVR 3D activity.
+
+### Frame pacing and controlled ACE benchmark
+
+The development ACE policy evaluates P95 frame time and the proportion of long frames in addition to FPS and P90. This is intended to avoid unnecessary clock reductions when average FPS is acceptable but frame delivery is uneven.
+
+The companion benchmark runs a repeatable silent synthetic CPU/GPU workload at a 30 FPS cap. It compares **ACE Auto**, **500 MHz CPU / 222 MHz GPU**, and **333 MHz CPU / 166 MHz GPU** in two mirrored passes, with 10 seconds of warm-up and 30 seconds of measurement per round.
+
+Measured output includes FPS, 1% low, P90/P95, long-frame counts, sampled frequencies, current, voltage and estimated power when telemetry is valid. Brightness and radio conditions are confirmed manually. Battery, charger, temperature, volume and relevant clock conditions are monitored. Results are exported to ux0:data/VitaTuner/ControlledBench/. A bounded foreground test lease and explicit stop request are designed to restore prior clocks and locks at the end of a round.
+
+This synthetic comparison is not a game benchmark. No battery-saving claim is made without a complete valid run and comparable conditions.
+
+### Validation status
+
+A previous physical RE4 session logged approximately 26 minutes of adaptive gameplay near the 30 FPS target, with substantial use of intermediate CPU states. It was not a controlled power comparison. The newer installer UI, HUD refinements, controlled comparison workflow, and updated LiveArea artwork still require physical validation. v0.51 changes the companion interface only; its plugin payloads and timed benchmark workload are identical to v0.50.
+
+---
 
 ## Clock Management and Profiles
+
+The following technical reference describes the currently published Alpha 2 unless explicitly labeled as development.
 
 The existing PSVshellPlus kernel framework provides discrete frequency selection and per-process locks. A lock is intended to prevent ordinary system clock requests from overriding the selected frequency while the corresponding application is active.
 
@@ -391,13 +441,13 @@ See [Advanced clock research](Docs/ADVANCED-CLOCK-RESEARCH.md) and [Changelog](D
 
 ## Current Status and Limitations
 
-- **master** is the consolidated source and documentation branch.
+- **master** contains the public Alpha 2 source and documentation, plus the separately labeled development preview above.
 - v0.46.2 host tests and build verification passed. The LiveArea/GPU stability changes, new installer layout, cold reset and one-shot post-reboot reopening still need physical validation.
 - FPS measures framebuffer submissions, not necessarily unique frames or internal GPU execution time.
 - Smart FPS Target is heuristic. Direct GPU busy utilization is not implemented.
 - Battery autonomy gains require comparable, unplugged gameplay and valid current data.
 - Intermediate GPU clocks are disabled in games pending investigation. Experimental CPU clocks can still freeze the console. Restoration is best effort, not guaranteed during a driver hang.
-- The current public pre-release is v0.46.2 Alpha 2. Source is available on master and the matching release tag. Use the named release packages for installation.
+- The current public pre-release is v0.46.2 Alpha 2. Source is available on master and the matching release tag. The v0.51 local development build has not been published as a release or merged into the public source. Use the named release packages for installation.
 
 ## Credits
 
