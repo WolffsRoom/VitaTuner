@@ -22,7 +22,7 @@
 <summary><b>Overview</b></summary>
 
 - [What This Project Is](#what-this-project-is)
-- [Development Preview: v0.64](#development-preview-v064)
+- [Screenshots](#screenshots)
 - [VitaTuner Companion App](#vitatuner-companion-app)
 - [Clock Management and Profiles](#clock-management-and-profiles)
 - [ACE: Adaptive Clock Engine](#ace-adaptive-clock-engine)
@@ -61,22 +61,19 @@ The project extends the original clock control and monitoring framework into an 
 
 The interface uses **ScePaf**, Sony's native PlayStation Application Framework, directly inside the system Quick Menu and Settings application. No separate companion application is required for core clock control. The development companion app adds installation, diagnostics and detailed benchmark analysis.
 
-## Development Preview: v0.64
+## Screenshots
 
-> [!IMPORTANT]
-> VitaTuner is in alpha development. **v0.64 is the latest local development build**, not a published GitHub release. The public source on master still reflects the v0.46.2 Alpha 2 baseline. This README documents the current development direction as well as the existing architecture. The older alpha tags have been removed. A new public package will require a separate release.
+| Horizontal HUD - bottom | Horizontal Simple HUD | DEV HUD - RAM / CDRAM |
+| :---: | :---: | :---: |
+| <a href="assets/screenshots/hud-horizontal-bottom.png"><img src="assets/screenshots/hud-horizontal-bottom.png" alt="Horizontal HUD - bottom" width="320"></a> | <a href="assets/screenshots/hud-horizontal-simple.png"><img src="assets/screenshots/hud-horizontal-simple.png" alt="Horizontal Simple HUD" width="320"></a> | <a href="assets/screenshots/hud-dev-memory.png"><img src="assets/screenshots/hud-dev-memory.png" alt="DEV HUD - RAM / CDRAM" width="320"></a> |
 
-The latest development cycle focuses on reducing the native overlay's resource footprint, improving readability and moving detailed analysis into the dedicated application.
+| Horizontal HUD - frame time | Vertical HUD - frame time | Simple Quick Menu |
+| :---: | :---: | :---: |
+| <a href="assets/screenshots/hud-horizontal-frametime.png"><img src="assets/screenshots/hud-horizontal-frametime.png" alt="Horizontal HUD - frame time" width="320"></a> | <a href="assets/screenshots/hud-vertical-frametime.png"><img src="assets/screenshots/hud-vertical-frametime.png" alt="Vertical HUD - frame time" width="320"></a> | <a href="assets/screenshots/quick-menu-simple.png"><img src="assets/screenshots/quick-menu-simple.png" alt="Simple Quick Menu" width="320"></a> |
 
-| Version | Development milestone |
-|---|---|
-| v0.47 to v0.52 | Refined HUD visibility, memory graphs, frame pacing policy, native companion app, Roboto typography and installation workflow |
-| v0.53 to v0.58 | Experimental capture investigation, dual horizontal graphs, pacing colors, meters, contextual notices and corrected RGBA rendering |
-| v0.59 | Persistent dual-graph selection, battery current range and transactional uninstaller |
-| v0.60 to v0.61 | Consistent dashboard layout and corrected glyph alignment |
-| v0.62 | HUD page lifecycle and resource retirement during foreground transitions |
-| v0.63 | Native text shadows and dedicated read-only benchmark history |
-| v0.64 | Native GXM 3D workload, benchmark telemetry fixes, clearer diagnostics, game names and directional controls in history |
+| Advanced Quick Menu | Complete Quick Menu | Native Settings |
+| :---: | :---: | :---: |
+| <a href="assets/screenshots/quick-menu-advanced.png"><img src="assets/screenshots/quick-menu-advanced.png" alt="Advanced Quick Menu" width="320"></a> | <a href="assets/screenshots/quick-menu-complete.png"><img src="assets/screenshots/quick-menu-complete.png" alt="Complete Quick Menu" width="320"></a> | <a href="assets/screenshots/settings-vitatuner.png"><img src="assets/screenshots/settings-vitatuner.png" alt="Native Settings" width="320"></a> |
 
 ## VitaTuner Companion App
 
@@ -92,8 +89,6 @@ The native-resolution Vita2D application complements the ScePaf plugin. Core clo
 | Details | Open the [VitaTuner project page](https://wolffsroom.github.io/WolffsStore/WolffsRoom/VitaTuner/) in the integrated browser |
 | Uninstall | Review and remove owned plugin entries, binaries and data with explicit confirmation |
 | Benchmark History | Browse game and controlled ACE results, charts and recorded metrics |
-
-The interface features Roboto glyph atlases at 16, 18 and 21 pixels, a left-aligned **VitaTuner** title with italic *by Wolff's Room*, aligned PlayStation button prompts and a subtle rotating gear watermark. Square switches the companion UI between English and Brazilian Portuguese.
 
 The development installer retains the original LiveArea artwork and supports installation and removal without deleting unrelated plugins. Uninstallation removes VitaTuner's own data, including saved benchmark records, after confirmation. Configuration and plugin backups are retained separately.
 
