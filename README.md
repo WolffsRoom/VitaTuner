@@ -9,8 +9,8 @@
 
 
 <div align="center">
-  <img src="https://img.shields.io/badge/STATUS-v0.46.2%20ALPHA%202-4c9aff?style=for-the-badge" alt="v0.46.2 Alpha 2">
-  <img src="https://img.shields.io/badge/DEVELOPMENT-v0.51-8a63d2?style=for-the-badge" alt="v0.51 development build">
+  <img src="https://img.shields.io/badge/STATUS-ALPHA-4c9aff?style=for-the-badge" alt="Alpha development">
+  <img src="https://img.shields.io/badge/DEVELOPMENT-v0.64-8a63d2?style=for-the-badge" alt="v0.64 development build">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/INTERFACE-ScePaf-555555?style=for-the-badge" alt="ScePaf">
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge" alt="MIT license"></a>
@@ -22,7 +22,8 @@
 <summary><b>Overview</b></summary>
 
 - [What This Project Is](#what-this-project-is)
-- [Development Preview: v0.51](#development-preview-v051)
+- [Development Preview: v0.64](#development-preview-v064)
+- [VitaTuner Companion App](#vitatuner-companion-app)
 - [Clock Management and Profiles](#clock-management-and-profiles)
 - [ACE: Adaptive Clock Engine](#ace-adaptive-clock-engine)
 - [Smart Clock Memory](#smart-clock-memory)
@@ -38,9 +39,9 @@
 
 - [Installation](#installation)
 - [Plugin file structure](#plugin-file-structure)
-- [Changelog](Docs/CHANGELOG.md)
+- [Alpha 2 changelog](Docs/CHANGELOG.md)
 - [Alpha testing guide](Docs/TESTING.md)
-- [Build instructions](Docs/BUILD.md)
+- [Public baseline build instructions](Docs/BUILD.md)
 - [Source provenance](Docs/PROVENANCE.md)
 - [Architecture](#architecture)
 - [Data and Persistence](#data-and-persistence)
@@ -58,72 +59,57 @@
 
 The project extends the original clock control and monitoring framework into an integrated performance toolkit. Rather than requiring the user to run every game at maximum frequencies, VitaTuner can observe frame delivery, test lower CPU/GPU clock states and recover performance when the workload increases.
 
-The interface uses **ScePaf**, Sony's native PlayStation Application Framework, directly inside the system Quick Menu and Settings application. No separate companion application is required for the core functionality.
+The interface uses **ScePaf**, Sony's native PlayStation Application Framework, directly inside the system Quick Menu and Settings application. No separate companion application is required for core clock control. The development companion app adds installation, diagnostics and detailed benchmark analysis.
 
-## Alpha testing
+## Development Preview: v0.64
 
-> [!WARNING]
-> **v0.46.2 Alpha 2** replaces the previous Alpha 1. This is a stability-focused test build, not a stable release. A GPU crash and LiveArea rendering/launch problems were reported in the earlier alpha. The new build temporarily disables intermediate GPU clocks in games, reduces clock-transition and HUD overhead, and adds a redesigned installer with optional post-reboot verification. The fixes and new installer workflow still require physical validation. Start with conventional clocks.
+> [!IMPORTANT]
+> VitaTuner is in alpha development. **v0.64 is the latest local development build**, not a published GitHub release. The public source on master still reflects the v0.46.2 Alpha 2 baseline. This README documents the current development direction as well as the existing architecture. The older alpha tags have been removed. A new public package will require a separate release.
 
-| Download | Installation |
+The latest development cycle focuses on reducing the native overlay's resource footprint, improving readability and moving detailed analysis into the dedicated application.
+
+| Version | Development milestone |
 |---|---|
-| [VitaTuner Installer VPK](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-Installer-v0.46.2.vpk) | Recommended: review conflicts, optionally enable verification with Triangle, press X to install and reboot |
-| [Manual ZIP](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-v0.46.2-manual.zip) | Copy files and merge the active taiHEN configuration manually |
-| [SHA-256 checksums](https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-v0.46.2-alpha.2-SHA256SUMS.txt) | Verify the two installation packages |
+| v0.47 to v0.52 | Refined HUD visibility, memory graphs, frame pacing policy, native companion app, Roboto typography and installation workflow |
+| v0.53 to v0.58 | Experimental capture investigation, dual horizontal graphs, pacing colors, meters, contextual notices and corrected RGBA rendering |
+| v0.59 | Persistent dual-graph selection, battery current range and transactional uninstaller |
+| v0.60 to v0.61 | Consistent dashboard layout and corrected glyph alignment |
+| v0.62 | HUD page lifecycle and resource retirement during foreground transitions |
+| v0.63 | Native text shadows and dedicated read-only benchmark history |
+| v0.64 | Native GXM 3D workload, benchmark telemetry fixes, clearer diagnostics, game names and directional controls in history |
 
-[Release notes](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.46.2-alpha.2) · [Installation and recovery](Docs/INSTALLATION.md) · [Testing guide](Docs/TESTING.md) · [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues)
+## VitaTuner Companion App
 
-The public Alpha 2 source is available on master, including the three plugin modules, installer, validation application, shared policies and localization. See [Building VitaTuner](Docs/BUILD.md). Use the named VPK or manual ZIP to install, not GitHub's source archives.
-
-## Development Preview: v0.51
-
-> [!NOTE]
-> The latest **local development build is v0.51**. The downloadable public alpha and matching source on master remain **v0.46.2 Alpha 2**. The following changes describe work in progress, not features already included in the public download. The new build has passed package and compilation checks; retail testing is still required.
-
-### VitaTuner companion application
-
-The redesigned Vita2D application brings installation, diagnostics and controlled benchmarking together in a native-resolution interface inspired by RivaTuner Statistics Server.
+The native-resolution Vita2D application complements the ScePaf plugin. Core clock controls remain available in the system Quick Menu and Settings. Installation, diagnostics and detailed benchmark analysis use a separate application to avoid adding complex graphical pages to the system interface.
 
 | Section | Purpose |
 |---|---|
-| Installation | Graphical configuration review, conflict detection, transactional backups, real installation progress and reboot confirmation |
-| Diagnostics | Installed-file integrity, running Shell/Kernel response, clock readback, CPU and frame history, battery telemetry |
-| ACE Benchmark | Controlled comparison of the actual ACE policy against two fixed clock pairs |
+| Installation | Review conflicts, verify 24 bundled components, create transactional backups, install or repair and optionally verify after reboot |
+| Diagnostics | Installed-file integrity, running Shell and Kernel response, clock readback and available telemetry |
+| ACE Benchmark | Controlled comparison of ACE Auto with two fixed clock profiles using a native 3D scene |
 | Previews | Nine bundled HUD, Quick Menu and Settings screenshots |
-| Settings | Opens the native Settings application after installation verification; select System > VitaTuner manually |
-| Details | Opens the [VitaTuner project page](https://wolffsroom.github.io/WolffsStore/WolffsRoom/VitaTuner/) using the Vita's integrated web browser modal |
+| Settings | Open the native Settings application, then select System > VitaTuner |
+| Details | Open the [VitaTuner project page](https://wolffsroom.github.io/WolffsStore/WolffsRoom/VitaTuner/) in the integrated browser |
+| Uninstall | Review and remove owned plugin entries, binaries and data with explicit confirmation |
+| Benchmark History | Browse game and controlled ACE results, charts and recorded metrics |
 
-The v0.51 interface features a larger, size-calibrated font, a **VitaTuner** title with an italic *by Wolff's Room* signature, graphic PlayStation button prompts and a subtle rotating gear watermark. Square switches the companion UI between English and Brazilian Portuguese without changing the system language.
+The interface features Roboto glyph atlases at 16, 18 and 21 pixels, a left-aligned **VitaTuner** title with italic *by Wolff's Room*, aligned PlayStation button prompts and a subtle rotating gear watermark. Square switches the companion UI between English and Brazilian Portuguese.
 
-### HUD and clock management improvements
+The development installer retains the original LiveArea artwork and supports installation and removal without deleting unrelated plugins. Uninstallation removes VitaTuner's own data, including saved benchmark records, after confirmation. Configuration and plugin backups are retained separately.
 
-- One-line horizontal Simple HUD: FPS, frame time, four CPU core loads and peak, CPU/GPU/XBAR clocks, RAM, CDRAM and optional battery percentage.
-- Optional category-based colors and a selectable graph beneath the text row.
-- RAM and CDRAM consolidated into one memory graph with independent capacity bars.
-- L + Select is the only HUD visibility shortcut. Opening the PS Quick Menu no longer intentionally reveals a hidden HUD.
-- LiveArea follows the enabled Global clock profile; system apps retain system-managed behavior.
-- Revised conventional manual GPU clock handling and removal of the experimental frequency laboratory from normal Settings and Quick Menu navigation.
-- Existing intermediate CPU states are retained. GPU utilization is **not** available; Venezia counters refer to media processors, not PowerVR 3D activity.
+### Development validation
 
-### Frame pacing and controlled ACE benchmark
+The v0.58 overlay was confirmed functional during physical testing. Later development builds have passed native compilation, host-side policy and parser tests and package integrity checks. The v0.64 installer contains the updated Shell and the v0.63 shadow resource, with all 24 embedded components verified.
 
-The development ACE policy evaluates P95 frame time and the proportion of long frames in addition to FPS and P90. This is intended to avoid unnecessary clock reductions when average FPS is acceptable but frame delivery is uneven.
+The latest GXM workload, full controlled comparison, shadow performance and LiveArea resource retirement still require retail validation. Earlier physical RE4 observations near 30 FPS were not a controlled power comparison. No battery-saving percentage is claimed.
 
-The companion benchmark runs a repeatable silent synthetic CPU/GPU workload at a 30 FPS cap. It compares **ACE Auto**, **500 MHz CPU / 222 MHz GPU**, and **333 MHz CPU / 166 MHz GPU** in two mirrored passes, with 10 seconds of warm-up and 30 seconds of measurement per round.
-
-Measured output includes FPS, 1% low, P90/P95, long-frame counts, sampled frequencies, current, voltage and estimated power when telemetry is valid. Brightness and radio conditions are confirmed manually. Battery, charger, temperature, volume and relevant clock conditions are monitored. Results are exported to ux0:data/VitaTuner/ControlledBench/. A bounded foreground test lease and explicit stop request are designed to restore prior clocks and locks at the end of a round.
-
-This synthetic comparison is not a game benchmark. No battery-saving claim is made without a complete valid run and comparable conditions.
-
-### Validation status
-
-A previous physical RE4 session logged approximately 26 minutes of adaptive gameplay near the 30 FPS target, with substantial use of intermediate CPU states. It was not a controlled power comparison. The newer installer UI, HUD refinements, controlled comparison workflow, and updated LiveArea artwork still require physical validation. v0.51 changes the companion interface only; its plugin payloads and timed benchmark workload are identical to v0.50.
+[Installation and recovery](Docs/INSTALLATION.md) | [Testing guide](Docs/TESTING.md) | [Report a bug](https://github.com/WolffsRoom/VitaTuner/issues) | [Releases](https://github.com/WolffsRoom/VitaTuner/releases)
 
 ---
 
 ## Clock Management and Profiles
 
-The following technical reference describes the currently published Alpha 2 unless explicitly labeled as development.
+The clock research and core policy below describe the established Alpha 2 baseline. Development refinements are identified where relevant.
 
 The existing PSVshellPlus kernel framework provides discrete frequency selection and per-process locks. A lock is intended to prevent ordinary system clock requests from overriding the selected frequency while the corresponding application is active.
 
@@ -162,7 +148,7 @@ For Manual, choose Manual in a running game and use CPU arrows in Complete Quick
 
 ### LiveArea Policy
 
-LiveArea and system apps use system-managed clocks in this stability build. VitaTuner does not automatically apply game clocks or locks there.
+The Alpha 2 stability baseline uses system-managed clocks in LiveArea and system apps. In the development build, LiveArea follows the enabled Global profile while other system apps retain system-managed behavior. Game-specific locks and adaptive state do not carry over to LiveArea.
 
 Application handoff releases the previous game locks, hides HUD sampling and waits two seconds for a stable foreground identity before applying a game profile. Explicit conventional manual changes remain possible, but non-game clock locking is disabled in this pilot.
 
@@ -304,7 +290,9 @@ The menu is integrated with the native system overlay and uses conditional ScePa
 
 Horizontal layouts organize metrics into columns to use the screen width. Available fields depend on the selected mode and hardware.
 
-The overlay supports four corner positions, opacity, optional metric colors, OLED pixel shifting and a single selectable graph. Color is applied to text glyphs by category rather than changing the entire widget's appearance.
+The overlay supports four corner positions, opacity, optional metric colors, OLED pixel shifting and automatic hiding. The development HUD includes native black text shadows across all modes, including graph captions and meter values, using the existing ScePaf text styles rather than duplicate widgets. Color is applied to text glyphs by category.
+
+Horizontal Full and DEV also reuse an existing text row for short ACE, profile, benchmark and manual-clock notices. Notifications do not force a hidden HUD to appear.
 
 ### Adaptive Graph Rendering
 
@@ -320,18 +308,24 @@ Each metric uses a representation appropriate to its data, reusing one native gr
 | Battery discharge | Temporal trace, with missing or charging values shown as gaps |
 | CPU history | Temporal trace of peak utilization |
 | Venezia | Eight utilization bars for codec-engine processors, not GPU usage |
+| Meters (horizontal) | CPU peak, RAM, CDRAM, observed battery current range and CPU/GPU clock indicators |
+| FPS + Frame time (horizontal) | Two synchronized panels with target and long-frame information |
 
-Hardware samples are collected approximately every 500 ms. Conventional clocks use system readback. Extended labels identify verified selector/divisor pairs with rounded nominal estimates. The existing 60 graphic planes are shared by all modes. Only eight small core text labels were added. The renderer caches unchanged geometry and colors. Venezia counter sampling is shared with DEV. The native graph system has been exercised on retail hardware. In v0.46.2 HUD updates are capped at 10 Hz and paused during foreground transitions. New stability changes await physical validation.
+The development renderer reuses one graph scene and at most 60 graphical planes. Single and dual layouts share those resources. RAM and CDRAM have separate capacity bars, with warning colors at 80% and 90%. Frame-time colors distinguish stable delivery, variation and long intervals. Missing samples are not plotted. Direct PowerVR GPU utilization is not measured. CPU/GPU meter values represent clock frequencies, not GPU load.
+
+In horizontal mode, enable the graph and select **Show two graphs?** to display FPS and frame time together. Turning the checkbox off restores the last single graph type. Meters is a separate selectable graph type. The dual preference is saved independently from the existing HUD preference format. Battery min/max values are observed discharge current while Meters is active in a game, not whole-session measurements.
 
 ### HUD Visibility and Localization
 
-L + Select or R + Start toggles the HUD without touch input. Optional auto-hide closes the HUD after ten seconds in games and Settings. A manual reveal restarts that interval. Vertical layouts slide toward their side of the screen, and horizontal layouts toward the upper or lower edge. Opening the Quick Menu also reveals the HUD. In v0.45 the HUD and graphs hide on the native lock screen and return after unlocking, unless HUD is Off. The selected layout, position, and preferences are preserved.
+L + Select toggles HUD visibility in the development build. Optional auto-hide closes the overlay after ten seconds, and a manual reveal restarts the timer. Opening the Quick Menu does not intentionally reveal a hidden HUD. The normal slide animation lasts up to 700 ms and reverses from its current position.
 
-The full slide animation lasts 700 ms. Reversing the direction starts from the current position.
+The v0.62 lifecycle change removes persistent cached HUD instances. A single HUD is created on demand for a stable foreground game. On leaving a game or locking the console, visible pages slide out over approximately 180 ms, stop updating and are closed together with the shared graph. New pages cannot open while earlier owned pages remain pending closure. The companion app, LiveArea and system apps do not instantiate the gameplay HUD in the v0.64 design.
 
-The controller shortcut uses non-consuming input polling, so the foreground application may also receive the original button combination.
+This is intended to reduce resource competition with LiveArea. Missing startup frames were reported on physical hardware, but the cause and the effectiveness of this mitigation have not been established. The resource plugin and Quick Menu remain resident. ACE and controlled benchmark sampling are independent of the HUD's visibility.
 
-The interface includes 20 language catalogs with English fallback. Settings descriptions explain the adaptive engine, clock locks, graphs, profiles and other options.
+The controller shortcut uses non-consuming input polling. The foreground application may also receive the original button combination.
+
+The native interface includes 20 language catalogs with English fallback.
 
 ## Benchmarking
 
@@ -350,9 +344,43 @@ Start or stop a benchmark from the Complete Quick Menu while a game is active. U
 
 Low-percentile results are histogram-based estimates. At least 100 or 1,000 samples are required for 1% or 0.1% Low, respectively. Duplicate timestamps are ignored and gaps exceeding two seconds are counted as discontinuities rather than ordinary frames.
 
-The graph/benchmark target can be selected independently of ACE's inferred target. The latest two results for each game are available for comparison in Settings, with individual metric rows and textual FPS indicators. CSV and JSON exports retain the recorded data for external analysis. Benchmark deletion operates on the selected title's benchmark records, not game saves or frequency profiles.
+The graph/benchmark target can be selected independently of ACE's inferred target. Native Settings retains the existing game result pages. CSV and JSON exports retain the recorded data for external analysis. Benchmark deletion operates on the selected title's benchmark records, not game saves or frequency profiles.
 
-For meaningful comparisons, use the same game scene, route, duration, target and background conditions. A higher average FPS alone does not demonstrate smoother frame pacing or better battery efficiency.
+### Controlled ACE Benchmark (development v0.64)
+
+The dedicated app replaces the original 2D workload with an indexed 3D scene using GXM directly through the existing Vita2D context. It uses precompiled vertex and fragment shaders and does not require a runtime shader compiler or VitaGL.
+
+| Workload | Implementation |
+|---|---|
+| Geometry | 48 animated spheres and tori, 36,864 model triangles |
+| Rendering | Perspective projection, hardware depth testing, per-pixel lighting |
+| CPU | Repeatable computation alongside the graphical workload |
+| Profiles | ACE Auto, CPU 500 / GPU 222 MHz, CPU 333 / GPU 166 MHz |
+| Target | 30 FPS |
+| Protocol | Six mirrored rounds, each with 10 seconds of warm-up and 30 seconds of measurement |
+| Safety | Foreground request lease, battery and thermal checks, clock locks and verified readback, restoration attempt on stop |
+
+The test takes about four minutes of workload time, excluding transitions. Before starting, disconnect external power, ensure at least 25% battery and keep brightness, volume and radio conditions consistent. Experimental clock paths are disabled for this comparison. Register telemetry is optional when unavailable, while valid physical clock mismatches still block fixed profiles. The application measures its own frame timing independently of kernel HUD sampling.
+
+The output includes average FPS, 1% low, P90/P95 frame time, long-frame counts, sampled clocks and current/power where coverage is sufficient. Failed rounds retain their diagnostic status. A precise error code and translated message identify common preflight, communication, clock, thermal and rendering failures.
+
+### Benchmark History (development v0.63 and v0.64)
+
+The dedicated application opens up to 64 recent records per category without changing clocks or modifying saved results.
+
+| Game benchmarks | Controlled ACE benchmarks |
+|---|---|
+| Game name and Title ID from installed metadata | Three-profile FPS and 1% low comparison |
+| Average FPS, 1% low, 0.1% low and target | P95 frame time and long-frame counts |
+| Minimum/maximum frame intervals and stutters | Per-round mean and peak frame time by second |
+| RAM and CDRAM peaks, clock ranges | CPU/GPU clock averages, current and power |
+| Battery endpoints, duration, frames and discontinuities | Completion status and workload version |
+
+Game names are resolved from available SFO metadata and shown with the Title ID in parentheses. The ID remains available when a game has been removed. The application distinguishes legacy 2D results from GXM 3D records. Incomplete tests are marked, and old game exports containing only aggregate statistics do not receive invented time-series data.
+
+Game records are read from `ur0:data/VitaTuner/benchmarks`. Controlled tests are stored in `ux0:data/VitaTuner/ControlledBench`. Power and current averages require sufficient valid telemetry (at least 80% coverage). The synthetic workload is not a substitute for game-specific performance or battery testing.
+
+For meaningful comparisons, use the same workload version, game scene, route, duration, target and background conditions. Higher average FPS alone does not establish smoother frame pacing or better efficiency.
 
 ## Session History
 
@@ -368,8 +396,13 @@ Records are checkpointed periodically and on game exit. The tracking interval an
 | Select a performance preset | Activate that preset |
 | Select the active preset again | Return to Manual |
 | L + Select | Toggle HUD visibility |
-| R + Start | Toggle HUD visibility |
-| Settings > VitaTuner | Configure defaults, HUD, policies and history |
+| Settings > System > VitaTuner | Configure defaults, HUD, policies and history |
+| History: Up / Down | Select record |
+| History: Left / Right | Change view |
+| History: Cross | Switch game / ACE records |
+| History: Triangle | Refresh records |
+| Companion: Square | Switch English / Portuguese |
+| Companion: Circle | Back |
 
 ---
 
@@ -386,6 +419,9 @@ flowchart TD
     E[Settings plugin] --> F[Validated configuration and records]
     F --> C
     C --> F
+    C --> H[Benchmark records]
+    H --> I[Companion app: history and charts]
+    I -->|Bounded controlled test requests| C
     B --> G[Clock and display services]
 ```
 
@@ -396,13 +432,16 @@ flowchart TD
 | Settings plugin | `PSVshellPlus_Settings/` | Native Settings XML, configuration registry hooks and history pages |
 | Shared | `Shared/` | Clock policy, record validation, frame statistics, preferences and persistence helpers |
 | Resources | RCO / localization catalogs | Native layouts, textures and translated strings |
+| Companion app | `Tools/Installer/` | Installation, diagnostics, controlled workloads and read-only history (latest features in development) |
 | Validation | `Tests/`, `Tools/` | Host-side policy tests, ARM build, FSELF and RCO verification |
 
 The local implementation is written in C/C++ using taiHEN, ScePaf, Vita Development Suite Ext and the Vita development toolchain. The kernel and user modules communicate through explicit exported interfaces. The proprietary Sony SDK and extracted firmware resources are not included in this repository.
 
 ## Installation
 
-Two optional methods: a self-contained **VitaTuner-Installer-v0.46.2.vpk** or the **VitaTuner-v0.46.2-manual.zip** package. The VPK installer checks the active taiHEN configuration, previews known clock-plugin conflicts, backs up existing files, verifies 24 components and comments only recognized competing entries. The installer uses a larger 16 x 16 terminal font, color-coded steps and a real progress bar. Triangle toggles optional post-reboot verification, X installs and requests a reboot, Square checks files, Circle exits. No third-party files are deleted.
+The self-contained VPK and manual ZIP are the two installation methods used by the project. The latest development package is named **VitaTuner-Installer-v0.64.vpk**, but is not yet available as a public release. Do not install GitHub source archives as VPK packages.
+
+For the development installer, install the VPK with VitaShell, open VitaTuner, select Installation, then review the configuration and known conflicts. The installer verifies 24 components, backs up the active configuration and replaces owned files transactionally. Triangle toggles optional post-reboot verification. Confirm the installation and restart the console to load the matching plugins. The Uninstall section provides a separate two-step removal workflow. Keep a safe recovery method and backup before testing.
 
 Manual installation uses three modules in ur0:tai and the native resource plus language catalogs in ur0:data/VitaTuner. Merge the following entries into the active taiHEN configuration, preserving other entries:
 
@@ -415,7 +454,7 @@ ur0:tai/VitaTuner_Shell.suprx
 ur0:tai/VitaTuner_Settings.suprx
 ```
 
-See [the complete installation and recovery guide](Docs/INSTALLATION.md). Both packages are available from the [v0.46.2 Alpha 2 pre-release](https://github.com/WolffsRoom/VitaTuner/releases/tag/v0.46.2-alpha.2).
+See the [installation and recovery guide for the Alpha 2 baseline](Docs/INSTALLATION.md). Check [GitHub Releases](https://github.com/WolffsRoom/VitaTuner/releases) for public packages when they become available.
 
 ## Plugin file structure
 
@@ -441,13 +480,13 @@ See [Advanced clock research](Docs/ADVANCED-CLOCK-RESEARCH.md) and [Changelog](D
 
 ## Current Status and Limitations
 
-- **master** contains the public Alpha 2 source and documentation, plus the separately labeled development preview above.
-- v0.46.2 host tests and build verification passed. The LiveArea/GPU stability changes, new installer layout, cold reset and one-shot post-reboot reopening still need physical validation.
-- FPS measures framebuffer submissions, not necessarily unique frames or internal GPU execution time.
-- Smart FPS Target is heuristic. Direct GPU busy utilization is not implemented.
-- Battery autonomy gains require comparable, unplugged gameplay and valid current data.
-- Intermediate GPU clocks are disabled in games pending investigation. Experimental CPU clocks can still freeze the console. Restoration is best effort, not guaranteed during a driver hang.
-- The current public pre-release is v0.46.2 Alpha 2. Source is available on master and the matching release tag. The v0.51 local development build has not been published as a release or merged into the public source. Use the named release packages for installation.
+- **master** contains the v0.46.2 Alpha 2 public source baseline and updated v0.64 development documentation. The v0.64 source and VPK are still local development work. This documentation update does not publish a new release.
+- Native compilation, shader compilation, policy tests, history parser tests, UI alignment tests and VPK integrity checks passed for the latest development package. Retail validation of the new 3D workload, full six-round comparison, clock restoration, shadows and LiveArea lifecycle is still pending.
+- The LiveArea startup-frame issue has not been conclusively resolved. Resource retirement is a mitigation rather than proof of the cause.
+- Graph visibility in screen recordings remains an open investigation. The experimental capture-specific composition path is disabled in the current build.
+- FPS measures framebuffer submissions in the plugin, not necessarily unique frames or GPU execution time. Smart FPS Target remains heuristic. Direct GPU busy utilization is not implemented.
+- Battery autonomy gains require comparable unplugged gameplay and valid power telemetry. The old 2D and new 3D benchmark workloads cannot be compared directly.
+- Intermediate GPU clocks remain disabled in games. Experimental CPU clocks can still cause instability. Restoration is best effort and cannot be guaranteed during a driver hang.
 
 ## Credits
 
